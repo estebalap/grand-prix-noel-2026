@@ -16,6 +16,8 @@
    API (inchangée) : buildCaisse(THREE, gamme, famille) -> { group, lid, update(t, dt), ouvrir(), fermer(), ouverture }
    ========================================================================== */
 import { environnementStudio } from './stl.js';
+import { creerPlateauNoel2026, triangulerDelaunayPoisson, creerEclatsLloyd, creerOmbreContact, skinCourant, surChangementSkin } from './geometrie_da_3d.js';
+import { envNoel2026 } from './sublimation_voitures_3d.js';
 
 export const FIL = {
   bois: 0xd6c29a, anthracite: 0x3d3f43, violet: 0x6b44b6, indigo: 0x3a2a6a, argent: 0xc4c8cd, noir: 0x1b1b1c,
@@ -52,8 +54,21 @@ export function ensureThree() {
 }
 
 /** Carte d'environnement studio (reflets des métaux, du verre, des vernis). À appeler une fois par scène. */
-export function preparerScene(THREE, renderer, scene, { teinte = 0x8a6cff } = {}) {
-  scene.environment = environnementStudio(THREE, renderer, teinte);
+export function preparerScene(THREE, renderer, scene, { teinte = 0x8a6cff, habillage = true } = {}) {
+  // Habillage « noel2026 » : le studio « Salon & Gala du 23 décembre » (softboxes chaudes, âtre ambre / carmin, liseré des
+  // 5 voies) remplace le studio à liseré coloré. La teinte demandée n'est PAS modifiée : elle est mémorisée et sert telle
+  // quelle pour « nintendo » et « neon » (le studio d'origine n'est construit que si l'un d'eux est affiché).
+  // habillage: false → toujours le studio d'origine (vignettes mises en cache, rendus hors habillage).
+  ENVS.set(scene, { THREE, renderer, teinte, studio: null });
+  return appliquerEnvHabillage(scene, habillage ? skinCourant() : 'nintendo');
+}
+const ENVS = new WeakMap();
+/** Bascule en direct l'environnement d'une scène préparée par preparerScene (aucune reconstruction : les deux cartes sont gardées). */
+export function appliquerEnvHabillage(scene, skin = skinCourant()) {
+  const m = ENVS.get(scene);
+  if (!m) return scene.environment;
+  if (skin === 'noel2026') scene.environment = envNoel2026(m.THREE, m.renderer);
+  else { if (!m.studio) m.studio = environnementStudio(m.THREE, m.renderer, m.teinte); scene.environment = m.studio; }
   return scene.environment;
 }
 
@@ -740,6 +755,9 @@ export function buildCaisse(THREE, gamme = 'standard', famille = 'piege') {
   const lueur = new THREE.Mesh(new THREE.PlaneGeometry(W * 0.86, D * 0.86), lueurMat); lueur.rotation.x = -Math.PI / 2; lueur.position.y = d.hautOuvert; group.add(lueur);
   const lum = new THREE.PointLight(d.couleurLueur, 0, 7); lum.position.y = d.hautOuvert + 0.5; group.add(lum);
   const st = { ouvert: false, t: 0, t0: 0, tops: new Set(), enAttente: false };
+  // Habillage « noel2026 » : salves d'éclats de Lloyd EN PLUS des effets de la caisse (construites à la première ouverture)
+  const salve = creerSalveLloyd(THREE, group, { y: d.hautOuvert + 0.06, rayon: 0.86, portee: 2.3, duree: 1.25, n: 44, graine: 23 + d.couleurLueur % 97 });
+  const salveLeg = creerSalveLloyd(THREE, group, { y: d.hautOuvert + 0.3, rayon: 1.25, portee: 3.7, duree: 1.9, n: 64, lloyd: 2, graine: 2312, couleurs: [0xffffff, 0xffc94a], essor: 2.6 });
   const etat = {
     get ouvert() { return st.ouvert; }, get tau() { return st.ouvert ? st.t - st.t0 : 0; }, k: 0,
     /** Vrai une seule fois, quand l'ouverture dépasse `instant` secondes. */
@@ -750,6 +768,9 @@ export function buildCaisse(THREE, gamme = 'standard', famille = 'piege') {
     get ouverture() { return st.ouvert ? clamp((st.t - st.t0) / 1.2, 0, 1) : 0; },
     ouvrir() { st.enAttente = true; },
     fermer() { st.ouvert = false; st.enAttente = false; st.tops.clear(); },
+    /** Habillage « noel2026 » : grande salve d'éclats d'or de l'effet légendaire, dans `retard` secondes (sans effet dans
+        les autres habillages). */
+    eclatLegendaire(retard = 0) { if (HABILLAGE.noel) salveLeg.lancer(st.t + retard); },
     update(t, dt = 1 / 60) {
       st.t = t;
       if (st.enAttente) { st.enAttente = false; st.ouvert = true; st.t0 = t; st.tops.clear(); }
@@ -761,6 +782,102 @@ export function buildCaisse(THREE, gamme = 'standard', famille = 'piege') {
       const vib = st.ouvert ? (1 - lisse(0.3, 0.45, tau)) * lisse(0, 0.1, tau) : 0;      // tension : la caisse vibre avant l'éclat
       d.group.position.set(Math.sin(t * 61) * 0.025 * vib, 0, Math.cos(t * 53) * 0.025 * vib);
       d.group.rotation.z = st.ouvert ? Math.sin(t * 47) * 0.02 * vib : Math.sin(t * 22) * 0.006 * (0.5 + 0.5 * Math.sin(t * 0.9));
+      if (etat.top('eclatsLloyd', 0.5) && HABILLAGE.noel) salve.lancer(t);      // sur l'éclat de l'ouverture (temps 2 sur 3)
+      salve.maj(t); salveLeg.maj(t);
+    },
+  };
+}
+
+/* ------------------------------------------------------------------------------- HABILLAGE « noel2026 » */
+/* Suivi de l'habillage : un seul abonnement pour tout le module (aucune lecture du DOM dans les boucles de rendu). */
+const HABILLAGE = { noel: false };
+surChangementSkin((skin) => { HABILLAGE.noel = skin === 'noel2026'; });
+
+/* Salve d'éclats de Lloyd au-dessus d'une caisse : plaque de verre doré à plat (normale vers le haut) qui vole en éclats.
+   Rien n'est construit tant que lancer() n'a pas été appelé ; ensuite un seul InstancedMesh, affiché le temps de la salve. */
+function creerSalveLloyd(THREE, parent, { y, rayon, portee, duree, n, lloyd = 1, graine = 23, couleurs = [0xfff3c4, 0xefb034], essor = 2.2 }) {
+  let eclats = null, t0 = -1;
+  return {
+    lancer(t) {
+      if (!eclats) {
+        eclats = creerEclatsLloyd(THREE, { n, rayon, lloyd, concentration: 0.7, epaisseur: 0.022, graine, couleurs, portee });
+        eclats.mesh.rotation.x = -Math.PI / 2; eclats.mesh.position.y = y; eclats.mesh.scale.set(1, 1, essor);
+        eclats.mesh.material.emissive = new THREE.Color(0xffb648); eclats.mesh.material.emissiveIntensity = 0.45;
+        eclats.mesh.name = 'eclats-lloyd-noel2026'; eclats.mesh.castShadow = false; eclats.mesh.visible = false;
+        parent.add(eclats.mesh);
+      }
+      t0 = t;
+    },
+    maj(t) {
+      if (t0 < 0) return;
+      const p = (t - t0) / duree;
+      if (p < 0 && HABILLAGE.noel) { eclats.mesh.visible = false; return; }                      // salve programmée : on attend son heure
+      if (p >= 1 || p < 0) { eclats.mesh.visible = false; t0 = -1; return; }
+      eclats.mesh.visible = true; eclats.eclater(p);
+    },
+  };
+}
+
+const estViolet = (c) => { const h = c.getHSL(HSL_TMP); return h.s > 0.25 && h.h > 0.62 && h.h < 0.9; };
+const HSL_TMP = { h: 0, s: 0, l: 0 };
+
+/**
+ * Habillage « noel2026 » de la Salle des Caisses. À appeler UNE fois, juste après la création de la scène (socles et
+ * lumières d'origine posés, caisses pas encore placées) : tout ce qui est déjà dans la scène est considéré « d'origine ».
+ *   - 3 podiums creerPlateauNoel2026 (caustiques de Voronoï + ruban des 5 voies + anneaux d'or) sous les caisses, à la
+ *     place des socles et des anneaux d'origine (masqués, jamais supprimés) ;
+ *   - une couronne cristalline de Delaunay autour du trio, des ombres de contact, un éclairage or / carmin / sapin à la
+ *     place de l'hémisphère à sol violet et du contre-jour violet (masqués) ;
+ *   - l'environnement « Gala du 23 décembre » (appliquerEnvHabillage).
+ * Bascule en direct dans les deux sens (surChangementSkin) : on construit une fois, on affiche / on masque.
+ * Renvoie { groupe, maj(t, dt, caisses), dispose() } ; caisses = tableau d'éléments { c: { group } } (ou { group }).
+ */
+export function habillerSalleCaissesNoel2026(THREE, renderer, scene, { positions = [-3.2, 0, 3.2], rayon = 1.5, fige = false } = {}) {
+  const origine = scene.children.filter((o) => o.isMesh || o.isHemisphereLight || (o.isPointLight && estViolet(o.color)));
+  let groupe = null, plateaux = [], ombres = [], jetables = [], actif = false;
+  const construire = () => {
+    groupe = new THREE.Group(); groupe.name = 'salle-caisses-noel2026';
+    const env = envNoel2026(THREE, renderer);
+    positions.forEach((x, i) => {
+      const p = creerPlateauNoel2026(THREE, renderer, { rayon, couronne: 0, particules: 16, envMap: env, graine: 2026 + i * 7, nom: 'podium-caisse-' + i });
+      p.position.set(x, 0, 0); groupe.add(p); plateaux.push(p);
+      const o = creerOmbreContact(THREE, { rx: rayon * 0.82, rz: rayon * 0.66, opacite: 0.55 });
+      o.position.set(x, 0.03, 0); groupe.add(o); ombres.push(o); jetables.push(o.geometry, o.material);
+    });
+    const bord = Math.max(...positions.map(Math.abs)) + rayon * 1.25;
+    // facettes mates et or profond : les softboxes du studio ne doivent pas faire flamber la couronne dans le bloom
+    const geo = triangulerDelaunayPoisson({ THREE, rInt: bord + 0.5, rExt: bord + 3.9, pas: 0.58, relief: 1.05, graine: 1223, tauxOr: 0.05,
+      couleurs: { creux: 0x060b16, crete: 0x13223d, givre: 0xbfe9ff, or: 0x6e4a12 } });
+    const mat = new THREE.MeshStandardMaterial({ vertexColors: true, flatShading: true, metalness: 0.12, roughness: 0.78, envMap: env, envMapIntensity: 0.16 });
+    const couronne = new THREE.Mesh(geo, mat); couronne.position.y = -0.36; couronne.name = 'couronne-delaunay-caisses'; groupe.add(couronne); jetables.push(geo, mat);
+    groupe.add(new THREE.HemisphereLight(0xfff0dc, 0x1a0c0e, 0.82));                                    // ciel ivoire, sol braise (plus de violet)
+    const carmin = new THREE.PointLight(0xff2a46, 1.35, 30); carmin.position.set(-6, 4, -4); groupe.add(carmin);      // à la place du contre-jour violet
+    const sapin = new THREE.PointLight(0x27b983, 0.55, 26); sapin.position.set(0.5, 3.2, -7.5); groupe.add(sapin);
+    scene.add(groupe);
+  };
+  const stop = surChangementSkin((skin) => {
+    actif = skin === 'noel2026' && !fige;
+    if (actif && !groupe) construire();
+    if (groupe) groupe.visible = actif;
+    for (const o of origine) o.visible = !actif;
+    appliquerEnvHabillage(scene, actif ? 'noel2026' : 'nintendo');
+  });
+  return {
+    get groupe() { return groupe; },
+    maj(t, dt, caisses) {
+      if (!actif) return;
+      for (let i = 0; i < plateaux.length; i++) {
+        plateaux[i].userData.maj(t + i * 3.1);
+        const k = caisses && caisses[i], g = k && (k.c ? k.c.group : k.group);
+        if (g) ombres[i].userData.hauteur(g.position.y * 1.4);
+      }
+    },
+    dispose() {
+      stop();
+      for (const o of origine) o.visible = true;
+      for (const p of plateaux) p.userData.dispose();
+      for (const j of jetables) j.dispose();
+      if (groupe) scene.remove(groupe);
     },
   };
 }
@@ -861,7 +978,7 @@ export async function vignette(gamme, famille, px = 256) {
   }
   snapR.setSize(px, px, false); snapB.taille(px, px);
   const scene = new THREE.Scene();
-  preparerScene(THREE, snapR, scene, { teinte: famille === 'bonus' ? 0x38e1ff : 0xff3d6e });
+  preparerScene(THREE, snapR, scene, { teinte: famille === 'bonus' ? 0x38e1ff : 0xff3d6e, habillage: false });   // vignette mise en cache : studio d'origine
   scene.add(new THREE.HemisphereLight(0xe0e8ff, 0x302040, 0.7));
   const sun = new THREE.DirectionalLight(0xffffff, 1.1); sun.position.set(3, 5, 4); scene.add(sun);
   const rim = new THREE.DirectionalLight(gamme === 'elite' ? 0x9b7bff : gamme === 'marche_noir' ? 0xffc040 : 0xffe0b0, 1.2); rim.position.set(-4, 2, -3); scene.add(rim);

@@ -4,12 +4,84 @@
    Performances (voir perf.js) : dessinée par la boucle UNIQUE de la page, à 60 images/s au plus (30 quand une scène 3D
    occupe le premier plan, moins si le régulateur dégrade), dans un tampon plafonné par un budget de pixels (le fond est
    flou par nature : inutile de le calculer en DPR 3 ou en 4K), ciel et étoiles précalculés une fois par
-   redimensionnement, halo de la route limité à sa zone. */
+   redimensionnement, halo de la route limité à sa zone.
+   Habillage « noel2026 » (<html data-skin="noel2026">, voir shared/da_noel2026.css) : une surcouche se marie au thème du
+   mode de jeu actif — voile nuit d'hiver / velours et constellation cristalline (semis de Poisson déterministe triangulé
+   par Delaunay, algorithme de Bowyer-Watson) peints UNE fois dans un calque (calqueNoel) posé sur le ciel et le décor du
+   thème, lueur d'âtre précalculée en bas d'écran, braises et flocons d'or en sprites (aucune allocation par image).
+   Suit data-skin par MutationObserver. */
 import { THEMES, DEFAULT_THEME } from './themes.js';
 import { createScenery } from './scenes.js';
 import { boucle, budget, dprPour, onNiveau } from './perf.js';
 
 const TAU = Math.PI * 2;
+
+/* ------------------------------------------------------------ géométrie procédurale de l'habillage « noel2026 » */
+function mulberry(graine) {                                   // générateur déterministe (même semis à chaque chargement)
+  let a = graine >>> 0;
+  return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+}
+/* Semis de Poisson (Bridson) à rayon variable : rayon(x, y) = distance minimale locale entre deux points. */
+function semisPoisson(L, Hh, rayon, rMin, alea, max = 420) {
+  const pas = rMin / Math.SQRT2, nx = Math.ceil(L / pas) + 1, ny = Math.ceil(Hh / pas) + 1;
+  const grille = new Int32Array(nx * ny).fill(-1), pts = [], actifs = [];
+  const poser = (x, y) => { grille[((y / pas) | 0) * nx + ((x / pas) | 0)] = pts.length; actifs.push(pts.length); pts.push([x, y]); };
+  const libre = (x, y) => {
+    const r = rayon(x, y), k = Math.ceil(r / pas), cx = (x / pas) | 0, cy = (y / pas) | 0;
+    for (let j = Math.max(0, cy - k); j <= Math.min(ny - 1, cy + k); j++) for (let i = Math.max(0, cx - k); i <= Math.min(nx - 1, cx + k); i++) {
+      const q = grille[j * nx + i];
+      if (q >= 0 && (pts[q][0] - x) ** 2 + (pts[q][1] - y) ** 2 < r * r) return false;
+    }
+    return true;
+  };
+  poser(L * 0.5, Hh * 0.3);
+  while (actifs.length && pts.length < max) {
+    const ia = (alea() * actifs.length) | 0, [px, py] = pts[actifs[ia]], r = rayon(px, py);
+    let trouve = false;
+    for (let e = 0; e < 18; e++) {
+      const a = alea() * TAU, d = r * (1 + alea()), x = px + Math.cos(a) * d, y = py + Math.sin(a) * d;
+      if (x < 0 || y < 0 || x >= L || y >= Hh || !libre(x, y)) continue;
+      poser(x, y); trouve = true; break;
+    }
+    if (!trouve) { actifs[ia] = actifs[actifs.length - 1]; actifs.pop(); }
+  }
+  return pts;
+}
+/* Triangulation de Delaunay par Bowyer-Watson (insertion incrémentale dans un super-triangle). Renvoie [[a, b, c], …]. */
+function delaunay(pts) {
+  const n = pts.length;
+  if (n < 3) return [];
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  for (const [x, y] of pts) { if (x < x0) x0 = x; if (y < y0) y0 = y; if (x > x1) x1 = x; if (y > y1) y1 = y; }
+  const d = Math.max(x1 - x0, y1 - y0, 1) * 12, mx = (x0 + x1) / 2, my = (y0 + y1) / 2;
+  const P = pts.concat([[mx - d, my - d], [mx + d, my - d], [mx, my + d]]);
+  const cercle = (a, b, c) => {                               // cercle circonscrit : centre + rayon au carré
+    const [ax, ay] = P[a], [bx, by] = P[b], [cx, cy] = P[c];
+    const D = 2 * (ax * (by - cy) + bx * (cy - ay) + cx * (ay - by)) || 1e-12;
+    const ux = ((ax * ax + ay * ay) * (by - cy) + (bx * bx + by * by) * (cy - ay) + (cx * cx + cy * cy) * (ay - by)) / D;
+    const uy = ((ax * ax + ay * ay) * (cx - bx) + (bx * bx + by * by) * (ax - cx) + (cx * cx + cy * cy) * (bx - ax)) / D;
+    return { a, b, c, ux, uy, r2: (ax - ux) ** 2 + (ay - uy) ** 2 };
+  };
+  let tris = [cercle(n, n + 1, n + 2)];
+  for (let i = 0; i < n; i++) {
+    const [px, py] = P[i], bords = new Map(), garde = [];
+    for (const t of tris) {
+      if ((px - t.ux) ** 2 + (py - t.uy) ** 2 < t.r2) {       // triangle « mauvais » : ses arêtes non partagées forment la cavité
+        for (const [u, v] of [[t.a, t.b], [t.b, t.c], [t.c, t.a]]) { const k = u < v ? u * 100000 + v : v * 100000 + u; if (bords.has(k)) bords.set(k, null); else bords.set(k, [u, v]); }
+      } else garde.push(t);
+    }
+    for (const ar of bords.values()) if (ar) garde.push(cercle(ar[0], ar[1], i));
+    tris = garde;
+  }
+  return tris.filter((t) => t.a < n && t.b < n && t.c < n).map((t) => [t.a, t.b, t.c]);
+}
+function spriteHalo(taille, arrets) {                         // petit disque à dégradé radial, dessiné une fois
+  const c = document.createElement('canvas'); c.width = c.height = taille;
+  const x = c.getContext('2d'), g = x.createRadialGradient(taille / 2, taille / 2, 0, taille / 2, taille / 2, taille / 2);
+  for (const [p, coul] of arrets) g.addColorStop(p, coul);
+  x.fillStyle = g; x.fillRect(0, 0, taille, taille);
+  return c;
+}
 
 export function startAtmosphere(opts = {}) {
   const { road = false, snow = 1, aurora = 1, theme = DEFAULT_THEME } = opts;
@@ -18,6 +90,13 @@ export function startAtmosphere(opts = {}) {
   const ctx = cv.getContext('2d');
   let W = 0, H = 0, dpr = 1;
   let fondCiel = null, etoilesA = null, etoilesB = null;       // calques précalculés (ciel dégradé, 2 demi-champs d'étoiles)
+  // habillage « noel2026 » : calque voile + constellation de Delaunay, lueur d'âtre précalculée, braises en sprites
+  let calqueNoel = null;
+  const racine = document.documentElement;
+  let noel = racine.dataset.skin === 'noel2026';
+  let lueurAtre = null, hAtre = 0, braises = [];
+  const spriteBraise = spriteHalo(48, [[0, 'rgba(255,244,214,1)'], [0.22, 'rgba(255,176,72,.85)'], [0.6, 'rgba(232,96,28,.22)'], [1, 'rgba(232,96,28,0)']]);
+  const spriteFlocon = spriteHalo(48, [[0, 'rgba(255,253,242,1)'], [0.3, 'rgba(255,229,150,.6)'], [1, 'rgba(255,229,150,0)']]);
   let T = THEMES[theme] || THEMES[DEFAULT_THEME];
   const state = { speed: 0.25, targetSpeed: 0.25, snow, aurora, road, hue: 0, paused: false, quality: 1, level: 0 };
   let parts = [], stars = [];
@@ -45,11 +124,103 @@ export function startAtmosphere(opts = {}) {
     g.addColorStop(0, T.sky[0]); g.addColorStop(0.45, T.sky[1]); g.addColorStop(1, T.sky[2]);
     x.fillStyle = g; x.fillRect(0, 0, W, H);
     fondCiel = c;
+    if (noel) { const [cn, xn] = calque(); peindreNoel(xn); calqueNoel = cn; } else calqueNoel = null;
     // étoiles : 2 demi-champs dessinés une fois ; le scintillement = 2 opacités en opposition de phase (2 images au lieu
     // de centaines de cercles par image)
     const [a, xa] = calque(), [b, xb] = calque();
     stars.forEach((s, i) => { const k = i % 2 ? xb : xa; k.fillStyle = `rgba(${T.starColor},1)`; k.beginPath(); k.arc(s.x, s.y, s.r, 0, TAU); k.fill(); });
     etoilesA = a; etoilesB = b;
+    precalculerAtre();
+  }
+  /* Voile nuit d'hiver + constellation cristalline, peints une seule fois par-dessus le ciel du thème. */
+  function peindreNoel(x) {
+    const v = x.createLinearGradient(0, 0, 0, H);
+    v.addColorStop(0, 'rgba(4,8,20,.68)'); v.addColorStop(0.5, 'rgba(11,21,40,.6)'); v.addColorStop(1, 'rgba(23,11,28,.64)');
+    x.fillStyle = v; x.fillRect(0, 0, W, H);
+    const Hs = H * 0.6;                                        // la constellation vit dans la partie haute du ciel
+    if (W < 40 || Hs < 40) return;
+    const r0 = Math.max(30, Math.sqrt(W * Hs / 300));
+    const rayon = (px, py) => r0 * (0.85 + 1.5 * (py / Hs) ** 1.4);          // mailles fines en haut, larges vers l'horizon
+    const alea = mulberry(20261223);
+    const pts = semisPoisson(W, Hs, rayon, r0 * 0.85, alea);
+    const tris = delaunay(pts);
+    const fondu = (py) => Math.max(0, 1 - py / Hs) ** 1.25;
+    const OR = '255,228,158', GIVRE = '191,233,255';
+    x.save();
+    x.lineCap = 'round';
+    const vues = new Set();
+    for (const [a, b, c] of tris) {
+      const cy = (pts[a][1] + pts[b][1] + pts[c][1]) / 3, h = ((a * 73856093) ^ (b * 19349663) ^ (c * 83492791)) >>> 0;
+      if (h % 100 < 16) {                                      // quelques facettes de cristal à peine teintées
+        x.fillStyle = `rgba(${h % 2 ? OR : GIVRE},${0.045 * fondu(cy)})`;
+        x.beginPath(); x.moveTo(pts[a][0], pts[a][1]); x.lineTo(pts[b][0], pts[b][1]); x.lineTo(pts[c][0], pts[c][1]); x.closePath(); x.fill();
+      }
+      for (const [u, w] of [[a, b], [b, c], [c, a]]) {
+        const k = u < w ? u * 100000 + w : w * 100000 + u;
+        if (vues.has(k)) continue;
+        vues.add(k);
+        const [ux, uy] = pts[u], [wx, wy] = pts[w], my = (uy + wy) / 2;
+        if (Math.hypot(wx - ux, wy - uy) > rayon(ux, my) * 3.1) continue;     // arêtes d'enveloppe trop longues : écartées
+        x.strokeStyle = `rgba(${Math.imul(k, 40503) >>> 0 & 3 ? OR : GIVRE},${0.2 * fondu(my)})`;
+        x.lineWidth = 0.75;
+        x.beginPath(); x.moveTo(ux, uy); x.lineTo(wx, wy); x.stroke();
+      }
+    }
+    pts.forEach(([px, py], i) => {                             // nœuds : grains d'or, un sur sept scintille en croix de givre
+      const f = fondu(py);
+      if (f <= 0.02) return;
+      x.fillStyle = `rgba(${i % 3 ? OR : GIVRE},${0.5 * f})`;
+      x.beginPath(); x.arc(px, py, i % 7 === 0 ? 1.7 : 1.05, 0, TAU); x.fill();
+      if (i % 7 === 0) {
+        const l = 5 + (i % 4) * 1.5;
+        x.strokeStyle = `rgba(255,253,242,${0.42 * f})`; x.lineWidth = 0.7;
+        x.beginPath(); x.moveTo(px - l, py); x.lineTo(px + l, py); x.moveTo(px, py - l); x.lineTo(px, py + l); x.stroke();
+      }
+    });
+    x.restore();
+  }
+  /* Lueur d'âtre (cheminée) : un bandeau précalculé posé en bas d'écran, et le semis de braises / flocons d'or. */
+  function precalculerAtre() {
+    if (!noel || W < 2 || H < 2) { lueurAtre = null; braises = []; return; }
+    hAtre = Math.round(H * 0.34);
+    const c = document.createElement('canvas');
+    c.width = Math.max(1, Math.floor(W * dpr * 0.5)); c.height = Math.max(1, Math.floor(hAtre * dpr * 0.5));   // flou par nature : demi-définition
+    const x = c.getContext('2d');
+    x.scale(c.width / W, c.height / hAtre);
+    const g = x.createRadialGradient(W / 2, hAtre * 1.18, 0, W / 2, hAtre * 1.18, Math.max(W * 0.62, hAtre));
+    g.addColorStop(0, 'rgba(255,170,72,.34)'); g.addColorStop(0.4, 'rgba(232,96,28,.15)'); g.addColorStop(0.72, 'rgba(200,16,46,.05)'); g.addColorStop(1, 'rgba(200,16,46,0)');
+    x.fillStyle = g; x.fillRect(0, 0, W, hAtre);
+    lueurAtre = c;
+    const n = Math.max(6, Math.round(Math.min(30, (W * H) / 52000) * state.quality * budget().particules));
+    braises = Array.from({ length: n }, (_, i) => naitreBraise({ flocon: i % 3 === 0 }, true));
+  }
+  function naitreBraise(b, init) {
+    b.x = Math.random() * W; b.p = Math.random() * TAU; b.z = Math.random();
+    if (b.flocon) { b.y = init ? Math.random() * H : -12; b.v = 0.12 + b.z * 0.3; b.r = 3 + b.z * 5; }
+    else { b.y = H + 12 - (init ? Math.random() * H * 0.5 : 0); b.v = 0.25 + b.z * 0.6; b.r = 4 + b.z * 7; }
+    return b;
+  }
+  function dessinerNoel(t, dt) {
+    if (!lueurAtre) return;
+    const sp = dt / 16;
+    ctx.globalCompositeOperation = 'screen';
+    ctx.globalAlpha = 0.78 + 0.22 * Math.sin(t * 0.0011);     // l'âtre respire
+    ctx.drawImage(lueurAtre, 0, H - hAtre, W, hAtre);
+    for (const b of braises) {
+      if (b.flocon) {                                          // flocon d'or : descend lentement, scintille
+        b.y += b.v * sp; b.x += Math.sin(t * 0.0006 + b.p) * 0.22 * sp;
+        if (b.y > H + 12) naitreBraise(b, false);
+        ctx.globalAlpha = (0.16 + b.z * 0.3) * (0.6 + 0.4 * Math.sin(t * 0.0021 + b.p * 2));
+        ctx.drawImage(spriteFlocon, b.x - b.r, b.y - b.r, b.r * 2, b.r * 2);
+      } else {                                                 // braise : monte de la cheminée et s'éteint en altitude
+        b.y -= b.v * sp; b.x += Math.sin(t * 0.0013 + b.p) * 0.35 * sp;
+        const vie = (b.y - H * 0.42) / (H * 0.58);
+        if (vie <= 0) { naitreBraise(b, false); continue; }
+        ctx.globalAlpha = Math.min(1, vie * 1.6) * (0.3 + b.z * 0.45) * (0.65 + 0.35 * Math.sin(t * 0.008 + b.p * 3));
+        ctx.drawImage(spriteBraise, b.x - b.r, b.y - b.r, b.r * 2, b.r * 2);
+      }
+    }
+    ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
   }
   function resize() {
     W = cv.clientWidth; H = cv.clientHeight;
@@ -64,6 +235,14 @@ export function startAtmosphere(opts = {}) {
   }
   window.addEventListener('resize', resize);
   resize();
+  // changement d'habillage en direct (sélecteur flottant, touche K, autre onglet) : on repeint les calques, sans recréer les particules
+  if (typeof MutationObserver !== 'undefined') {
+    new MutationObserver(() => {
+      const v = racine.dataset.skin === 'noel2026';
+      if (v === noel) return;
+      noel = v; precalculer();
+    }).observe(racine, { attributes: true, attributeFilter: ['data-skin'] });
+  }
 
   function drawSky(t) {
     ctx.drawImage(fondCiel, 0, 0, W, H);
@@ -241,7 +420,9 @@ export function startAtmosphere(opts = {}) {
     drawSky(t);
     scenery.draw(ctx, T, W, H, t, state.speed);
     if (state.road) drawRoad(dt, t);
+    if (noel && calqueNoel) ctx.drawImage(calqueNoel, 0, 0, W, H);        // voile nuit d'hiver + constellation : 1 seul drawImage
     if (state.snow > 0) drawParticles(t, dt);
+    if (noel) dessinerNoel(t, dt);
     drawExtras(t);
     scenery.overlay(ctx, T, W, H, t, state.speed);
   }

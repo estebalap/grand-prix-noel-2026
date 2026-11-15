@@ -24,5 +24,17 @@ py -3 Intro_3D/v9_ring/render_v9.py --video --gpu --largeur 1920 --fps 60 --sort
 node Intro_3D/v9_ring/outils_v9/capturer_pit.js                         # recapture des vraies pages Pocket Pit (relais simulé)
 ```
 
+### Habillage optionnel « noel2026 » (`--da noel2026`, ou `?da=noel2026` dans l'adresse de `index.html`)
+Caustiques de Voronoï sur le ruban de piste, relief de Delaunay au-delà du mur LED, éclats de Lloyd à l'atterrissage du
+conteneur et à l'ouverture des rifts (`da_noel2026_v9.js`). Sans l'option, le film est rendu image pour image comme avant.
+Avec l'option, les sorties portent le suffixe `_noel2026` (planche, rapport, vidéo) : les références ne sont pas écrasées.
+
+```bash
+py -3 Intro_3D/v9_ring/render_v9.py --controle --da noel2026             # sorties/planche_v9_controle_strict_noel2026.png
+py -3 Intro_3D/v9_ring/render_v9.py --video --gpu --largeur 1920 --fps 60 --da noel2026 --sortie Trailer_GP_Noel_V9_noel2026.mp4
+```
+Sur le PC : `Intro_3D\LANCER_TRAILER_V9_NOEL2026.bat` fait les deux (contrôle puis vidéo).
+
+
 Contrôle strict : 18 clés, UI ≤ 20 %, zone centrale vide (sauf carte de fin ≥ 118 s), ≤ 3 textes, 0 collision voiture/décor,
 déterminisme vérifié (mêmes pixels en ordre inverse).

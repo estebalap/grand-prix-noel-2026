@@ -21,6 +21,8 @@ ARGS_GPU = ['--use-angle=d3d11', '--enable-gpu-rasterization', '--ignore-gpu-blo
 
 
 class Lecteur(http.server.SimpleHTTPRequestHandler):
+    protocol_version = 'HTTP/1.1'      # connexions persistantes : en HTTP/1.0 (une connexion par fichier), des centaines d'ouvertures / fermetures
+                                       # en rafale finissent en ERR_CONNECTION_RESET sous Windows et le chargement du film reste bloqué
     def log_message(self, *a): pass
     def handle(self):
         try: super().handle()
@@ -29,6 +31,9 @@ class Lecteur(http.server.SimpleHTTPRequestHandler):
 
 def serveur(port):
     socketserver.ThreadingTCPServer.allow_reuse_address = True
+    # file d'attente d'écoute : 5 par défaut. La page importe plus de cent modules et STL d'un coup (une connexion par
+    # requête) ; sous Windows une file pleine REFUSE la connexion (ERR_CONNECTION_RESET) et le chargement reste bloqué.
+    socketserver.ThreadingTCPServer.request_queue_size = 512; socketserver.ThreadingTCPServer.daemon_threads = True
     try: srv = socketserver.ThreadingTCPServer(('127.0.0.1', port), functools.partial(Lecteur, directory=RACINE))
     except OSError: srv = socketserver.ThreadingTCPServer(('127.0.0.1', 0), functools.partial(Lecteur, directory=RACINE))
     threading.Thread(target=srv.serve_forever, daemon=True).start(); return srv
@@ -85,8 +90,12 @@ async def main():
     ap.add_argument('--debut', type=float, default=0.0); ap.add_argument('--fin', type=float, default=None)
     ap.add_argument('--sub', type=int, default=1); ap.add_argument('--images', default=None); ap.add_argument('--parc', type=int, default=24)
     ap.add_argument('--sortie', default='trailer_v9.mp4'); ap.add_argument('--gpu', action='store_true'); ap.add_argument('--port', type=int, default=8793)
+    ap.add_argument('--da', default=None, choices=['noel2026'], help="habillage optionnel du film : « noel2026 » ajoute caustiques de Voronoï, relief de Delaunay et éclats de Lloyd (sans cette option, le film d'origine, image pour image)")
     a = ap.parse_args()
     if not (a.controle or a.video): ap.error('choisir --controle et/ou --video')
+    # avec --da, rien n'écrase les références du film d'origine : planche, rapport et vidéo par défaut portent un suffixe
+    suff = f'_{a.da}' if a.da else ''
+    if a.da and a.sortie == 'trailer_v9.mp4': a.sortie = f'trailer_v9{suff}.mp4'
     from playwright.async_api import async_playwright
     os.makedirs(SORTIES, exist_ok=True)
     plan = json.load(open(os.path.join(ICI, 'data', 'plan_v9.json'), encoding='utf-8'))
@@ -99,7 +108,7 @@ async def main():
             page.on('pageerror', lambda e: erreurs.append('pageerror : ' + str(e)))
             page.on('console', lambda m: erreurs.append(f'{m.type} : {m.text}') if m.type in ('error', 'warning') else None)
             page.on('response', lambda r: erreurs.append(f'ressource {r.status} : {r.url}') if r.status >= 400 else None)
-            await page.goto(f'http://127.0.0.1:{port}/{PAGE}?capture=1&l={L}&sub={a.sub}&parc={a.parc}&qualite={"master" if a.gpu else "apercu"}')
+            await page.goto(f'http://127.0.0.1:{port}/{PAGE}?capture=1&l={L}&sub={a.sub}&parc={a.parc}&qualite={"master" if a.gpu else "apercu"}{"&da=" + a.da if a.da else ""}')
             print(f'Chargement ({L}x{round(L * 9 / 16)}) ...', flush=True); t0 = time.time()
             await page.wait_for_function('window.pret === true || !!window.erreurFilm', timeout=1800000)
             e = await page.evaluate('window.erreurFilm || null')
@@ -124,13 +133,13 @@ async def main():
                     s = await page.evaluate('window.statsHUD()'); s['collisions'] = await page.evaluate('window.statsCollisions()'); stats.append(s); verdicts.append(verdict(r, s, plan))
                     print(f"  {k + 1:02d}/{N}  t={r['t']:6.2f}  {r['label'][:40]:40s}  UI {100 * s['surface']:4.1f}%  centre {100 * s['zone_sacree']:4.1f}%  textes {s['nb_textes']}  {'OK' if not verdicts[-1] else 'REJET ' + str(verdicts[-1])}", flush=True)
                 diff = [reperes[k]['label'] for k in range(N - 1, -1, -1) if hashlib.sha1(await image(page, reperes[k]['t'])).hexdigest() != hashlib.sha1(vign[k]).hexdigest()]
-                chemin = os.path.join(SORTIES, 'planche_v9_controle_strict.png'); planche(vign, reperes, stats, verdicts, chemin)
+                chemin = os.path.join(SORTIES, f'planche_v9_controle_strict{suff}.png'); planche(vign, reperes, stats, verdicts, chemin)
                 rapport = {'version': 'v9', 'date': time.strftime('%Y-%m-%dT%H:%M:%S'), 'cles': [{**r, **s, 'rejet': v} for r, s, v in zip(reperes, stats, verdicts)],
                            'rejets': sum(1 for v in verdicts if v), 'determinisme': {'verdict': 'identique' if not diff else 'différent', 'differences': diff},
                            'erreurs_console': erreurs[:]}
                 tl = os.path.join(ICI, 'data', 'timeline_v9.json')
                 if os.path.exists(tl): rapport['son'] = {k: v for k, v in json.load(open(tl, encoding='utf-8')).items() if k in ('bilan', 'mix', 'voix_off')}
-                json.dump(rapport, open(os.path.join(SORTIES, 'controle_v9.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+                json.dump(rapport, open(os.path.join(SORTIES, f'controle_v9{suff}.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
                 print('Planche :', chemin, '| rejets automatiques :', rapport['rejets'], '| déterminisme :', rapport['determinisme']['verdict'], flush=True)
                 if rapport['rejets'] or diff: code = 2
                 await page.close()

@@ -3,6 +3,10 @@
 
 import { buildConceptCar } from './concept_cars.js';
 import { palier, budget, boucle, dprPour, onNiveau } from './perf.js';
+/* Habillage « noel2026 » : podium du Gala et sublimation des voitures. Objets SUPPLÉMENTAIRES, affichés seulement sous cet
+   habillage ; le sol, les lumières et les matériaux d'origine sont masqués ou restaurés, jamais modifiés. */
+import { creerPlateauNoel2026, surChangementSkin } from './geometrie_da_3d.js';
+import { envNoel2026, appliquerSkinVoiture, tickNoel2026, rugirNoel2026, libererSublimation } from './sublimation_voitures_3d.js';
 
 const T = () => window.THREE;
 
@@ -202,6 +206,7 @@ export function createStage(canvas, { camera: camOpts = {}, floor = true } = {})
   const rim = new THREE.SpotLight(0xff4d6d, 1.6, 40, 0.6, 0.6, 1); rim.position.set(-7, 5, -5); scene.add(rim);
   const rim2 = new THREE.SpotLight(0x6ab0ff, 1.4, 40, 0.6, 0.6, 1); rim2.position.set(7, 4, -6); scene.add(rim2);
 
+  const solOrigine = [];                     // sol d'origine (récepteur d'ombre + nappe dorée) : masqué sous « noel2026 », jamais modifié
   if (floor) {
     // sol : récepteur d'ombre + nappe de lumière dorée à bord fondu (aucun bord dur visible)
     const sh = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.ShadowMaterial({ opacity: 0.55 }));
@@ -215,6 +220,7 @@ export function createStage(canvas, { camera: camOpts = {}, floor = true } = {})
     const tex = new THREE.CanvasTexture(cv);
     const pool = new THREE.Mesh(new THREE.PlaneGeometry(9, 9), new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
     pool.rotation.x = -Math.PI / 2; pool.position.y = 0.003; scene.add(pool);
+    solOrigine.push(sh, pool);
   }
 
   // poussière d'or
@@ -227,6 +233,91 @@ export function createStage(canvas, { camera: camOpts = {}, floor = true } = {})
   const holder = new THREE.Group(); scene.add(holder);
   let current = null, spinSpeed = 0.5, t0 = performance.now(), running = true, raf = 0, autoOrbit = true, popT = 1;
   let jetonPantheon = 0;                     // annule un chargement de trophée réel devenu obsolète
+
+  /* ---- habillage « noel2026 » : podium (construit UNE fois, affiché / masqué) et voiture sublimée ---- */
+  const RAYON_PLATEAU = 1.95, BORD_PLATEAU = 1.13;      // disque + double anneau d'or : ce qui doit toujours tenir dans l'image
+  const TICK_CONCEPT = { roues: false, avant: 1 }, TICK_BOLIDE = { roues: true, avant: 1 };   // objets réutilisés (aucune allocation par image)
+  const etat = { habillage: 'nintendo', bolide3d: null, voiture: null, podium: false, repli: null, images: 0 };   // état lisible (contrôles automatiques)
+  Object.defineProperty(etat, 'enScene', { enumerable: true, get: () => holder.children.length });      // objets exposés sur le plateau (0 ou 1, jamais 2)
+  let skin = 'nintendo', plateau = null, receveurNoel = null, envNoel = null, detruit = false;
+  let voiture = null;                        // { type, objet, couleur, avant, roues, cache, modele } : la voiture exposée (concept-car ou bolide)
+  let jetonVoiture = 0;                      // annule une construction de bolide devenue obsolète (clics rapprochés)
+  let tRugi = -10;                           // instant du dernier « Faire rugir » (emballement des roues des concept-cars)
+  function construirePlateau() {
+    envNoel = envNoel2026(THREE, renderer);
+    plateau = creerPlateauNoel2026(THREE, renderer, { rayon: RAYON_PLATEAU, couronne: 1.15, relief: 0.24, particules: Math.round(64 * budget().particules), envMap: envNoel, couronneAutonome: true });
+    // couronne facettée non éclairée (ombrage cuit) : les projecteurs rouge et bleu d'origine ne la teintent plus en prune
+    scene.add(plateau);
+    // les ombres portées (trophées, voitures) continuent de tomber sur le podium : récepteur supplémentaire, limité au disque
+    receveurNoel = new THREE.Mesh(new THREE.CircleGeometry(RAYON_PLATEAU, 64), new THREE.ShadowMaterial({ opacity: 0.4 }));
+    receveurNoel.rotation.x = -Math.PI / 2; receveurNoel.position.y = 0.02; receveurNoel.renderOrder = 2; receveurNoel.receiveShadow = true; receveurNoel.name = 'receveur_noel2026';
+    plateau.add(receveurNoel);
+  }
+  /** Podium accordé à ce qui est exposé : taille nominale sous une voiture, élargi sous un trophée (socles plus larges). */
+  function accorderPlateau() { if (plateau) plateau.scale.setScalar(voiture || !current ? 1 : 1.25); }
+  /** Concept-car DÉJÀ construit (shared/concept_cars.js n'est pas modifié) : repère ses roues à l'exécution. Une roue est un
+      groupe, enfant direct de la caisse, dont le premier maillage est le pneu (LatheGeometry). L'étrier de frein, fixe, est le
+      premier maillage extrudé du groupe (buildWheel l'ajoute avant la face de jante). Le reste (pneu, crampons, flanc blanc,
+      fût, disque, jante, écrous) est rangé sous un groupe « tourne » — sur CETTE instance affichée seulement, à la première
+      bascule en « noel2026 ». sens = −1 pour le flanc −z (roue retournée de π : elle doit tourner en sens inverse). */
+  function rouesConcept(racine) {
+    const caisse = racine.children[0] && racine.children[0].children[0], roues = [];
+    if (!caisse) return roues;
+    for (const g of caisse.children.slice()) {
+      const pneu = g.children[0];
+      if (g.isMesh || !pneu || !pneu.isMesh || !pneu.geometry || pneu.geometry.type !== 'LatheGeometry') continue;
+      const etrier = g.children.find((c) => c.isMesh && c.geometry && c.geometry.type === 'ExtrudeGeometry');
+      const tourne = new THREE.Group(); tourne.name = 'tourne';
+      for (const c of g.children.slice()) if (c !== etrier) tourne.add(c);
+      g.add(tourne);
+      roues.push({ tourne, sens: Math.abs(g.rotation.y) > 1 ? -1 : 1 });
+    }
+    return roues;
+  }
+  /** Ombre de contact d'origine du concept-car : le plan ajouté juste après la lueur sous caisse (userData.under). */
+  function ombreConcept(under) {
+    const freres = under && under.parent ? under.parent.children : [], o = freres[freres.indexOf(under) + 1];
+    return o && o.isMesh && o.geometry && o.geometry.type === 'PlaneGeometry' && o.material && o.material.isMeshBasicMaterial ? o : null;
+  }
+  function habillerVoiture() {
+    if (!voiture) return;
+    const noel = skin === 'noel2026';
+    if (noel && voiture.type === 'concept' && !voiture.roues) voiture.roues = rouesConcept(voiture.objet);
+    // lueur et ombre d'origine du concept-car : masquées sous « noel2026 » (remplacées par le kit), et dès AVANT la première
+    // sublimation, pour que la boîte englobante qui dimensionne le kit ne compte que la carrosserie
+    for (const o of voiture.cache) o.visible = !noel;
+    appliquerSkinVoiture(voiture.objet, skin, { THREE, renderer, couleur: voiture.couleur, avant: voiture.avant, roues: voiture.type === 'concept' ? [] : null });
+    if (noel) reglerKit(voiture.objet);
+  }
+  /** Kit accordé à cette scène, par l'état que le socle expose (le socle n'est pas réécrit) :
+      - ombre, halo et lueur rubis remontés juste AU-DESSUS du disque du podium (le socle les pose à 1,4 à 2 % de la hauteur
+        de la voiture : pour une voiture d'une unité de haut, c'est sous le disque, posé à y = 0,012) ;
+      - halo et faisceaux renforcés (le disque à caustiques est très lumineux : à la force du socle, on ne les voit pas). */
+  function reglerKit(objet) {
+    const e = objet.userData.noel2026;
+    if (!e) return;
+    const k = objet.scale.y || 1;
+    if (e.ombre) e.ombre.position.y = 0.026 / k;
+    if (e.halo) { e.halo.position.y = 0.03 / k; e.halo.material.color.multiplyScalar(2.2); }      // la couleur vient d'être reposée par le socle
+    if (e.feu) e.feu.position.y = 0.034 / k;
+    if (e.matFaisceau && !e.faisceauRegle) { e.faisceauRegle = true; e.matFaisceau.uniforms.uCouleur.value.multiplyScalar(3); }
+  }
+  function libererVoiture() {
+    if (!voiture) return;
+    libererSublimation(voiture.objet);
+    for (const o of voiture.cache) o.visible = true;
+    if (voiture.modele) voiture.modele.dispose();
+    voiture = null; etat.voiture = null; etat.bolide3d = null;
+  }
+  function appliquerHabillage(s) {
+    skin = s; etat.habillage = s;
+    const noel = s === 'noel2026' && floor;
+    if (noel && !plateau) construirePlateau();
+    if (plateau) plateau.visible = noel;
+    for (const o of solOrigine) o.visible = !noel;
+    etat.podium = !!(plateau && plateau.visible);
+    accorderPlateau(); habillerVoiture();
+  }
   const perf = { n: 0, acc: 0, fps: 60, downgrades: 0 };
 
   function size() {
@@ -258,8 +349,23 @@ export function createStage(canvas, { camera: camOpts = {}, floor = true } = {})
       const d = camState.fit.R / Math.sin(Math.min(vf, hf)) * 0.94;
       camState.r = Math.sqrt(Math.max(1, d * d - camState.h * camState.h)); camState.look = camState.fit.H * 0.42;
     }
-    camera.position.set(Math.cos(camState.a) * camState.r, camState.h, Math.sin(camState.a) * camState.r);
+    let rCam = camState.r;
+    if (plateau && plateau.visible) {       // « noel2026 » : le podium (disque + anneaux d'or) n'est jamais coupé sur les côtés
+      const hf = Math.atan(Math.tan((camera.fov * Math.PI) / 360) * camera.aspect);
+      const rb = RAYON_PLATEAU * BORD_PLATEAU * plateau.scale.x, dMin = rb / Math.tan(hf) + rb * 0.3;
+      rCam = Math.max(rCam, Math.sqrt(Math.max(1, dMin * dMin - camState.h * camState.h)));
+      // … ni en bas : le bord avant du podium reste dans le champ vertical
+      const vf = (camera.fov * Math.PI) / 360;
+      for (let i = 0; i < 14 && Math.atan(camState.h / Math.max(0.5, rCam - rb)) - Math.atan((camState.h - camState.look) / rCam) > vf * 0.88; i++) rCam *= 1.05;
+      plateau.userData.maj(now / 1000);
+    }
+    camera.position.set(Math.cos(camState.a) * rCam, camState.h, Math.sin(camState.a) * rCam);
     camera.lookAt(0, camState.look, 0);
+    if (voiture && skin === 'noel2026') {   // vie mécanique : ralenti, cabrage, phares ; roues des concept-cars (flanc −z retourné : sens inverse)
+      const ts = now / 1000;
+      tickNoel2026(voiture.objet, ts, dt, voiture.type === 'concept' ? TICK_CONCEPT : TICK_BOLIDE);
+      if (voiture.roues) { const w = (2.2 + 14 * Math.exp(-5 * Math.max(0, ts - tRugi))) * dt; for (let i = 0; i < voiture.roues.length; i++) voiture.roues[i].tourne.rotation.z -= voiture.roues[i].sens * w; }
+    }
     if (current) {
       if (popT < 1) { popT = Math.min(1, popT + dt * 2.6); const e = 1 - Math.pow(1 - popT, 3); current.scale.setScalar((current.userData.baseScale || 1) * (0.6 + 0.4 * e)); current.position.y = (1 - e) * 1.5; }
       current.rotation.y += dt * spinSpeed * (current.userData.turn ?? 1);
@@ -272,14 +378,27 @@ export function createStage(canvas, { camera: camOpts = {}, floor = true } = {})
     p.needsUpdate = true;
     key.intensity = 2.2 + Math.sin(now * 0.0012) * 0.15;
     renderer.render(scene, camera);
+    etat.images++;
   }
   tache = boucle('stage3d:' + (canvas.id || 'c') + ':' + Math.random().toString(36).slice(2, 6), frame, { fps: 60, premierPlan: true });
 
   function dispose3(o) { o.traverse((c) => { if (c.geometry) c.geometry.dispose(); if (c.material) { (Array.isArray(c.material) ? c.material : [c.material]).forEach((m) => m.dispose()); } }); }
   function show(obj, { scale = 1, turn = 1 } = {}) {
-    if (current) { holder.remove(current); if (!current.userData.enCache) dispose3(current); }      // les trophées du Panthéon restent en cache
+    if (current) { holder.remove(current); libererVoiture(); if (!current.userData.enCache) dispose3(current); }      // les trophées du Panthéon restent en cache
     current = obj; obj.userData.baseScale = scale; obj.userData.turn = turn; popT = 0; holder.add(obj); holder.visible = true;
+    accorderPlateau();
   }
+  /** Expose une voiture : un porteur reçoit l'animation d'entrée et la rotation, la voiture elle-même reste libre pour la
+      vie mécanique de « noel2026 » (ralenti, cabrage). Les trophées ne passent pas ici : pas de kit lumineux pour eux. */
+  function exposerVoiture(v, tick) {
+    const porteur = new THREE.Group(); porteur.name = 'porteur-voiture'; porteur.add(v.objet);
+    if (tick) porteur.userData.tick = tick;
+    show(porteur, { scale: 1 });
+    voiture = v; etat.voiture = v.type;
+    accorderPlateau(); habillerVoiture();
+  }
+  function vider() { if (current) { holder.remove(current); libererVoiture(); if (!current.userData.enCache) dispose3(current); current = null; } }
+  const desabonnerSkin = surChangementSkin(appliquerHabillage);
   /* Cache des trophées du Panthéon (modèle -> Promise<{ g, k, sz }>) : parsés UNE fois, réaffichés instantanément ensuite.
      Ainsi l'ancien trophée procédural n'apparaît plus jamais le temps d'un chargement. */
   const cachePantheon = new Map();
@@ -302,10 +421,10 @@ export function createStage(canvas, { camera: camOpts = {}, floor = true } = {})
   }
   return {
     renderer, scene, camera,
-    showTrophy(id) { jetonPantheon++; const b = TROPHY_BUILDERS[id] || TROPHY_BUILDERS.grandprix; camState.fit = null; camState.r = 8.2; camState.h = 2.6; camState.look = 1.5; show(b(THREE)); },
+    showTrophy(id) { jetonPantheon++; jetonVoiture++; const b = TROPHY_BUILDERS[id] || TROPHY_BUILDERS.grandprix; camState.fit = null; camState.r = 8.2; camState.h = 2.6; camState.look = 1.5; show(b(THREE)); },
     /** Trophée RÉEL du Panthéon (STL de montage imprimées sur la P1S) ; repli sur le modèle procédural si indisponible. */
     async showPantheon(modele, repli = 'grandprix') {
-      const jeton = ++jetonPantheon;
+      const jeton = ++jetonPantheon; jetonVoiture++;
       if (current) holder.visible = false;                         // rien d'autre ne s'affiche pendant le chargement (pas d'ancien trophée)
       try {
         const { g, k, sz } = await trophePantheon(modele);
@@ -322,17 +441,68 @@ export function createStage(canvas, { camera: camOpts = {}, floor = true } = {})
     prechargerPantheon(modeles) { for (const m of modeles || []) if (m) trophePantheon(m).catch(() => {}); },
     /** Concept-car de l'écurie (objet équipe ou numéro). */
     showConcept(team) {
+      jetonVoiture++;
       const car = buildConceptCar(team, { quality });
       const b = new THREE.Box3().setFromObject(car), sz = b.getSize(new THREE.Vector3());
       camState.h = 2.4; camState.fit = { R: 0.5 * Math.hypot(Math.max(sz.x, sz.z), Math.min(sz.x, sz.z), sz.y * 0.8), H: sz.y };
-      show(car, { scale: 1 });
+      const ud = car.userData, spec = ud.concept || {};
+      const couleur = team && typeof team === 'object' && Array.isArray(team.colors) && team.colors.length ? carPalette(team.colors)[0] : (spec.glow || spec.accent || '#efb034');
+      exposerVoiture({ type: 'concept', objet: car, couleur, avant: 1, roues: null, cache: [ud.under, ombreConcept(ud.under)].filter(Boolean), modele: null }, ud.tick);      // l'avant d'un concept-car regarde +x
     },
+    /**
+     * Bolide sculpté (shared/m3d) en vrai 3D temps réel sur le plateau : mis à l'échelle du podium, roues qui tournent,
+     * cadrage automatique. Sous « noel2026 » : vernis, kit lumineux et halo à la couleur de la rareté (carData).
+     * Clics rapprochés : seul le dernier bolide demandé s'affiche. Renvoie true si le bolide est exposé ; false s'il a été
+     * remplacé entre-temps ou si le code n'a pas de modèle sculpté (plateau alors vide, raison dans etat.repli — jamais d'exception).
+     */
+    async showBolide3D(code, carData = null) {
+      const jeton = ++jetonVoiture; jetonPantheon++;
+      etat.repli = null;
+      if (current && !(voiture && voiture.type === 'bolide')) holder.visible = false;      // pas de concept-car ni de trophée qui traîne pendant le chargement
+      let m = null;
+      try {
+        const [{ construireBolide3D }, { infoRarete }] = await Promise.all([import('./bolides3d.js'), import('./rarete.js')]);
+        if (jeton !== jetonVoiture || detruit) return false;
+        m = await construireBolide3D(code, { THREE, envMap: scene.environment });
+        if (jeton !== jetonVoiture || detruit) { m.dispose(); return false; }
+        // tient sur le podium : longueur ramenée à celle d'un concept-car, hauteur plafonnée (locomotive, hélicoptère)
+        const sz = new THREE.Box3().setFromObject(m.groupe).getSize(new THREE.Vector3());
+        const k = Math.min(2.9 / Math.max(sz.x, sz.z, 1e-3), 1.7 / Math.max(sz.y, 1e-3));
+        m.groupe.scale.setScalar(k); sz.multiplyScalar(k);
+        m.groupe.traverse((o) => { if (o.isMesh) o.castShadow = true; });
+        camState.h = 2.4; camState.fit = { R: 0.54 * Math.hypot(Math.max(sz.x, sz.z), Math.min(sz.x, sz.z), sz.y * 0.8), H: sz.y };      // un peu d'air : ailerons et becquets jamais au ras du cadre
+        const modele = m;
+        exposerVoiture({ type: 'bolide', objet: m.groupe, couleur: carData ? infoRarete(carData).couleur : '#efb034', avant: 1, roues: null, cache: [], modele },
+          (t, dt) => modele.maj(dt, skin === 'noel2026' ? 0 : 1, t));      // « noel2026 » : les roues sont entraînées par tickNoel2026 (emballement au rugissement)
+        m = null;
+        etat.bolide3d = code;
+        return true;
+      } catch (e) {
+        if (m) { try { m.dispose(); } catch (e2) { /* déjà libéré */ } }
+        if (jeton !== jetonVoiture || detruit) return false;
+        vider(); camState.fit = null;
+        etat.repli = (e && e.message) || 'modèle 3D indisponible';
+        return false;
+      }
+    },
+    /** « Faire rugir » : cabrage et flash des phares de la voiture exposée (sous « noel2026 » seulement). Renvoie true si l'effet part. */
+    rugir() { if (!voiture || skin !== 'noel2026') return false; tRugi = performance.now() / 1000; return rugirNoel2026(voiture.objet); },
+    /** Tourne la caméra autour du plateau (glisser du doigt ou de la souris), en radians. */
+    rotate(da) { camState.a -= da; },
+    /** État lisible : { habillage, bolide3d (code exposé ou null), voiture ('concept' | 'bolide' | null), podium, repli, images (compteur d'images rendues), enScene (objets sur le plateau) }. */
+    get etat() { return etat; },
     setView(v) { Object.assign(camState, v); },
     get fps() { return Math.round(perf.fps); }, get quality() { return quality; }, get pixelRatio() { return dpr; },
-    showCar(colors) { camState.fit = null; camState.r = 8.4; camState.h = 2.2; camState.look = 0.7; const c = buildCar(colors); show(c, { scale: 1.15 }); },
+    showCar(colors) { jetonVoiture++; camState.fit = null; camState.r = 8.4; camState.h = 2.2; camState.look = 0.7; const c = buildCar(colors); show(c, { scale: 1.15 }); },
     setSpin(v) { spinSpeed = v; }, setOrbit(v) { autoOrbit = v; },
     setRunning(v) { running = v; tache.pause(!(v && visible)); },
     flash() { key.intensity = 8; },
-    dispose() { tache.arreter(); desabonner(); if (io) io.disconnect(); if (current) dispose3(current); renderer.dispose(); },
+    dispose() {
+      detruit = true; jetonVoiture++; tache.arreter(); desabonner(); desabonnerSkin(); if (io) io.disconnect();
+      libererVoiture(); if (current) dispose3(current);
+      if (plateau) { scene.remove(plateau); plateau.userData.dispose(); receveurNoel.geometry.dispose(); receveurNoel.material.dispose(); }
+      if (envNoel) envNoel.dispose();
+      renderer.dispose();
+    },
   };
 }

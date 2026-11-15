@@ -53,3 +53,84 @@ html.capture #stage{position:fixed;inset:0;border-radius:0}
   #rail{min-width:0}
 }
 
+
+/* ===== Habillage « noel2026 » ===== */
+/* Panthéon « vitrine d'horlogerie ». Ce fichier est chargé AVANT shared/da_noel2026.css : les règles ci-dessous portent une
+   spécificité supérieure à celle du socle là où elles doivent reprendre la main. */
+:root[data-skin="noel2026"]{background:#040814}
+/* couche 0 : voile nuit d'hiver par-dessus l'atmosphère (ses nappes restent sinon violettes sous le calque de fx.js) */
+:root[data-skin="noel2026"] .vignette{background:radial-gradient(120% 90% at 50% 40%,transparent 55%,rgba(3,5,14,.6) 100%),
+  linear-gradient(180deg,rgba(4,8,20,.5),rgba(11,21,40,.58) 52%,rgba(23,11,28,.66))}
+/* en-tête : titre et onglets sur une ligne, sans contact (défilement horizontal de secours sur écran étroit) */
+@media (min-width:901px){
+  :root[data-skin="noel2026"] #pt>header{gap:22px}
+  :root[data-skin="noel2026"] #pt>header .brand{flex:none;max-width:56%}
+  :root[data-skin="noel2026"] #pt>header .brand b{font-size:36px;letter-spacing:.08em}
+  :root[data-skin="noel2026"] #pt>header .brand .eyebrow{font-size:11px;letter-spacing:.3em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  :root[data-skin="noel2026"] #pt #modes{flex:1 1 auto;min-width:0;gap:6px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none;padding:18px 4px;margin:0 -4px}
+  :root[data-skin="noel2026"] #pt #modes::-webkit-scrollbar{display:none}
+  :root[data-skin="noel2026"] #pt #modes>:first-child{margin-left:auto}
+  :root[data-skin="noel2026"] #pt #modes button,:root[data-skin="noel2026"] #pt #modes .lk{flex:none;padding:.68em 1.15em;font-size:12.5px;letter-spacing:.1em;line-height:1.2}
+  :root[data-skin="noel2026"] #pt #modes #ecl+.lk{margin-left:12px}
+}
+:root[data-skin="noel2026"] #pt #modes a.lk{color:var(--gold-2)}
+/* rail : tiroir de vitrine, pastilles de rareté serties (--rc conservée), poinçon de validation sapin */
+:root[data-skin="noel2026"] #pt #rail{padding:10px 8px 60px;gap:3px}
+:root[data-skin="noel2026"] #pt #rail .sep{margin:12px 6px 6px;padding-bottom:6px;border-bottom:1px solid rgba(255,228,158,.2);font-weight:700}
+:root[data-skin="noel2026"] #pt #rail .sep:first-child{margin-top:4px}
+:root[data-skin="noel2026"] #pt #rail button{opacity:.82;font-weight:700;border-radius:11px;padding:8px 10px}
+:root[data-skin="noel2026"] #pt #rail button:hover{opacity:1;background:rgba(255,236,190,.07);transform:translateX(3px)}
+:root[data-skin="noel2026"] #pt #rail button:active{transform:translateX(1px) scale(.98);transition-duration:.06s}
+:root[data-skin="noel2026"] #pt #rail button.on{opacity:1;box-shadow:inset 2px 0 0 var(--gold-3),inset 0 1px 0 rgba(255,244,214,.14)}
+:root[data-skin="noel2026"] #pt #rail .pastille{width:12px;height:12px;margin:0 2px;box-shadow:0 0 0 1.5px rgba(3,5,14,.85),0 0 0 3px rgba(255,228,158,.6),0 0 12px var(--rc)}
+:root[data-skin="noel2026"] #pt #rail .ok{background:linear-gradient(180deg,#5fe0ac,#27b983);color:#04200f;box-shadow:0 0 0 1px rgba(3,5,14,.7),0 0 0 2px rgba(190,255,225,.35)}
+/* écrin de la scène : cadre d'or et ferrures posés AU-DESSUS du canvas (opaque), jamais en mode capture */
+:root[data-skin="noel2026"]:not(.capture) #pt #stage::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:
+    linear-gradient(var(--gold-3),var(--gold-3)) left 14px top 14px/22px 1.5px no-repeat,linear-gradient(var(--gold-3),var(--gold-3)) left 14px top 14px/1.5px 22px no-repeat,
+    linear-gradient(var(--gold-3),var(--gold-3)) right 14px top 14px/22px 1.5px no-repeat,linear-gradient(var(--gold-3),var(--gold-3)) right 14px top 14px/1.5px 22px no-repeat,
+    linear-gradient(var(--gold-3),var(--gold-3)) left 14px bottom 14px/22px 1.5px no-repeat,linear-gradient(var(--gold-3),var(--gold-3)) left 14px bottom 14px/1.5px 22px no-repeat,
+    linear-gradient(var(--gold-3),var(--gold-3)) right 14px bottom 14px/22px 1.5px no-repeat,linear-gradient(var(--gold-3),var(--gold-3)) right 14px bottom 14px/1.5px 22px no-repeat;
+  box-shadow:inset 0 0 0 4px rgba(3,5,14,.55),inset 0 0 0 5px rgba(239,176,52,.28),inset 0 0 70px rgba(0,0,0,.45)}
+/* mode capture (?capture=1) : la scène reste plein cadre et nue, comme sous les autres habillages (le socle y posait cadre et arrondi) */
+:root[data-skin="noel2026"].capture #pt #stage{border:0;border-radius:0;box-shadow:none}
+/* cartel : plaque de laiton sous le trophée (seulement quand elle porte un nom) */
+:root[data-skin="noel2026"] #pt #cartel:not(:empty){bottom:26px;z-index:1;padding:10px 24px 12px;border:1px solid;border-color:var(--givre) var(--ombre-arete) var(--ombre-arete) var(--givre);border-radius:12px;
+  background:linear-gradient(180deg,rgba(255,244,214,.08),transparent 45%),rgba(6,10,22,.74);box-shadow:0 12px 28px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,244,214,.18)}
+:root[data-skin="noel2026"] #pt #cartel b{font-weight:800;letter-spacing:.08em;text-wrap:balance}
+:root[data-skin="noel2026"] #pt #cartel span{font-weight:600}
+/* fiche technique : étiquettes serties, libellés d'or, chiffres tabulaires alignés à droite */
+:root[data-skin="noel2026"] #pt .panel{padding:26px 26px 24px}
+:root[data-skin="noel2026"] #pt .panel h2{font-size:32px;letter-spacing:.03em;margin:12px 0 8px;text-wrap:balance}
+:root[data-skin="noel2026"] #pt .cat,:root[data-skin="noel2026"] #pt .valid{border-radius:7px;padding:4px 10px;margin:0 6px 6px 0;letter-spacing:.14em;
+  box-shadow:0 0 0 1px rgba(3,5,14,.85),0 0 0 2px rgba(255,228,158,.4),inset 0 1px 0 rgba(255,255,255,.14)}
+:root[data-skin="noel2026"] #pt .cat.officiel{background:rgba(239,176,52,.16);color:var(--gold-2);border-color:rgba(239,176,52,.6)}
+:root[data-skin="noel2026"] #pt .cat.loufoque{background:rgba(200,16,46,.22);color:#ffc2ca;border-color:rgba(232,54,79,.65)}
+:root[data-skin="noel2026"] #pt .valid{background:rgba(39,185,131,.16);color:#a5f3d3;border-color:rgba(39,185,131,.6)}
+:root[data-skin="noel2026"] #pt .valid.ko{background:rgba(200,16,46,.2);color:#ffc2ca;border-color:rgba(232,54,79,.6)}
+:root[data-skin="noel2026"] #pt .kv{grid-template-columns:112px 1fr;gap:7px 14px;margin-top:14px;font-variant-numeric:tabular-nums lining-nums}
+:root[data-skin="noel2026"] #pt .kv b{font:700 11.5px/1.7 var(--font-display);letter-spacing:.14em;text-transform:uppercase;color:var(--gold-2)}
+:root[data-skin="noel2026"] #pt .kv span{color:var(--ink);font-weight:600}
+:root[data-skin="noel2026"] #pt .fils{gap:7px;margin-top:16px}
+:root[data-skin="noel2026"] #pt .fil{padding:5px 10px;border-radius:9px;font-weight:600;border:1px solid;border-color:rgba(255,228,158,.34) rgba(3,5,14,.6) rgba(3,5,14,.6) rgba(255,228,158,.34);
+  background:linear-gradient(155deg,rgba(255,236,190,.09),rgba(255,236,190,.02));font-variant-numeric:tabular-nums}
+:root[data-skin="noel2026"] #pt .fil i{color:var(--gold-2)}
+:root[data-skin="noel2026"] #pt .sw{border-radius:50%;box-shadow:0 0 0 1px rgba(3,5,14,.8),0 0 0 2px rgba(255,228,158,.55)}
+:root[data-skin="noel2026"] #pt .pcs{font-variant-numeric:tabular-nums lining-nums}
+:root[data-skin="noel2026"] #pt .pcs th{font:700 10.5px var(--font-display);letter-spacing:.16em;text-transform:uppercase;color:var(--gold-2);padding:4px 5px 7px;border-bottom:1px solid rgba(255,228,158,.34)}
+:root[data-skin="noel2026"] #pt .pcs td{padding:7px 5px;border-bottom:1px dotted rgba(255,228,158,.16);font-weight:600}
+:root[data-skin="noel2026"] #pt .pcs th:nth-child(n+2):nth-child(-n+4),:root[data-skin="noel2026"] #pt .pcs td:nth-child(n+2):nth-child(-n+4){text-align:right}
+:root[data-skin="noel2026"] #pt .pcs td:last-child{text-align:right}
+:root[data-skin="noel2026"] #pt .pcs tbody tr:hover td{background:rgba(255,236,190,.05)}
+:root[data-skin="noel2026"] #pt code{color:var(--gold-2);font-variant-numeric:tabular-nums}
+:root[data-skin="noel2026"] #pt .small{color:var(--ink-faint);line-height:1.5}
+@media (max-width:900px){
+  :root[data-skin="noel2026"] #pt #rail{padding:8px;gap:4px;align-items:center}
+  :root[data-skin="noel2026"] #pt #rail button:hover{transform:none}
+  :root[data-skin="noel2026"] #pt .panel{padding:18px 18px 16px}
+  :root[data-skin="noel2026"] #pt .panel h2{font-size:clamp(22px,6.4vw,28px)}
+  :root[data-skin="noel2026"] #pt #cartel:not(:empty){bottom:12px;padding:7px 14px 8px;max-width:92%}
+  :root[data-skin="noel2026"] #pt #cartel b{font-size:17px}
+  :root[data-skin="noel2026"] #pt #cartel span{font-size:12.5px}
+  :root[data-skin="noel2026"] #pt #info{padding-bottom:50px}
+}

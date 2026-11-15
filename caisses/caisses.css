@@ -31,3 +31,98 @@ textarea,input.fld{width:100%;background:rgba(0,0,0,.4);border:1px solid var(--h
 .ok{color:#3ddc97}.ko{color:#ff6b6b}
 @media (max-width:900px){#sc{grid-template-columns:1fr;grid-template-rows:auto 48vh 1fr;grid-template-areas:"hd" "st" "inf";padding:0 12px 12px}
   header{flex-wrap:wrap;padding:10px 0}.brand b{font-size:26px}.liens{display:none}#info{min-height:0}}
+
+/* ===== Habillage « noel2026 » ===== */
+/* Atelier mécatronique P1S & coffrets de Noël : écrin de velours nuit serti d'or, paliers de verre, pastilles serties. */
+html:root[data-skin="noel2026"]{background:#040814}
+/* le socle habille « #hud » comme le bandeau de la TV : ici c'est la rangée flottante de la scène, on la laisse nue */
+:root[data-skin="noel2026"] #sc #hud{background:none;backdrop-filter:none;-webkit-backdrop-filter:none;border:0;box-shadow:none;gap:12px;padding:0 14px;flex-wrap:wrap;bottom:32px}
+:root[data-skin="noel2026"] #sc .brand b{font-size:36px;white-space:nowrap}
+:root[data-skin="noel2026"] #sc header{gap:14px}
+:root[data-skin="noel2026"] #fams button,:root[data-skin="noel2026"] .liens .lk{padding:.68em 1.15em;font-size:13px;letter-spacing:.12em}
+/* écrin de la scène 3D : ferrures d'or aux deux coins, lueur de braise sous les coffrets */
+:root[data-skin="noel2026"] #sc #stage::before,:root[data-skin="noel2026"] #sc #stage::after{content:"";position:absolute;z-index:2;width:30px;height:30px;border:2px solid var(--gold-3);pointer-events:none;
+  filter:drop-shadow(0 1px 0 rgba(84,40,0,.8))}
+:root[data-skin="noel2026"] #sc #stage::before{left:14px;top:14px;border-right:0;border-bottom:0;border-radius:11px 0 0 0;
+  background:radial-gradient(circle at 7px 7px,#fffdf2 0 1.5px,#efb034 1.7px 3.2px,transparent 3.6px)}
+:root[data-skin="noel2026"] #sc #stage::after{right:14px;bottom:14px;border-left:0;border-top:0;border-radius:0 0 11px 0;
+  background:radial-gradient(circle at calc(100% - 7px) calc(100% - 7px),#fffdf2 0 1.5px,#efb034 1.7px 3.2px,transparent 3.6px)}
+:root[data-skin="noel2026"] #sc #statut{color:var(--gold-1);font-weight:800;font-size:14px;letter-spacing:.16em;padding:10px 16px;text-align:center;
+  background:linear-gradient(155deg,rgba(20,30,60,.92),rgba(6,9,22,.94));border:1px solid;border-color:var(--givre) var(--ombre-arete) var(--ombre-arete) var(--givre);
+  box-shadow:0 8px 20px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,244,214,.16);font-variant-numeric:tabular-nums lining-nums}
+:root[data-skin="noel2026"] #sc #statut:empty{display:none}
+:root[data-skin="noel2026"] #sc #demoL{font-weight:800;padding:10px 15px;color:var(--gold-2);border:1px solid;border-color:var(--gold-2) var(--gold-4) var(--gold-4) var(--gold-2);
+  background:linear-gradient(105deg,transparent 42%,rgba(255,228,158,.3) 50%,transparent 58%) 140% 0/250% 100% no-repeat,linear-gradient(155deg,rgba(60,38,6,.9),rgba(20,12,6,.94));
+  box-shadow:0 4px 0 rgba(3,5,14,.8),0 10px 22px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,244,214,.22);
+  transition:transform .45s var(--ressort),background-position .75s var(--ressort),box-shadow .45s var(--ressort),color .3s}
+:root[data-skin="noel2026"] #sc #demoL:hover{color:var(--gold-1);transform:translateY(-2px);
+  background:linear-gradient(105deg,transparent 42%,rgba(255,228,158,.3) 50%,transparent 58%) -40% 0/250% 100% no-repeat,linear-gradient(155deg,rgba(60,38,6,.9),rgba(20,12,6,.94));
+  box-shadow:0 6px 0 rgba(3,5,14,.8),0 14px 26px rgba(0,0,0,.5),0 0 22px rgba(239,176,52,.3),inset 0 1px 0 rgba(255,244,214,.3)}
+:root[data-skin="noel2026"] #sc #demoL:active{transform:translateY(4px) scale(.985);transition-duration:.06s;box-shadow:0 0 0 rgba(3,5,14,.8),inset 0 2px 8px rgba(0,0,0,.6)}
+/* colonne des fiches */
+:root[data-skin="noel2026"] #sc #info{padding:6px 8px 14px 2px}
+:root[data-skin="noel2026"] #sc .panel{padding:22px 22px 20px}
+:root[data-skin="noel2026"] #sc .h2{display:flex;align-items:center;gap:8px;line-height:1.3;letter-spacing:.2em}
+:root[data-skin="noel2026"] #sc .h2 .ico{color:var(--gold-3);flex:none}
+:root[data-skin="noel2026"] #sc .small b{color:var(--gold-1);font-variant-numeric:tabular-nums lining-nums}
+/* paliers de caisses : plateaux de verre, prix en chiffres tabulaires, sélection en liseré d'or */
+:root[data-skin="noel2026"] #sc .tier{grid-template-columns:76px minmax(0,1fr) auto;padding:11px 14px 11px 12px;
+  box-shadow:inset 0 1px 0 rgba(255,244,214,.1),0 6px 14px rgba(0,0,0,.25);
+  transition:transform .45s var(--ressort),box-shadow .45s var(--ressort),border-color .3s,background .3s}
+:root[data-skin="noel2026"] #sc .tier:hover{border-color:var(--givre) rgba(3,5,14,.6) rgba(3,5,14,.6) var(--givre);background:linear-gradient(155deg,rgba(255,236,190,.11),rgba(255,236,190,.03))}
+:root[data-skin="noel2026"] #sc .tier:active{transform:translateX(1px) scale(.985);transition-duration:.06s}
+:root[data-skin="noel2026"] #sc .tier.on{background:linear-gradient(155deg,rgba(239,176,52,.2),rgba(239,176,52,.04) 62%)}
+:root[data-skin="noel2026"] #sc .tier img,:root[data-skin="noel2026"] #sc .tier [data-v]{filter:drop-shadow(0 8px 10px rgba(0,0,0,.5))}
+:root[data-skin="noel2026"] #sc .tier [data-v]{color:var(--gold-2);display:grid;place-items:center}
+:root[data-skin="noel2026"] #sc .tier b{color:var(--gold-1);letter-spacing:.05em;font-size:17px}
+:root[data-skin="noel2026"] #sc .tier small{color:var(--ink-dim)}
+:root[data-skin="noel2026"] #sc .tier .pz{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;font-size:22px;font-variant-numeric:tabular-nums lining-nums;text-shadow:0 2px 0 rgba(84,40,0,.7)}
+:root[data-skin="noel2026"] #sc .tier .lbx-odds{color:var(--ink-dim);font-variant-numeric:tabular-nums lining-nums}
+:root[data-skin="noel2026"] #sc .tier .lbx-odds b{color:var(--ink);font-size:15px;letter-spacing:.02em}
+:root[data-skin="noel2026"] #sc .tier .lbx-odds i{border-radius:50%;box-shadow:0 0 0 1px rgba(3,5,14,.7),0 0 8px -1px var(--rc)}
+/* fiche chiffrée */
+:root[data-skin="noel2026"] #sc .kv{gap:6px 14px;font-size:13.5px;align-items:end}
+:root[data-skin="noel2026"] #sc .kv span{color:var(--ink-dim)}
+:root[data-skin="noel2026"] #sc .kv b{color:var(--gold-1);font-weight:800;font-variant-numeric:tabular-nums lining-nums}
+/* pastilles de contenu : cabochons sertis à la couleur de rareté */
+:root[data-skin="noel2026"] #sc .contenu{gap:7px}
+:root[data-skin="noel2026"] #sc .contenu i{padding:5px 11px 5px 8px;font-weight:700;color:var(--ink);border:1px solid var(--rc);
+  background:linear-gradient(180deg,rgba(255,244,214,.08),transparent 60%),rgba(3,5,14,.62);
+  box-shadow:inset 0 0 0 1px rgba(3,5,14,.55),inset 0 1px 0 1px rgba(255,244,214,.1),0 0 14px -6px var(--rc),0 3px 8px rgba(0,0,0,.3);
+  transition:transform .45s var(--ressort)}
+:root[data-skin="noel2026"] #sc .contenu i:hover{transform:translateY(-2px)}
+:root[data-skin="noel2026"] #sc .contenu i .ico{filter:drop-shadow(0 0 4px var(--rc))}
+/* vérification du tirage : champs d'atelier */
+:root[data-skin="noel2026"] #sc textarea,:root[data-skin="noel2026"] #sc input.fld{padding:11px 12px;color:var(--gold-1);font-variant-numeric:tabular-nums;letter-spacing:.02em;
+  background:rgba(3,5,14,.66);border:1px solid;border-color:rgba(3,5,14,.8) rgba(255,228,158,.3) rgba(255,228,158,.3) rgba(3,5,14,.8);
+  transition:border-color .3s var(--ressort),box-shadow .3s var(--ressort)}
+:root[data-skin="noel2026"] #sc textarea::placeholder,:root[data-skin="noel2026"] #sc input.fld::placeholder{color:var(--ink-faint);opacity:1}
+:root[data-skin="noel2026"] #sc textarea:focus,:root[data-skin="noel2026"] #sc input.fld:focus{border-color:var(--gold-2);box-shadow:inset 0 2px 6px rgba(0,0,0,.5),0 0 18px rgba(239,176,52,.22)}
+:root[data-skin="noel2026"] #sc #vRes{display:inline-block;margin-top:14px;line-height:1.45}
+:root[data-skin="noel2026"] #sc .ok{color:#5fe0ad}:root[data-skin="noel2026"] #sc .ko{color:#ff8494}
+/* révélation plein écran (roulette + carte) : nuit d'hiver, la couleur de rareté --rc reste maîtresse */
+:root[data-skin="noel2026"] .lbx{background:#040814}
+:root[data-skin="noel2026"] .lbx-head b{color:var(--gold-2);text-shadow:0 2px 0 rgba(84,40,0,.8),0 0 22px rgba(239,176,52,.55)}
+:root[data-skin="noel2026"] .lbx-head small{color:var(--ink-dim)}
+:root[data-skin="noel2026"] .lbx-card{background:linear-gradient(180deg,rgba(255,244,214,.07),transparent 26%),linear-gradient(155deg,rgba(20,30,60,.97),rgba(10,14,32,.98))}
+:root[data-skin="noel2026"] .lbx-card.r-legendaire{background:radial-gradient(90% 40% at 50% 0%,rgba(239,176,52,.22),transparent 70%),linear-gradient(180deg,rgba(60,38,6,.96),rgba(20,10,4,.98))}
+:root[data-skin="noel2026"] .lbx-card h3{color:var(--gold-1)}
+:root[data-skin="noel2026"] .lbx-card p{color:var(--ink)}
+:root[data-skin="noel2026"] .lbx-card small{color:var(--ink-dim)}
+:root[data-skin="noel2026"] .lbx-acts button,:root[data-skin="noel2026"] .lbx-skip{border:1px solid;border-color:var(--givre) rgba(255,228,158,.16) rgba(255,228,158,.16) var(--givre);color:var(--ink);
+  background:linear-gradient(155deg,rgba(255,236,190,.13),rgba(255,236,190,.03));transition:transform .45s var(--ressort)}
+:root[data-skin="noel2026"] .lbx-acts button:active,:root[data-skin="noel2026"] .lbx-skip:active{transform:scale(.95);transition-duration:.06s}
+:root[data-skin="noel2026"] .lbx-acts button.pri{background:linear-gradient(180deg,var(--rc),var(--rc2));color:#0b0d1a;border-color:rgba(255,253,242,.6)}
+@media (max-width:900px){
+  :root[data-skin="noel2026"] #sc .brand b{font-size:24px}
+  :root[data-skin="noel2026"] #sc header{gap:8px 10px;padding:8px 0 10px}
+  :root[data-skin="noel2026"] #fams{flex-wrap:wrap;gap:6px}
+  :root[data-skin="noel2026"] #fams button{padding:.6em .85em;font-size:11px;letter-spacing:.08em}
+  :root[data-skin="noel2026"] #sc #statut{font-size:11.5px;letter-spacing:.1em;padding:8px 11px}
+  :root[data-skin="noel2026"] #sc #demoL{font-size:11px;letter-spacing:.08em;padding:9px 11px}
+  :root[data-skin="noel2026"] #sc #hud{bottom:12px;gap:8px}
+  :root[data-skin="noel2026"] #sc #info{padding:12px 2px 60px}
+  :root[data-skin="noel2026"] #sc .tier{grid-template-columns:60px minmax(0,1fr) auto;gap:10px}
+  :root[data-skin="noel2026"] #sc .tier img{width:60px;height:60px}
+  :root[data-skin="noel2026"] #sc .tier .pz{font-size:19px}
+}

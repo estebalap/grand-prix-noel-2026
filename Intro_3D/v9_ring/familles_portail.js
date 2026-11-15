@@ -10,6 +10,7 @@
                                 bandes numériques, flash d'inversion (3 images), badge « ⚡ MAP WARP : … » en haut à gauche.
    Déterminisme : tout le pseudo-hasard du glitch dépend de l'INDEX D'IMAGE (floor(t·60)) et d'une graine fixe. */
 import { prng } from './familles_outils.js';
+import { enrichirRift } from './da_noel2026_v9.js';        // DA « noel2026 » : opt-in (?da=noel2026), null sinon
 
 const CYAN = '#2de2ff', MAGENTA = '#ff3fa4';
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -54,6 +55,8 @@ export function creerRift(THREE, { rayon = 100 } = {}) {
   })();
   const lueur = new THREE.Sprite(new THREE.SpriteMaterial({ map: texH, color: new THREE.Color('#9ef4ff'), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, fog: false }));
   lueur.scale.set(3.4, 3.4, 1); pivot.add(lueur);
+  // DA « noel2026 » (uniquement avec ?da=noel2026) : couronne de caustiques de Voronoï + ruban des 5 voies, éclats de Lloyd à l'ouverture
+  const da = enrichirRift(THREE); if (da) pivot.add(da.groupe);
   function maj(t, ouverture) {
     const o = clamp(ouverture);
     groupe.visible = o > 0.001; if (!groupe.visible) return;
@@ -63,6 +66,7 @@ export function creerRift(THREE, { rayon = 100 } = {}) {
     arcs.material.opacity = 0.55 + 0.45 * Math.abs(Math.sin(t * 23));
     u.t.value = t; u.force.value = o;
     lueur.material.opacity = 0.2 * o;
+    if (da) da.maj(t, o);
   }
   return { groupe, maj, rayon };
 }

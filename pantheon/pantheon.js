@@ -5,7 +5,7 @@
 import { $, $$, esc } from '../shared/core.js';
 import { startAtmosphere } from '../shared/fx.js';
 import { preparerScene, creerBloom } from '../shared/caisses3d.js';
-import { chargerManifeste, construireTrophee, couleurTrophee } from '../shared/pantheon3d.js';
+import { chargerManifeste, construireTrophee, couleurTrophee, habillerPantheonNoel2026 } from '../shared/pantheon3d.js';
 import { budget, boucle as boucleUnique, dprPour, onNiveau, tailleOmbre } from '../shared/perf.js';
 
 const Q = new URLSearchParams(location.search);
@@ -16,7 +16,7 @@ const THREE = window.THREE;
 const st = { mode: Q.get('mode') === 'vitrine' ? 'vitrine' : 'salle', id: Q.get('id'), man: null, trophees: new Map(), poses: new Map(),
   eclate: Q.get('eclate') === '1', kEcl: Q.get('eclate') === '1' ? 1 : 0, cam: { pos: new THREE.Vector3(0, 9, 34), cible: new THREE.Vector3(0, 4, 0) },
   survol: null, t0: performance.now() };
-let renderer, scene, camera, bloom, salle, vitrine, plateau, ray, souris;
+let renderer, scene, camera, bloom, salle, vitrine, plateau, ray, souris, decorDA;
 
 function initScene() {
   const c = $('#c3');
@@ -49,6 +49,7 @@ function initScene() {
   disque.position.y = -0.4; disque.receiveShadow = true; vitrine.add(disque);
   const halo = new THREE.Mesh(new THREE.TorusGeometry(9.3, 0.07, 8, 160), new THREE.MeshBasicMaterial({ color: new THREE.Color('#ffd34d').multiplyScalar(2.2) }));
   halo.rotation.x = Math.PI / 2; halo.position.y = 0.02; vitrine.add(halo);
+  decorDA = habillerPantheonNoel2026(THREE, renderer, scene, { vitrine, plateau, fige: CAPTURE });   // habillage « noel2026 » (bascule en direct)
   ray = new THREE.Raycaster(); souris = new THREE.Vector2(-9, -9);
   const resize = () => {
     const r = c.getBoundingClientRect();
@@ -222,6 +223,7 @@ function boucle(now) {
   }
   camera.position.lerp(st.cam.pos, CAPTURE ? 1 : 0.06);
   camera.lookAt(st.cam.cible);
+  decorDA.maj(t, 1 / 60, st.mode === 'vitrine');
   bloom.rendre(scene, camera);
 }
 

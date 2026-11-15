@@ -10,6 +10,7 @@
    spot, ambiance, laser } ; tout ce qui est touché est remis à chaque image. Nombre de lumières constant (9). */
 import { clamp, lerp, smoother, doux, prng, texCanvas, haloSprite, fusionner, obbFixe, DEG } from './arene_outils.js';
 import { creerConfettis } from './ouverture_spectacle.js';
+import { enrichirDecor } from './da_noel2026_v9.js';       // DA « noel2026 » : opt-in (?da=noel2026), null sinon
 
 /** Cotes de l'arène (cm). */
 export const G = Object.freeze({
@@ -475,6 +476,9 @@ export function creerDecor(ctx, { logoImg }) {
   const lumSuivi = new THREE.PointLight(0xfff4ea, 0, 140, 1.5); groupe.add(lumSuivi);
   const lumieres = { spot, rimC, rimR, lumTunnels, lumOr, lumSuivi };
 
+  /* ═════════════ DA « noel2026 » (uniquement avec ?da=noel2026) : relief extérieur de Delaunay au-delà du mur LED ═════════════ */
+  const da = enrichirDecor(THREE, G, { rInt: rMur + 22, rExt: 1285, envMap: ctx.envMap }); if (da) groupe.add(da.groupe);
+
   /** Hauteur du sol porteur (pour le contrôle de contact des voitures) ; pont : 0..1 déployé. */
   function solA(x, z, pont = 0) {
     if (Math.abs(x) <= G.DEMI && Math.abs(z) <= G.DEMI) return G.MAT;
@@ -538,6 +542,7 @@ export function creerDecor(ctx, { logoImg }) {
     rimC.intensity = 1.1 * amb; rimR.intensity = 1.1 * amb;
     lumOr.intensity = e.or || 0; if (e.posOr) lumOr.position.set(...e.posOr);
     lumSuivi.intensity = e.suivi || 0; if (e.posSuivi) lumSuivi.position.set(...e.posSuivi);
+    if (da) da.maj(t);
   }
 
   return { groupe, G, lumieres, obstacles, cordes, poteaux, sol: solA, maj, axe, rotAxe, hauteurRampe };

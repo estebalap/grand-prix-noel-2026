@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="../shared/rarete.css">
 <link rel="stylesheet" href="../tv/tv.css">
 <link rel="stylesheet" href="../shared/nintendo.css">
+<link rel="stylesheet" href="../shared/da_noel2026.css">
 <link rel="stylesheet" href="../shared/perf.css">
 <style>
   body{margin:0;background:#05030c;color:var(--ink);font-family:var(--font-body,system-ui)}
@@ -17,8 +18,28 @@
   #barre button,#barre select{font:700 15px var(--font-display,system-ui);padding:8px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:#171a33;color:#fff;cursor:pointer}
   #barre .dim{opacity:.7;font-size:14px}
   .capture #barre{display:none}
+  /* ===== Habillage « noel2026 » ===== */
+  /* Écran d'attente et barre de commande seulement : la scène 3D (#scene) n'est jamais masquée */
+  :root[data-skin="noel2026"] body{background:radial-gradient(90% 46% at 50% 108%,rgba(255,138,44,.17),transparent 70%),radial-gradient(70% 40% at 82% -6%,rgba(191,233,255,.07),transparent 70%),linear-gradient(180deg,#040814 0%,#0b1528 52%,#170b1c 100%) fixed}
+  :root[data-skin="noel2026"] #scene:empty::before{content:"";position:absolute;left:50%;top:44%;width:min(560px,60vw);height:2px;transform:translateX(-50%);background:var(--rainbow);opacity:.55;
+    -webkit-mask:linear-gradient(90deg,transparent,#000 25%,#000 75%,transparent);mask:linear-gradient(90deg,transparent,#000 25%,#000 75%,transparent)}
+  :root[data-skin="noel2026"] #barre{gap:10px;padding:12px 18px;background:linear-gradient(0deg,rgba(23,11,28,.97),rgba(11,21,40,.92));border-top:1px solid var(--givre);box-shadow:0 -3px 0 -1px rgba(239,176,52,.45),0 -18px 40px rgba(0,0,0,.35)}
+  :root[data-skin="noel2026"] #barre button,:root[data-skin="noel2026"] #barre select{color:var(--ink);border:1px solid;border-color:var(--givre) rgba(255,228,158,.16) rgba(255,228,158,.16) var(--givre);border-radius:12px;letter-spacing:.04em;
+    background:linear-gradient(105deg,transparent 42%,rgba(255,228,158,.24) 50%,transparent 58%) 140% 0/250% 100% no-repeat,linear-gradient(155deg,rgba(30,42,78,.96),rgba(12,18,40,.98));
+    box-shadow:inset 0 1px 0 rgba(255,244,214,.15),0 6px 14px rgba(0,0,0,.28);transition:transform .45s var(--ressort),background-position .75s var(--ressort),box-shadow .3s}
+  :root[data-skin="noel2026"] #barre button:hover{transform:translateY(-2px);background-position:-40% 0,0 0}
+  :root[data-skin="noel2026"] #barre button:active{transform:translateY(2px) scale(.97);transition-duration:.06s}
+  :root[data-skin="noel2026"] #barre #jouer{color:#2a1500;border-color:#fffdf2 #9e5808 #9e5808 #fffdf2;
+    background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.6) 50%,transparent 58%) 140% 0/250% 100% no-repeat,var(--foil-plat);box-shadow:0 3px 0 #6b3d05,0 10px 22px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.6)}
+  :root[data-skin="noel2026"] #barre #enreg{border-color:rgba(232,54,79,.7) rgba(60,0,10,.7) rgba(60,0,10,.7) rgba(232,54,79,.7)}
+  :root[data-skin="noel2026"] #barre select option{background:#0b1528;color:#f8f2e4}
+  :root[data-skin="noel2026"] #barre .dim{opacity:1;color:var(--gold-1);font-variant-numeric:tabular-nums}
+  :root[data-skin="noel2026"] #barre #etat{background:none;border:0;border-radius:0;letter-spacing:.02em}
+  /* le sélecteur d'habillage se pose au-dessus de la barre de commande (le socle ne connaît que #tabs et #ticker) */
+  :root[data-skin="noel2026"]:not(.capture) #gp-da-switcher{bottom:78px}
 </style>
 <script>try{var k=new URLSearchParams(location.search).get("skin");if(k)localStorage.setItem("gp.skin",k);document.documentElement.dataset.skin=localStorage.getItem("gp.skin")||"nintendo"}catch(e){document.documentElement.dataset.skin="nintendo"}</script>
+<script src="../shared/selecteur_da.js"></script>
 </head>
 <body>
 <div id="scene"></div>

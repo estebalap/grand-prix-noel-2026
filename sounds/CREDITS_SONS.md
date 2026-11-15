@@ -74,3 +74,29 @@ Vrais enregistrements publiés sur **Freesound** (<https://freesound.org>), tous
 | Fichier | Titre d'origine | Auteur | Licence | Lien |
 |---|---|---|---|---|
 | | | | | |
+
+## Pack noel2026 (`noel2026/`) : ambiance et bruitages de l'habillage « Noël 2026 »
+
+**Créations originales par synthèse, placées sous CC0** (<https://creativecommons.org/publicdomain/zero/1.0/>).
+- Aucun enregistrement, aucun échantillon, aucun extrait de musique ou de jeu : chaque son est calculé note à note par
+  `noel2026/generer_pack_noel2026.py` (python3, numpy, scipy ; encodage ffmpeg en Ogg Vorbis et en MP3). Le script est
+  déterministe (graines fixes) : le relancer redonne le même pack.
+- `noel2026/manifeste.json` liste exactement les fichiers présents (durée, niveau, gain, licence). Il est lu par
+  `shared/son_da_noel2026.js`, qui ne demande jamais un fichier absent de cette liste.
+- Les œuvres arrangées sont du **domaine public** ; l'orchestration et l'interprétation synthétique sont originales (CC0).
+
+| Piste | Contenu | Œuvre d'origine | Durée | Licence |
+|---|---|---|---|---|
+| `salon_gala` | « Salon de gala » : jazz feutré (contrebasse, balais, piano électrique, vibraphone), grille et mélodie originales de 24 mesures | aucune (composition originale) | 62,6 s, en boucle | CC0 |
+| `carol_cloches` | cloches, célesta, cordes et pulsation, 48 mesures en sol mineur | « Chtchedryk » / « Carol of the Bells », **Mykola Leontovytch, 1914** (domaine public ; musique seule, sans les paroles anglaises de 1936) | 50,2 s, en boucle | CC0 (arrangement) |
+| `fee_dragee` | célesta, pizzicati, clarinette basse et nappe, 32 mesures en mi mineur (arrangement libre : exposition fidèle au thème, développement original) | « Danse de la fée Dragée », *Casse-Noisette* op. 71, **Piotr Ilitch Tchaïkovski, 1892** (domaine public) | 58,2 s, en boucle | CC0 (arrangement) |
+| `veillee` | « Veillée » : piano feutré, nappe et boîte à musique, 18 mesures en si bémol | « Douce nuit, sainte nuit » (*Stille Nacht*), **Franz Xaver Gruber, 1818** (domaine public) | 49,7 s, en boucle | CC0 (arrangement) |
+| `cheminee` | crépitement de cheminée : bruit filtré et craquements tirés selon un processus de Poisson | aucune | 24,0 s, en boucle | CC0 |
+| `survol`, `clic`, `onglet`, `valide`, `erreur`, `activation` | micro-bruitages d'interface (tintement cristallin, clic doré, onglet, validation, erreur douce, son activé) | aucune | 0,13 à 0,98 s | CC0 |
+| `whoosh_habillage`, `whoosh_bolide` | souffle de changement d'habillage ; souffle et scintillement de changement de bolide | aucune | 0,63 s | CC0 |
+| `fanfare_coffret` | fanfare courte d'ouverture de coffret collector (cuivres, cloche, paillettes) | aucune | 2,1 s | CC0 |
+| `rugir` | rugissement stylisé d'appoint pour « Faire rugir » | aucune | 1,4 s | CC0 |
+
+Chaque piste existe en `.ogg` (Vorbis) et en `.mp3` (pour Safari et iPhone). Boucles musicales mixées à −18 LUFS,
+cheminée à −27 LUFS ; poids total du pack : 5,0 Mio. Si un fichier manque, `shared/son_da_noel2026.js` le remplace par
+une synthèse WebAudio en direct (elle aussi originale).

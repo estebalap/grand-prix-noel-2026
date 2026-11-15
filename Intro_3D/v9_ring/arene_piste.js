@@ -5,6 +5,8 @@
      s = abscisse curviligne (cm) depuis le bord du ring ; revele = distance déjà « allumée » (la piste s'illumine vers l'extérieur).
    5 voies de 8 cm (rouge, orange, jaune, vert, bleu : les couleurs des 5 voies réelles), chevrons qui défilent, rambardes néon, pylônes.
    Tout est fonction pure de t (uniforms). */
+import { enrichirPiste } from './da_noel2026_v9.js';       // DA « noel2026 » : opt-in (?da=noel2026), null sinon
+
 const VOIES = ['#ff3b3b', '#ff9a1a', '#ffe23d', '#35e07a', '#3fa9ff'];
 
 export function creerPiste(THREE, G) {
@@ -76,12 +78,14 @@ export function creerPiste(THREE, G) {
     transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
   });
   const ampoules = new THREE.Points(geoA, matA); ampoules.frustumCulled = false; groupe.add(ampoules);
+  // DA « noel2026 » (uniquement avec ?da=noel2026) : caustiques de Worley dorées + veines d'énergie par voie sur le ruban
+  const da = enrichirPiste(THREE, { geo, voies: VOIES, largeur: LARG }); if (da) groupe.add(da.groupe);
 
   const point = (s) => { const q = courbe.getPointAt(Math.min(1, Math.max(0, s / longueur))); return [q.x, q.y - 0.18, q.z]; };
   const tangente = (s) => { const q = courbe.getTangentAt(Math.min(1, Math.max(0, s / longueur))); return [q.x, q.y, q.z]; };
   return {
     groupe, point, tangente, longueur,
     reglerEcran(demiH) { matA.uniforms.demiH.value = demiH; },
-    maj(t, revele) { matA.uniforms.t.value = t; matA.uniforms.revele.value = revele; mat.uniforms.t.value = t; mat.uniforms.revele.value = revele; matR.uniforms.t.value = t; matR.uniforms.revele.value = revele; groupe.visible = revele > 0.5; pyl.visible = revele > 480; },
+    maj(t, revele) { matA.uniforms.t.value = t; matA.uniforms.revele.value = revele; mat.uniforms.t.value = t; mat.uniforms.revele.value = revele; matR.uniforms.t.value = t; matR.uniforms.revele.value = revele; groupe.visible = revele > 0.5; pyl.visible = revele > 480; if (da) da.maj(t, revele); },
   };
 }

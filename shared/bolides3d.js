@@ -845,8 +845,10 @@ function kits3d(THREE, { geo, chassis, largeur, matLaque, matNoir, matAccent, ma
 }
 
 /* ------------------------------------------------------------------ vue 360° (Showroom) */
-/** Ouvre une vue 360° du bolide dans parent (glisser pour tourner, molette pour zoomer). Renvoie une fonction de fermeture. */
-export async function vue360(parent, code, { THREE = window.THREE } = {}) {
+/** Ouvre une vue 360° du bolide dans parent (glisser pour tourner, molette pour zoomer). Renvoie une fonction de fermeture.
+ *  Habillage « noel2026 » : podium du Gala, studio « salon de Noël » et sublimation du bolide (halo à la `couleur` donnée,
+ *  celle de la rareté) ; rendu d'origine inchangé pour les autres habillages ; bascule en direct si la vue est ouverte. */
+export async function vue360(parent, code, { THREE = window.THREE, couleur = '#efb034' } = {}) {
   if (!THREE) return null;
   const el = document.createElement('div');
   el.className = 'vue360';
@@ -869,6 +871,34 @@ export async function vue360(parent, code, { THREE = window.THREE } = {}) {
   try { m = await construireBolide3D(code, { THREE, envMap: env }); }
   catch (e) { console.error(e); el.remove(); renderer.dispose(); return null; }
   scene.add(m.groupe);
+  /* ---- habillage « noel2026 » : objets SUPPLÉMENTAIRES construits une fois (au premier passage), puis affichés / masqués ---- */
+  const fondOrigine = el.style.background, TICK_NOEL = { roues: true, avant: 1 };
+  let da = null, noel = false, plateau = null, lumiereNoel = null, envNoel = null, desabonnerSkin = () => {};
+  const habiller = (skin) => {
+    noel = skin === 'noel2026';
+    if (noel && !plateau) {
+      envNoel = da.sub.envNoel2026(THREE, renderer);
+      plateau = da.geo.creerPlateauNoel2026(THREE, renderer, { rayon: 4.6, couronne: 2.6, relief: 0.5, particules: 70, envMap: envNoel });
+      if (plateau.userData.couronne) { const mc = plateau.userData.couronne.material; mc.roughness = 0.9; mc.metalness = 0.08; mc.envMapIntensity = 0.3; }
+      lumiereNoel = new THREE.DirectionalLight(0xffc98a, 0.5); lumiereNoel.position.copy(contre.position);       // contre-jour ambre (remplace le magenta)
+      scene.add(plateau, lumiereNoel);
+    }
+    if (plateau) { plateau.visible = noel; lumiereNoel.visible = noel; }
+    sol.visible = !noel; anneau.visible = !noel; contre.visible = !noel;
+    el.style.background = noel ? 'radial-gradient(ellipse at 50% 72%,#16284a,#0b1528 46%,#040814 78%)' : fondOrigine;
+    da.sub.appliquerSkinVoiture(m.groupe, skin, { THREE, renderer, couleur, avant: 1 });
+    // halo et faisceaux renforcés : sur le disque à caustiques, très lumineux, la force du socle ne se voit pas
+    const e = m.groupe.userData.noel2026;
+    if (noel && e) {
+      if (e.halo) e.halo.material.color.multiplyScalar(2.2);                      // la couleur vient d'être reposée par le socle
+      if (e.matFaisceau && !e.faisceauRegle) { e.faisceauRegle = true; e.matFaisceau.uniforms.uCouleur.value.multiplyScalar(3); }
+    }
+  };
+  try {
+    const [geo, sub] = await Promise.all([import('./geometrie_da_3d.js'), import('./sublimation_voitures_3d.js')]);
+    da = { geo, sub };
+    desabonnerSkin = geo.surChangementSkin(habiller);
+  } catch (e) { da = null; noel = false; }                                       // socle absent : la vue d'origine reste telle quelle
   let az = 0.6, el2 = 0.28, dist = 13, glisse = false, px = 0, py = 0, auto = true, fini = false, raf = 0, t0 = performance.now(), dernier = t0;
   const taille = () => { const w = el.clientWidth, h = el.clientHeight; renderer.setSize(w, h, false); cam.aspect = w / Math.max(1, h); cam.updateProjectionMatrix(); };
   taille(); addEventListener('resize', taille);
@@ -883,9 +913,16 @@ export async function vue360(parent, code, { THREE = window.THREE } = {}) {
     cam.position.set(Math.cos(az) * dist * Math.cos(el2), 1.2 + Math.sin(el2) * dist, Math.sin(az) * dist * Math.cos(el2));
     cam.lookAt(0, m.hauteur * 0.45, 0);
     m.maj(dt, 0, t);
+    if (noel && plateau) { plateau.userData.maj(t); da.sub.tickNoel2026(m.groupe, t, dt, TICK_NOEL); }
     renderer.render(scene, cam);
     raf = requestAnimationFrame(boucle);
   };
   raf = requestAnimationFrame(boucle);
-  return () => { fini = true; cancelAnimationFrame(raf); removeEventListener('resize', taille); m.dispose(); renderer.dispose(); el.remove(); };
+  return () => {
+    fini = true; cancelAnimationFrame(raf); removeEventListener('resize', taille); desabonnerSkin();
+    if (da) da.sub.libererSublimation(m.groupe);
+    if (plateau) { scene.remove(plateau); plateau.userData.dispose(); }
+    if (envNoel) envNoel.dispose();
+    m.dispose(); renderer.dispose(); el.remove();
+  };
 }

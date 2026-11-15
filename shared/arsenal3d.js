@@ -317,3 +317,213 @@ export function buildLane(THREE, longueur = 32) {
 }
 
 export { mats, V, pontDesPieges, chariot };
+
+/* ============================================================================ HABILLAGE « noel2026 » DU LABO
+   Tout ce qui suit FABRIQUE des objets supplémentaires, visibles seulement en « noel2026 » ; la piste, le piège et la
+   cinématique du bolide (carPose) ne sont jamais modifiés : la démonstration mécanique reste identique au pixel près
+   dans « nintendo » et « neon », et identique dans son timing en « noel2026 ».
+   Les briques de la DA (geometrie_da_3d.js, sublimation_voitures_3d.js) sont importées DYNAMIQUEMENT par
+   habillerLaboNoel2026 : ce module reste sans dépendance pour ses autres utilisateurs (films d'Intro_3D, tests Node). */
+
+/* Abords de la piste : terrain à facettes (semis de Poisson + Delaunay) dans une ellipse, troué par le rectangle de la
+   piste. Le relief est nul contre la piste et monte vers l'extérieur ; l'alpha par sommet fond le bord dans la page. */
+function terrainAbords(THREE, { mulberry, semisPoisson, delaunay }, { x0, x1, demiZ, ax = 62, az = 40, pas = 2.1, relief = 2.6, graine = 2026 }) {
+  const alea = mulberry(graine), cx = (x0 + x1) / 2, L = ax * 2, H = az * 2;
+  const versMonde = (p) => [p[0] - ax + cx, p[1] - az];
+  // distance (≥ 0) au rectangle de la piste, et abscisse radiale 0..1 dans l'ellipse
+  const dPiste = (x, z) => Math.hypot(Math.max(x0 - x, 0, x - x1), Math.max(Math.abs(z) - demiZ, 0));
+  const rEll = (x, z) => Math.hypot((x - cx) / ax, z / az);
+  const garder = (px, pz) => { const [x, z] = versMonde([px, pz]); return rEll(x, z) <= 1 && dPiste(x, z) >= pas * 0.45; };
+  const rayon = (px, pz) => { const [x, z] = versMonde([px, pz]); return pas * (0.7 + 0.085 * dPiste(x, z)); };
+  const pts = semisPoisson(L, H, rayon, pas * 0.7, alea, { max: 1300, garder, depart: [ax, az + demiZ + pas * 2] });
+  const nLibres = pts.length;
+  // lèvre régulière contre la piste (à plat) et lèvre extérieure sur l'ellipse
+  const levre = [];
+  for (let x = x0; x <= x1 + 1e-6; x += pas * 0.8) { levre.push([x, -demiZ], [x, demiZ]); }
+  for (let z = -demiZ + pas * 0.8; z < demiZ; z += pas * 0.8) { levre.push([x0, z], [x1, z]); }
+  for (const [x, z] of levre) pts.push([x - cx + ax, z + az]);
+  const nLevre = pts.length;
+  const nE = 72; for (let i = 0; i < nE; i++) { const a = (i / nE) * Math.PI * 2; pts.push([ax + Math.cos(a) * ax * 1.0, az + Math.sin(a) * az * 1.0]); }
+  const monde = pts.map(versMonde);
+  const haut = monde.map(([x, z], i) => {
+    if (i >= nLibres && i < nLevre) return 0;
+    const d = dPiste(x, z), u = Math.min(1, d / 26);
+    return relief * (u ** 1.4) * (0.3 + 0.7 * alea()) * (0.65 + 0.35 * Math.sin(x * 0.21 + 1.3) * Math.sin(z * 0.27 + 0.4));
+  });
+  const alpha = monde.map(([x, z]) => { const r = rEll(x, z); return 1 - Math.min(1, Math.max(0, (r - 0.62) / 0.36)) ** 1.5; });
+  const tris = delaunay(pts).filter(([a, b, c]) => {
+    const gx = (monde[a][0] + monde[b][0] + monde[c][0]) / 3, gz = (monde[a][1] + monde[b][1] + monde[c][1]) / 3;
+    return dPiste(gx, gz) > 1e-3 && rEll(gx, gz) < 1.0;
+  });
+  const pos = new Float32Array(tris.length * 9), nor = new Float32Array(tris.length * 9), col = new Float32Array(tris.length * 12);
+  const lin = (hex) => { const k = new THREE.Color(hex); if (k.convertSRGBToLinear) k.convertSRGBToLinear(); return k; };
+  const cCreux = lin(0x070d1a), cCrete = lin(0x16294a), cGivre = lin(0xbfe9ff), cOr = lin(0x6e4a12), c = new THREE.Color();
+  const A = new THREE.Vector3(), B = new THREE.Vector3(), C = new THREE.Vector3(), N = new THREE.Vector3(), E = new THREE.Vector3(), T = new THREE.Vector3();
+  tris.forEach(([ia, ib, ic], k) => {
+    let idx = [ia, ib, ic];
+    A.set(monde[ia][0], haut[ia], monde[ia][1]); B.set(monde[ib][0], haut[ib], monde[ib][1]); C.set(monde[ic][0], haut[ic], monde[ic][1]);
+    N.subVectors(B, A).cross(E.subVectors(C, A));
+    if (N.y < 0) { T.copy(B); B.copy(C); C.copy(T); N.negate(); idx = [ia, ic, ib]; }
+    N.normalize();
+    const h = (A.y + B.y + C.y) / 3 / relief, tir = alea();
+    c.copy(cCreux).lerp(cCrete, Math.min(1, h * 1.7 + 0.12 * N.x));
+    if (tir < 0.06) c.lerp(cOr, 0.5); else if (tir < 0.2) c.lerp(cGivre, 0.05 + 0.12 * h);
+    [A, B, C].forEach((v, j) => {
+      const o = k * 9 + j * 3, q = k * 12 + j * 4;
+      pos[o] = v.x; pos[o + 1] = v.y; pos[o + 2] = v.z; nor[o] = N.x; nor[o + 1] = N.y; nor[o + 2] = N.z;
+      col[q] = c.r; col[q + 1] = c.g; col[q + 2] = c.b; col[q + 3] = alpha[idx[j]];
+    });
+  });
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  g.setAttribute('normal', new THREE.BufferAttribute(nor, 3));
+  g.setAttribute('color', new THREE.BufferAttribute(col, 4));
+  g.computeBoundingSphere();
+  g.userData = { triangles: tris.length, points: pts.length };
+  return g;
+}
+
+/* Ruban énergétique des voies : filet de caustiques de Worley (crêtes F2 − F1) qui glisse dans le sens de la course,
+   teinté or + couleur de la voie, additif et très discret ; il s'efface autour du piège (zone de lecture). */
+function rubanVoronoiVoies(THREE, longueur) {
+  const lin = (hex) => { const k = new THREE.Color(hex); if (k.convertSRGBToLinear) k.convertSRGBToLinear(); return k; };
+  const mat = new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+    uniforms: { uTime: { value: 0 }, uLong: { value: longueur }, uLarg: { value: PISTE.nb * PISTE.pas }, uX0: { value: 0 }, uForce: { value: 0.4 },
+      uOr: { value: lin(0xffd88a) }, uVoies: { value: COULEURS_VOIES.map((v) => lin(v.hex)) } },
+    vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+    fragmentShader: `precision highp float;
+      varying vec2 vUv; uniform float uTime, uLong, uLarg, uX0, uForce; uniform vec3 uOr; uniform vec3 uVoies[5];
+      vec2 hash22(vec2 p){ vec3 q = fract(vec3(p.xyx) * vec3(.1031, .1030, .0973)); q += dot(q, q.yzx + 33.33); return fract((q.xx + q.yz) * q.zy); }
+      vec2 worley(vec2 p, float t){
+        vec2 c = floor(p), f = fract(p); float d1 = 8.0, d2 = 8.0;
+        for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++) {
+          vec2 g = vec2(float(i), float(j)), h = hash22(c + g);
+          vec2 o = g + 0.5 + 0.42 * sin(t * (0.6 + h.x) + 6.2831 * h) - f;
+          float d = dot(o, o);
+          if (d < d1) { d2 = d1; d1 = d; } else if (d < d2) { d2 = d; }
+        }
+        return sqrt(vec2(d1, d2));
+      }
+      void main(){
+        float x = uX0 + vUv.x * uLong, z = vUv.y * uLarg;                       /* centimètres ×10 : cellules isotropes */
+        vec2 w = worley(vec2(x - uTime * 2.2, z) / 2.3, uTime * 0.7);
+        float crete = 1.0 - smoothstep(0.0, 0.085, w.y - w.x);
+        float v = vUv.y * 5.0; int i = int(floor(min(v, 4.999))); float f = fract(v);
+        vec3 c = uVoies[0];
+        if (i == 1) c = uVoies[1]; else if (i == 2) c = uVoies[2]; else if (i == 3) c = uVoies[3]; else if (i == 4) c = uVoies[4];
+        float voie = smoothstep(0.03, 0.16, f) * smoothstep(0.97, 0.84, f);       /* rien sur les cloisons */
+        float piege = smoothstep(3.0, 11.0, abs(x - 0.5));                       /* zone de lecture du piège dégagée */
+        float bouts = smoothstep(0.0, 0.08, vUv.x) * smoothstep(1.0, 0.9, vUv.x);
+        float pouls = 0.75 + 0.25 * sin(x * 0.35 - uTime * 3.0);
+        float a = crete * voie * (0.25 + 0.75 * piege) * bouts * pouls * uForce;
+        gl_FragColor = vec4((uOr * 0.75 + c * 0.55) * a, a);
+        #include <tonemapping_fragment>
+        #include <encodings_fragment>
+      }`,
+  });
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(longueur, PISTE.nb * PISTE.pas), mat);
+  m.rotation.x = -Math.PI / 2; m.scale.y = -1; m.renderOrder = 2; m.name = 'ruban-voronoi-voies';
+  mat.side = THREE.DoubleSide;
+  return m;
+}
+
+/**
+ * Habillage « noel2026 » du Labo. À appeler UNE fois, juste après la création de la scène et de la piste
+ * (les lumières déjà présentes sont « d'origine »). opts : piste (groupe de buildLane), longueur (56), fige (true :
+ * habillage désactivé, pour les rendus ?capture=1 des tutoriels).
+ * Renvoie { voiture(car), maj(t, dt, car, rig, tSim), dispose() } :
+ *   voiture(car)  à appeler quand un nouveau bolide cobaye est créé (sublimation réversible : vernis, ombre de contact,
+ *                 halo sous-caisse doré, phares) ; l'ancien est libéré ;
+ *   maj(...)      à appeler à chaque image APRÈS avoir posé le bolide ; tSim = temps de simulation si le piège a été
+ *                 déclenché dans la fenêtre (sinon −1) : les éclats de Lloyd partent à l'instant exact du contact.
+ */
+export function habillerLaboNoel2026(THREE, renderer, scene, { piste = null, longueur = 56, fige = false } = {}) {
+  const origine = scene.children.filter((o) => o.isHemisphereLight || o.isPointLight);
+  const envOrigine = scene.environment;
+  const COULEUR_HALO = 0xffc94a;     // or : la voie du labo est verte et lumineuse, un halo vert s'y noierait
+  let groupe = null, ruban = null, eclats = null, actif = false, car = null, jetables = [], DA = null, stop = () => {}, libere = false;
+  const qInv = new THREE.Quaternion(), qPlat = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), -Math.PI / 2), qLacet = new THREE.Quaternion(), vTmp = new THREE.Vector3(), AXE_Y = new THREE.Vector3(0, 1, 0);
+  const construire = () => {
+    groupe = new THREE.Group(); groupe.name = 'labo-noel2026';
+    const xc = piste ? piste.position.x : -14, demiZ = PISTE.largeur / 2 + PISTE.paroiExt + 0.12;
+    const geo = terrainAbords(THREE, DA, { x0: xc - longueur / 2 - 0.1, x1: xc + longueur / 2 + 0.1, demiZ });
+    const mat = new THREE.MeshStandardMaterial({ vertexColors: true, flatShading: true, transparent: true, metalness: 0.12, roughness: 0.78, envMap: DA.envNoel2026(THREE, renderer), envMapIntensity: 0.16 });
+    const terrain = new THREE.Mesh(geo, mat); terrain.position.y = -0.09; terrain.name = 'abords-delaunay'; terrain.renderOrder = -1; groupe.add(terrain);
+    ruban = rubanVoronoiVoies(THREE, longueur); ruban.position.set(xc, 0.028, 0); ruban.material.uniforms.uX0.value = xc - longueur / 2; groupe.add(ruban);
+    eclats = DA.creerEclatsLloyd(THREE, { n: 40, rayon: 1.7, lloyd: 1, concentration: 0.75, epaisseur: 0.045, graine: 41, portee: 4.2 });
+    eclats.mesh.rotation.y = Math.PI / 2; eclats.mesh.name = 'eclats-lloyd-impact'; eclats.mesh.visible = false;
+    eclats.mesh.material.emissive.set(0xffb648); eclats.mesh.material.emissiveIntensity = 0.4; groupe.add(eclats.mesh);
+    groupe.add(new THREE.HemisphereLight(0xfff0dc, 0x1a0c0e, 0.9));                                    // ciel ivoire, sol braise
+    const rim = new THREE.PointLight(0xff3b4f, 0.9, 60); rim.position.set(10, 6, -10); groupe.add(rim);      // carmin, à la place du contre-jour rose
+    const orL = new THREE.PointLight(0xffc040, 0.55, 70); orL.position.set(-30, 9, 12); groupe.add(orL);
+    jetables.push(geo, mat, ruban.geometry, ruban.material);
+    scene.add(groupe);
+  };
+  const habillerVoiture = () => {
+    if (!car || !DA) return;
+    if (actif) {
+      DA.sublimerBolideNoel2026(car, { THREE, renderer, couleur: COULEUR_HALO, avant: 1 });
+      const etat = car.userData.noel2026;      // la piste est translucide et lumineuse : ombre plus franche que sur un sol sombre
+      if (etat && etat.ombre) etat.ombre.material.uniforms.uDouceur.value = 0.58;
+    } else DA.restaurerBolideOriginal(car);
+  };
+  Promise.all([import('./geometrie_da_3d.js'), import('./sublimation_voitures_3d.js')]).then(([geo, sub]) => {
+    if (libere) return;
+    DA = { ...geo, ...sub };
+    stop = DA.surChangementSkin((skin) => {
+      actif = skin === 'noel2026' && !fige;
+      if (actif && !groupe) construire();
+      if (groupe) groupe.visible = actif;
+      for (const o of origine) o.visible = !actif;
+      scene.environment = actif ? DA.envNoel2026(THREE, renderer) : envOrigine;
+      habillerVoiture();
+    });
+  }).catch((e) => console.error('Habillage « noel2026 » du labo indisponible :', e));
+  return {
+    get groupe() { return groupe; },
+    voiture(nouvelle) {
+      if (car && car !== nouvelle && DA) DA.libererSublimation(car);
+      car = nouvelle; habillerVoiture();
+    },
+    maj(t, dt, c, rig, tSim) {
+      if (!actif) return;
+      ruban.material.uniforms.uTime.value = t;
+      // ombre de contact et halo : ils restent À PLAT SUR LA PISTE quand le bolide saute, se cabre ou part en toupie
+      const etat = c && c.userData.noel2026;
+      if (etat && etat.ombre) {
+        const y = c.position.y, k = Math.min(1, Math.max(0, y / 2.5));
+        qInv.copy(c.quaternion).invert(); qLacet.setFromAxisAngle(AXE_Y, c.rotation.y);
+        for (let i = 0; i < 2; i++) {
+          const o = i ? etat.halo : etat.ombre;
+          o.quaternion.copy(qInv).multiply(qLacet).multiply(qPlat);
+          o.position.copy(vTmp.set(0, (i ? 0.05 : 0.036) - y, 0).applyQuaternion(qInv));
+        }
+        etat.ombre.userData.hauteur(k); etat.ombre.material.uniforms.uOpacite.value = 0.9 * (1 - 0.75 * k);
+        etat.halo.material.uniforms.uForce.value = 1.45 * (1 - 0.6 * k) * (0.9 + 0.1 * Math.sin(t * 1.7));
+        if (etat.matFaisceau) etat.matFaisceau.uniforms.uForce.value = 0.7 + 0.08 * Math.sin(t * 2.1);
+      }
+      // éclats de Lloyd : à l'instant exact du contact (fonction du temps de simulation : rejoués à chaque boucle de démo)
+      let visible = false;
+      if (rig && tSim >= 0 && rig.reaction !== 'launch') {
+        const p = (tSim - (rig.impactX - X0) / VCAR) / 2.1;
+        if (p > 0 && p < 1) {
+          const doux = rig.reaction === 'jitter' || rig.reaction === 'push';
+          eclats.mesh.position.set(rig.impactX + DEMI_BOLIDE + 0.15, doux ? 0.7 : 1.3, 0);
+          eclats.mesh.scale.setScalar(doux ? 0.6 : 1);
+          eclats.eclater(p); visible = true;
+        }
+      }
+      eclats.mesh.visible = visible;
+    },
+    dispose() {
+      libere = true; stop(); actif = false;
+      if (car && DA) DA.libererSublimation(car);
+      for (const o of origine) o.visible = true;
+      scene.environment = envOrigine;
+      if (eclats) eclats.dispose();
+      for (const j of jetables) j.dispose();
+      if (groupe) scene.remove(groupe);
+    },
+  };
+}

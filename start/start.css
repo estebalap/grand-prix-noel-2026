@@ -57,3 +57,59 @@ section{margin-bottom:clamp(20px,3vw,36px)}
 .pv-r li{display:flex;gap:12px;align-items:center;padding:10px 14px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid var(--hair);font-size:14px}.pv-r li span{font-size:22px}
 .skiphint{margin:0;font-size:12px;color:var(--ink-faint);text-align:center}
 .pv-music{margin:10px 0 0;font-size:13px;color:var(--ink-dim)}
+
+/* ===== Habillage « noel2026 » ===== */
+/* Écran de lancement « Plateau Gala × Veillée de Noël » (le socle shared/da_noel2026.css pose déjà les cartes de verre). */
+/* accents violets injectés en ligne par shared/themes.js (aperçu d'un mode) ramenés à la palette */
+:root[data-skin="noel2026"][data-mode="chaos"]{--gold-3:#ff4fa3!important;--gold-4:#8e0b3f!important;
+  --foil:linear-gradient(180deg,#ffe14a 0%,#ff9ad8 34%,#ff3d7a 64%,#35d4f0 100%)!important;
+  --btn-2:#ff4fa3!important;--btn-3:#a3124f!important;--btn-ink:#2a0014!important;--btn-sh:#5a0830!important}
+:root[data-skin="noel2026"][data-mode="boss_tomica"]{--gold-4:#8a1250!important;
+  --foil:linear-gradient(180deg,#e8fdff 0%,#5cf2ff 32%,#ff3dac 66%,#b3126f 88%,#a8f8ff 100%)!important}
+:root[data-skin="noel2026"] .hero .eyebrow{letter-spacing:.4em}
+:root[data-skin="noel2026"] .hero h1{letter-spacing:.07em}
+:root[data-skin="noel2026"] .hero::after{content:"";display:block;width:min(520px,70%);height:2px;margin:18px auto 0;background:var(--rainbow);opacity:.7;
+  -webkit-mask:linear-gradient(90deg,transparent,#000 25%,#000 75%,transparent);mask:linear-gradient(90deg,transparent,#000 25%,#000 75%,transparent)}
+:root[data-skin="noel2026"] .step{font-weight:800}
+:root[data-skin="noel2026"] .hint{color:var(--ink-dim);letter-spacing:.02em}
+:root[data-skin="noel2026"] .card h3{color:var(--ink);letter-spacing:.05em}
+:root[data-skin="noel2026"] .card.on h3{color:var(--gold-1)}
+:root[data-skin="noel2026"] .card p{color:var(--ink-dim)}
+:root[data-skin="noel2026"] .card ol{color:var(--ink-faint);font-variant-numeric:tabular-nums}
+:root[data-skin="noel2026"] .card .meta .pill,:root[data-skin="noel2026"] .card .tags .pill{font-variant-numeric:tabular-nums;white-space:nowrap}
+:root[data-skin="noel2026"] .card:focus-visible{outline:3px solid var(--gold-2);outline-offset:3px}
+:root[data-skin="noel2026"] .card .rec{letter-spacing:.16em;box-shadow:0 3px 0 #4d0612,0 8px 16px rgba(0,0,0,.4)}
+:root[data-skin="noel2026"] #preview{padding:clamp(22px,2.2vw,32px) clamp(22px,2.4vw,36px)}
+:root[data-skin="noel2026"] .pv-h .eyebrow{letter-spacing:.34em}
+:root[data-skin="noel2026"] .pv-h p{color:var(--gold-1)}
+:root[data-skin="noel2026"] .pv-ic{filter:drop-shadow(0 2px 0 rgba(84,40,0,.8)) drop-shadow(0 0 14px rgba(239,176,52,.45))}
+:root[data-skin="noel2026"] .pv-r li{background:linear-gradient(155deg,rgba(255,236,190,.08),rgba(255,236,190,.02));border:1px solid;border-color:rgba(255,228,158,.34) rgba(3,5,14,.6) rgba(3,5,14,.6) rgba(255,228,158,.34);border-radius:14px}
+:root[data-skin="noel2026"] .pv-music{color:var(--ink-dim)}
+:root[data-skin="noel2026"] .launch{padding:clamp(26px,2.6vw,38px)}
+:root[data-skin="noel2026"] .sum .eyebrow{letter-spacing:.34em}
+:root[data-skin="noel2026"] .sum p{color:var(--ink-dim);font-variant-numeric:tabular-nums}
+:root[data-skin="noel2026"] .sum .pills .pill{font-variant-numeric:tabular-nums;white-space:nowrap}
+:root[data-skin="noel2026"] .join .u{color:var(--ink-dim)}
+:root[data-skin="noel2026"] .join .c{font-variant-numeric:tabular-nums}
+:root[data-skin="noel2026"] .btn.big{letter-spacing:.16em}
+:root[data-skin="noel2026"] .go input[type=text],:root[data-skin="noel2026"] .go input#pinIn{background:rgba(3,5,14,.6);border:1px solid rgba(255,228,158,.3);border-radius:12px;color:var(--ink);box-shadow:inset 0 2px 6px rgba(0,0,0,.5);
+  text-align:center;letter-spacing:.12em;font-variant-numeric:tabular-nums}
+:root[data-skin="noel2026"] .go input#pinIn:focus{outline:2px solid var(--gold-2);outline-offset:1px}
+:root[data-skin="noel2026"] .chk{transition:transform .45s var(--ressort)}
+:root[data-skin="noel2026"] .chk:active{transform:scale(.98)}
+:root[data-skin="noel2026"] .chk small,:root[data-skin="noel2026"] .skiphint{color:var(--ink-faint)}
+:root[data-skin="noel2026"] .links a{color:var(--ice);text-underline-offset:3px;transition:color .3s}
+:root[data-skin="noel2026"] .links a:hover{color:var(--gold-2)}
+:root[data-skin="noel2026"] .msg{color:var(--ink-dim)}
+:root[data-skin="noel2026"] .msg.err{color:#ff9aa8}
+:root[data-skin="noel2026"] #offline{padding:38px 34px}
+:root[data-skin="noel2026"] #offline h2{color:var(--gold-2);letter-spacing:.06em}
+/* « Ouvrir le plateau » : le socle a une règle #go (bouton carmin de la Salle des Caisses) qui déteint ici ; on rend au
+   bouton principal sa feuille d'or (couleurs du mode via --btn-*), son ressort et son éclat spéculaire */
+:root[data-skin="noel2026"] #go.btn.big{color:var(--btn-ink,#2a1500);border-radius:16px;border:1px solid rgba(255,253,242,.55);border-bottom-color:rgba(84,40,0,.6);
+  background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.62) 50%,transparent 58%) 140% 0/250% 100% no-repeat,linear-gradient(180deg,var(--btn-1,#fff6d2),var(--btn-2,#efb034) 58%,var(--btn-3,#9e5808));
+  box-shadow:0 6px 0 var(--btn-sh,#6b3d05),0 0 0 4px rgba(3,5,14,.5),0 18px 34px rgba(0,0,0,.45),0 0 40px rgba(239,176,52,.22),inset 0 1px 0 rgba(255,255,255,.55);
+  transition:transform .45s var(--ressort),box-shadow .45s var(--ressort),background-position .75s var(--ressort),filter .25s}
+:root[data-skin="noel2026"] #go.btn.big:hover:not(:disabled){transform:translateY(-2px);background-position:-40% 0,0 0}
+:root[data-skin="noel2026"] #go.btn.big:active:not(:disabled){transform:translateY(6px) scale(.985);transition-duration:.06s;
+  box-shadow:0 0 0 var(--btn-sh,#6b3d05),0 0 0 4px rgba(3,5,14,.5),0 5px 12px rgba(0,0,0,.5),inset 0 2px 6px rgba(84,40,0,.45)}

@@ -9,44 +9,193 @@
 @font-face { font-family: "Fredoka"; font-weight: 700; src: url(fonts/fredoka-latin-700-normal.woff2) format("woff2"); font-display: swap; }
 @font-face { font-family: "Nunito"; font-weight: 700; src: url(fonts/nunito-latin-700-normal.woff2) format("woff2"); font-display: swap; }
 @font-face { font-family: "Nunito"; font-weight: 800; src: url(fonts/nunito-latin-800-normal.woff2) format("woff2"); font-display: swap; }
-:root { --fond: #0b1030; --carte: #161c4a; --texte: #fff6dc; --or: #ffd166; --rouge: #ff4d6d; --vert: #3ddc97; --gris: #aab2e0; }
+:root { --fond: #0b1030; --carte: #161c4a; --texte: #fff6dc; --or: #ffd166; --rouge: #ff4d6d; --vert: #3ddc97; --gris: #aab2e0;
+  /* couleurs d'origine de la page, nommées pour pouvoir être redéfinies par habillage (valeurs par défaut = aspect d'origine) */
+  --fond-haut: #26307a; --fond-bas: #03050f; --titre-degrade: linear-gradient(90deg, #ff4d6d, #ffd166, #3ddc97, #4cc9f0, #b98cff);
+  --bouton-haut: #ffe08a; --bouton-bas: #e6a73a; --bouton-encre: #2b1a00; --bouton-ombre: #8a5a12;
+  --bouton2-haut: #8fe3ff; --bouton2-bas: #3aa6e6; --bouton2-encre: #04213a; --bouton2-ombre: #1b5b85;
+  --carte-bord: rgba(255,255,255,.12); --carte-ombre: rgba(0,0,0,.35);
+  --qr-fond: #fff; --qr-vide-fond: rgba(255,255,255,.06); --qr-vide-bord: rgba(255,255,255,.25);
+  --champ-fond: #0d1236; --champ-bord: rgba(255,255,255,.2); --champ-encre: #fff; --alerte: #ffb3bd;
+  --petit-fond: #fff; --petit-encre: #0b1030;
+  --ecrin-fond: #fff; --ecrin-encre: #0b1030; --ecrin-sous: #5a6190; --ecrin-lisere: #ffd166; --note-fond: rgba(255,255,255,.05); }
 * { box-sizing: border-box; }
 body { margin: 0; min-height: 100vh; color: var(--texte); font: 700 16px "Nunito", system-ui, sans-serif;
-  background: radial-gradient(120% 70% at 50% 0%, #26307a 0%, var(--fond) 60%, #03050f 100%); }
+  background: radial-gradient(120% 70% at 50% 0%, var(--fond-haut) 0%, var(--fond) 60%, var(--fond-bas) 100%); }
 main { max-width: 1040px; margin: 0 auto; padding: 28px 16px 60px; }
 h1, h2 { font-family: "Fredoka", system-ui, sans-serif; margin: 0; }
 h1 { font-size: clamp(34px, 7vw, 60px); line-height: 1; text-align: center;
-  background: linear-gradient(90deg, #ff4d6d, #ffd166, #3ddc97, #4cc9f0, #b98cff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  background: var(--titre-degrade); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .sous { text-align: center; color: var(--gris); margin: 8px 0 26px; }
 .boutons { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-bottom: 28px; }
 .bouton { display: inline-block; padding: 14px 24px; border-radius: 999px; text-decoration: none; font: 700 17px "Fredoka", system-ui;
-  background: linear-gradient(#ffe08a, #e6a73a); color: #2b1a00; box-shadow: 0 4px 0 #8a5a12; }
-.bouton.bleu { background: linear-gradient(#8fe3ff, #3aa6e6); color: #04213a; box-shadow: 0 4px 0 #1b5b85; }
-.bouton:active { transform: translateY(3px); box-shadow: 0 1px 0 #8a5a12; }
+  background: linear-gradient(var(--bouton-haut), var(--bouton-bas)); color: var(--bouton-encre); box-shadow: 0 4px 0 var(--bouton-ombre); }
+.bouton.bleu { background: linear-gradient(var(--bouton2-haut), var(--bouton2-bas)); color: var(--bouton2-encre); box-shadow: 0 4px 0 var(--bouton2-ombre); }
+.bouton:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--bouton-ombre); }
 .grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
-.carte { background: var(--carte); border: 2px solid rgba(255,255,255,.12); border-radius: 22px; padding: 20px; box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+.carte { background: var(--carte); border: 2px solid var(--carte-bord); border-radius: 22px; padding: 20px; box-shadow: 0 10px 30px var(--carte-ombre); }
 .carte h2 { font-size: 22px; margin-bottom: 6px; }
 .carte p { margin: 6px 0 12px; color: var(--gris); font-weight: 700; line-height: 1.45; }
-.qr { background: #fff; border-radius: 16px; padding: 10px; width: min(100%, 300px); aspect-ratio: 1; margin: 6px auto 8px; display: grid; place-items: center; }
+.qr { background: var(--qr-fond); border-radius: 16px; padding: 10px; width: min(100%, 300px); aspect-ratio: 1; margin: 6px auto 8px; display: grid; place-items: center; }
 .qr svg { width: 100%; height: 100%; display: block; }
-.qr.vide { background: rgba(255,255,255,.06); border: 2px dashed rgba(255,255,255,.25); color: var(--gris); text-align: center; padding: 22px; font-size: 14px; }
+.qr.vide { background: var(--qr-vide-fond); border: 2px dashed var(--qr-vide-bord); color: var(--gris); text-align: center; padding: 22px; font-size: 14px; }
 .lien { font: 700 12px ui-monospace, Consolas, monospace; word-break: break-all; text-align: center; color: var(--gris); }
 label { display: block; font-size: 13px; color: var(--gris); margin: 8px 0 4px; }
-input[type=text] { width: 100%; font: 700 15px ui-monospace, Consolas, monospace; padding: 10px 12px; border-radius: 12px; border: 2px solid rgba(255,255,255,.2);
-  background: #0d1236; color: #fff; }
+input[type=text] { width: 100%; font: 700 15px ui-monospace, Consolas, monospace; padding: 10px 12px; border-radius: 12px; border: 2px solid var(--champ-bord);
+  background: var(--champ-fond); color: var(--champ-encre); }
 input[type=text]:focus { outline: 3px solid var(--or); outline-offset: 1px; }
 .etat { min-height: 20px; font-size: 13px; margin-top: 6px; }
-.etat.ok { color: var(--vert); } .etat.ko { color: #ffb3bd; }
-.petit-bouton { font: 700 14px "Fredoka", system-ui; border: 0; border-radius: 999px; padding: 8px 16px; cursor: pointer; background: #fff; color: #0b1030; margin-top: 8px; }
+.etat.ok { color: var(--vert); } .etat.ko { color: var(--alerte); }
+.petit-bouton { font: 700 14px "Fredoka", system-ui; border: 0; border-radius: 999px; padding: 8px 16px; cursor: pointer; background: var(--petit-fond); color: var(--petit-encre); margin-top: 8px; }
 .ecuries { display: none; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin-top: 18px; }
 .ecuries.on { display: grid; }
-.ecurie { background: #fff; color: #0b1030; border-radius: 16px; padding: 10px; text-align: center; border-bottom: 6px solid var(--c, #ffd166); }
+.ecurie { background: var(--ecrin-fond); color: var(--ecrin-encre); border-radius: 16px; padding: 10px; text-align: center; border-bottom: 6px solid var(--c, var(--ecrin-lisere)); }
 .ecurie svg { width: 100%; height: auto; display: block; }
 .ecurie b { display: block; font: 700 16px "Fredoka", system-ui; margin-top: 4px; }
-.ecurie small { color: #5a6190; font-size: 11px; }
-.note { margin-top: 26px; font-size: 14px; color: var(--gris); line-height: 1.55; background: rgba(255,255,255,.05); border-radius: 16px; padding: 14px 18px; }
+.ecurie small { color: var(--ecrin-sous); font-size: 11px; }
+.note { margin-top: 26px; font-size: 14px; color: var(--gris); line-height: 1.55; background: var(--note-fond); border-radius: 16px; padding: 14px 18px; }
 .note b { color: var(--or); }
+
+/* ===== Habillage « noel2026 » ===== */
+/* Portail de gala du 23 décembre : nuit d'hiver, feuille d'or, carmin royal, sapin, givre. Tout est scopé sous
+   :root[data-skin="noel2026"] ; les habillages « nintendo » et « neon » gardent les valeurs d'origine ci-dessus. */
+:root[data-skin="noel2026"] {
+  --fond: #0b1528; --fond-haut: #101d38; --fond-bas: #170b1c; --carte: #0e1830; --texte: #f8f2e4; --or: #ffe596; --rouge: #e8364f; --vert: #6fe3b4; --gris: #c0c5d4;
+  --titre-degrade: linear-gradient(180deg, #fffdf2 0%, #ffe596 26%, #efb034 52%, #9e5808 76%, #ffeba8 100%);
+  --bouton-haut: #fff6d2; --bouton-bas: #efb034; --bouton-encre: #2a1500; --bouton-ombre: #6b3d05;
+  --bouton2-haut: #ef4a5f; --bouton2-bas: #c8102e; --bouton2-encre: #fff6e4; --bouton2-ombre: #4d0612;
+  --carte-bord: rgba(255,228,158,.48); --carte-ombre: rgba(0,0,0,.5);
+  --qr-fond: #fff; --qr-vide-fond: rgba(3,5,14,.5); --qr-vide-bord: rgba(255,228,158,.45);
+  --champ-fond: rgba(3,5,14,.6); --champ-bord: rgba(255,228,158,.3); --champ-encre: #f8f2e4; --alerte: #ffc2ca;
+  --petit-fond: rgba(255,236,190,.1); --petit-encre: #f8f2e4;
+  --ecrin-fond: #0e1830; --ecrin-encre: #f8f2e4; --ecrin-sous: #c0c5d4; --ecrin-lisere: #efb034; --note-fond: rgba(14,24,48,.92);
+}
+/* couche 0 : le fond nuit d'hiver et les braises viennent du socle (shared/da_noel2026.css) ; on y sème une poussière d'étoiles fixe */
+:root[data-skin="noel2026"] { background: #0b1528; }
+:root[data-skin="noel2026"] body { font-family: var(--font-body); }
+:root[data-skin="noel2026"] body::before { content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(1.6px 1.6px at 38px 52px, rgba(255,244,214,.9), transparent 62%) 0 0/317px 263px,
+    radial-gradient(1.2px 1.2px at 151px 20px, rgba(191,233,255,.8), transparent 62%) 0 0/229px 311px,
+    radial-gradient(1px 1px at 90px 170px, rgba(255,229,150,.75), transparent 62%) 0 0/193px 241px,
+    radial-gradient(2.2px 2.2px at 260px 118px, rgba(255,253,242,.55), transparent 62%) 0 0/431px 379px,
+    radial-gradient(1.2px 1.2px at 30px 300px, rgba(191,233,255,.5), transparent 62%) 0 0/367px 419px;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, rgba(0,0,0,.55) 55%, transparent 96%); mask-image: linear-gradient(180deg, #000 0%, rgba(0,0,0,.55) 55%, transparent 96%); }
+:root[data-skin="noel2026"] main { position: relative; z-index: 1; padding-top: 40px; padding-bottom: 76px; }
+/* couche 1 : titre en feuille d'or, filet et rivet d'orfèvre */
+:root[data-skin="noel2026"] h1 { font-family: var(--font-display); font-weight: 900; letter-spacing: .025em; line-height: 1.1; padding-top: .06em; text-wrap: balance;
+  filter: drop-shadow(0 1px 0 rgba(255,253,242,.28)) drop-shadow(0 3px 0 rgba(84,40,0,.72)) drop-shadow(0 8px 14px rgba(0,0,0,.5)) drop-shadow(0 0 22px rgba(239,176,52,.2)); }
+:root[data-skin="noel2026"] h1::after { content: ""; display: block; width: min(440px, 80%); height: 12px; margin: 14px auto 0;
+  background:
+    radial-gradient(circle, #fffdf2 0 1.8px, #efb034 2.2px 4px, transparent 4.6px) center/12px 12px no-repeat,
+    linear-gradient(90deg, transparent, #efb034 44%, transparent 44%, transparent 56%, #efb034 56%, transparent) center/100% 1.5px no-repeat; }
+:root[data-skin="noel2026"] .sous { color: var(--or); font: 700 13px/1.5 var(--font-display); letter-spacing: .22em; text-transform: uppercase; margin: 14px 0 30px; text-wrap: balance; }
+/* boutons : or et carmin, ressort et balayage spéculaire, enfoncement franc */
+:root[data-skin="noel2026"] .boutons { gap: 14px; margin-bottom: 34px; }
+:root[data-skin="noel2026"] .bouton { font-family: var(--font-display); font-weight: 800; letter-spacing: .05em; color: var(--bouton-encre); border-radius: 14px;
+  border: 1px solid rgba(255,253,242,.55); border-bottom-color: rgba(84,40,0,.6);
+  background: linear-gradient(105deg, transparent 42%, rgba(255,255,255,.62) 50%, transparent 58%) 140% 0/250% 100% no-repeat,
+    linear-gradient(180deg, var(--bouton-haut), var(--bouton-bas) 58%, #9e5808);
+  box-shadow: 0 5px 0 var(--bouton-ombre), 0 16px 30px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.55);
+  transition: transform .45s var(--ressort), box-shadow .45s var(--ressort), background-position .75s var(--ressort); }
+:root[data-skin="noel2026"] .bouton:hover { transform: translateY(-2px); background-position: -40% 0, 0 0;
+  box-shadow: 0 7px 0 var(--bouton-ombre), 0 22px 38px rgba(0,0,0,.5), 0 0 26px rgba(239,176,52,.28), inset 0 1px 0 rgba(255,255,255,.6); }
+:root[data-skin="noel2026"] .bouton:active { transform: translateY(5px) scale(.985); transition-duration: .06s;
+  box-shadow: 0 0 0 var(--bouton-ombre), 0 5px 12px rgba(0,0,0,.5), inset 0 2px 6px rgba(84,40,0,.45); }
+:root[data-skin="noel2026"] .bouton.bleu { color: var(--bouton2-encre); border-color: rgba(255,200,190,.5); border-bottom-color: rgba(60,0,10,.7);
+  background: linear-gradient(105deg, transparent 42%, rgba(255,235,200,.5) 50%, transparent 58%) 140% 0/250% 100% no-repeat,
+    linear-gradient(180deg, var(--bouton2-haut), var(--bouton2-bas) 55%, #7d0a1d);
+  box-shadow: 0 5px 0 var(--bouton2-ombre), 0 16px 30px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.35); }
+:root[data-skin="noel2026"] .bouton.bleu:hover { background-position: -40% 0, 0 0;
+  box-shadow: 0 7px 0 var(--bouton2-ombre), 0 22px 38px rgba(0,0,0,.5), 0 0 26px rgba(200,16,46,.4), inset 0 1px 0 rgba(255,255,255,.4); }
+:root[data-skin="noel2026"] .bouton.bleu:active { box-shadow: 0 0 0 var(--bouton2-ombre), 0 5px 12px rgba(0,0,0,.5), inset 0 2px 6px rgba(60,0,10,.55); }
+/* couche 2 : cartes « coffret d'or » — verre asymétrique (arêtes haute et gauche givrées, basse et droite sombres), ferrures aux 4 coins.
+   (.grille .carte : le socle habille aussi un .carte, celui de la Salle de projection ; on reprend ici la main sur le fond, le liseré et le survol) */
+:root[data-skin="noel2026"] .grille { gap: 22px; }
+:root[data-skin="noel2026"] .grille .carte { position: relative; padding: 28px 26px 24px; color: var(--texte);
+  background:
+    linear-gradient(#efb034, #efb034) right 10px top 10px/16px 1.5px no-repeat,
+    linear-gradient(#efb034, #efb034) right 10px top 10px/1.5px 16px no-repeat,
+    linear-gradient(#efb034, #efb034) left 10px bottom 10px/16px 1.5px no-repeat,
+    linear-gradient(#efb034, #efb034) left 10px bottom 10px/1.5px 16px no-repeat,
+    linear-gradient(180deg, rgba(255,244,214,.07), transparent 26%),
+    var(--verre);
+  border: 1px solid; border-color: var(--givre) var(--ombre-arete) var(--ombre-arete) var(--givre); border-radius: 20px;
+  backdrop-filter: blur(18px) saturate(1.45); -webkit-backdrop-filter: blur(18px) saturate(1.45);
+  box-shadow: 0 24px 60px var(--carte-ombre), 0 2px 0 rgba(0,0,0,.35), inset 0 1px 0 rgba(255,244,214,.2), inset 1px 0 0 rgba(255,244,214,.08), inset 0 -18px 30px -22px rgba(200,16,46,.2);
+  transition: transform .55s var(--ressort), box-shadow .35s; }
+:root[data-skin="noel2026"] .grille .carte::before, :root[data-skin="noel2026"] .grille .carte::after { content: ""; position: absolute; width: 24px; height: 24px; border: 2px solid #efb034; pointer-events: none;
+  filter: drop-shadow(0 1px 0 rgba(84,40,0,.8)); }
+:root[data-skin="noel2026"] .grille .carte::before { left: 8px; top: 8px; border-right: 0; border-bottom: 0; border-radius: 9px 0 0 0;
+  background: radial-gradient(circle at 6px 6px, #fffdf2 0 1.4px, #efb034 1.6px 3px, transparent 3.4px); }
+:root[data-skin="noel2026"] .grille .carte::after { right: 8px; bottom: 8px; border-left: 0; border-top: 0; border-radius: 0 0 9px 0;
+  background: radial-gradient(circle at calc(100% - 6px) calc(100% - 6px), #fffdf2 0 1.4px, #efb034 1.6px 3px, transparent 3.4px); }
+:root[data-skin="noel2026"] .grille .carte:hover { transform: translateY(-3px);
+  box-shadow: 0 30px 66px var(--carte-ombre), 0 2px 0 rgba(0,0,0,.35), 0 0 34px rgba(239,176,52,.12), inset 0 1px 0 rgba(255,244,214,.26), inset 1px 0 0 rgba(255,244,214,.1), inset 0 -18px 30px -22px rgba(200,16,46,.24); }
+html:root[data-skin="noel2026"][data-perf="medium"] .grille .carte, html:root[data-skin="noel2026"][data-perf="low"] .grille .carte { backdrop-filter: none; -webkit-backdrop-filter: none;
+  background:
+    linear-gradient(#efb034, #efb034) right 10px top 10px/16px 1.5px no-repeat,
+    linear-gradient(#efb034, #efb034) right 10px top 10px/1.5px 16px no-repeat,
+    linear-gradient(#efb034, #efb034) left 10px bottom 10px/16px 1.5px no-repeat,
+    linear-gradient(#efb034, #efb034) left 10px bottom 10px/1.5px 16px no-repeat,
+    var(--verre-plein); }
+:root[data-skin="noel2026"] .carte h2 { font-family: var(--font-display); font-weight: 800; font-size: 23px; letter-spacing: .02em; color: #fffdf2; margin-bottom: 8px; text-shadow: 0 2px 0 rgba(3,5,14,.6); }
+:root[data-skin="noel2026"] .carte p { font-weight: 600; }
+:root[data-skin="noel2026"] .carte p b { color: var(--or); font-weight: 800; }
+/* QR codes : plaque blanche intacte (noir sur blanc, lisible par un téléphone), sertie d'un double filet d'or */
+:root[data-skin="noel2026"] .qr { width: min(100% - 18px, 300px); border-radius: 12px; margin: 18px auto 16px;
+  box-shadow: 0 0 0 2px #efb034, 0 0 0 6px #0b1528, 0 0 0 7.5px #ffe596, 0 0 0 8.5px #9e5808, 0 18px 40px rgba(0,0,0,.5); }
+:root[data-skin="noel2026"] .qr.vide { border-width: 1px; font-weight: 600; line-height: 1.5; box-shadow: inset 0 2px 12px rgba(0,0,0,.55), 0 0 0 5px rgba(3,5,14,.4), 0 0 0 6px rgba(255,228,158,.22); }
+:root[data-skin="noel2026"] .lien { color: #9aa2b8; font-weight: 600; }
+:root[data-skin="noel2026"] label { font: 700 11.5px/1.4 var(--font-display); letter-spacing: .18em; text-transform: uppercase; color: var(--or); margin: 14px 0 6px; }
+/* champ du relais : le socle pose déjà fond nuit, liseré d'or et halo de saisie ; on harmonise l'épaisseur et la casse */
+:root[data-skin="noel2026"] .carte input[type=text] { padding: 11px 13px; border: 1px solid var(--champ-bord); background: var(--champ-fond); color: var(--champ-encre);
+  transition: border-color .3s, box-shadow .3s; }
+:root[data-skin="noel2026"] .carte input[type=text]::placeholder { color: #7f879d; }
+:root[data-skin="noel2026"] .carte input[type=text]:focus { outline: 2px solid var(--or); outline-offset: 1px; border-color: #efb034; box-shadow: inset 0 2px 6px rgba(0,0,0,.5), 0 0 18px rgba(239,176,52,.22); }
+/* (#etat : le socle le traite comme la pastille de statut des vitrines ; ici c'est une simple ligne de texte) */
+:root[data-skin="noel2026"] main #etat { background: none; border-radius: 0; letter-spacing: normal; font-weight: 600; line-height: 1.45; margin-top: 8px; }
+:root[data-skin="noel2026"] .petit-bouton { font-family: var(--font-display); font-weight: 800; letter-spacing: .06em; border-radius: 12px; padding: 9px 18px; margin-top: 12px;
+  border: 1px solid; border-color: var(--givre) rgba(255,228,158,.16) rgba(255,228,158,.16) var(--givre);
+  background: linear-gradient(105deg, transparent 42%, rgba(255,228,158,.26) 50%, transparent 58%) 140% 0/250% 100% no-repeat,
+    linear-gradient(155deg, rgba(255,236,190,.16), rgba(255,236,190,.04));
+  box-shadow: inset 0 1px 0 rgba(255,244,214,.16), 0 8px 18px rgba(0,0,0,.3);
+  transition: transform .45s var(--ressort), background-position .75s var(--ressort), box-shadow .3s; }
+:root[data-skin="noel2026"] .petit-bouton:hover { transform: translateY(-2px); background-position: -40% 0, 0 0; box-shadow: inset 0 1px 0 rgba(255,244,214,.2), 0 12px 24px rgba(0,0,0,.36); }
+:root[data-skin="noel2026"] .petit-bouton:active { transform: translateY(2px) scale(.97); transition-duration: .06s; box-shadow: inset 0 2px 8px rgba(0,0,0,.5); }
+/* les 15 écuries : écrins de velours nuit, QR serti, liseré bas aux couleurs de l'écurie (--c, conservé) */
+:root[data-skin="noel2026"] .ecuries { gap: 16px; margin-top: 26px; }
+:root[data-skin="noel2026"] .ecurie { padding: 14px 12px 10px; border: 1px solid; border-color: var(--givre) var(--ombre-arete) var(--c, var(--ecrin-lisere)) var(--givre); border-bottom-width: 6px;
+  background: linear-gradient(180deg, rgba(255,244,214,.08), transparent 34%), var(--verre-plein);
+  box-shadow: 0 14px 30px rgba(0,0,0,.45), 0 1px 0 rgba(255,228,158,.3), inset 0 1px 0 rgba(255,244,214,.18);
+  transition: transform .45s var(--ressort), box-shadow .3s; }
+:root[data-skin="noel2026"] .ecurie:hover { transform: translateY(-4px); box-shadow: 0 22px 40px rgba(0,0,0,.5), 0 1px 0 rgba(255,228,158,.3), 0 0 26px -4px var(--c, var(--ecrin-lisere)), inset 0 1px 0 rgba(255,244,214,.24); }
+:root[data-skin="noel2026"] .ecurie svg { background: #fff; border-radius: 8px; box-shadow: 0 0 0 1.5px #efb034, 0 0 0 4px #0b1528, 0 0 0 5px rgba(255,229,150,.85); }
+:root[data-skin="noel2026"] .ecurie b { font: 800 15px/1.2 var(--font-display); color: #fffdf2; margin-top: 14px; font-variant-numeric: tabular-nums lining-nums; letter-spacing: .02em; }
+:root[data-skin="noel2026"] .ecurie small { display: block; margin-top: 3px; font-weight: 600; line-height: 1.35; }
+/* note de bas de page : cartel de musée (plaque vissée, filet d'or à gauche) */
+:root[data-skin="noel2026"] .note { margin-top: 36px; padding: 18px 30px 18px 24px; font-weight: 600; line-height: 1.6;
+  background:
+    radial-gradient(circle at calc(100% - 13px) 13px, #fffdf2 0 1.2px, #efb034 1.5px 3px, transparent 3.4px),
+    radial-gradient(circle at calc(100% - 13px) calc(100% - 13px), #fffdf2 0 1.2px, #efb034 1.5px 3px, transparent 3.4px),
+    linear-gradient(180deg, rgba(255,244,214,.06), transparent 40%), var(--note-fond);
+  border: 1px solid; border-color: var(--givre) var(--ombre-arete) var(--ombre-arete) var(--givre); border-left: 3px solid #efb034; border-radius: 4px 14px 14px 4px;
+  box-shadow: 0 16px 36px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,244,214,.16); }
+:root[data-skin="noel2026"] .note b { font-weight: 800; }
+@media (max-width: 520px) {
+  :root[data-skin="noel2026"] main { padding-top: 30px; }
+  :root[data-skin="noel2026"] .sous { font-size: 11.5px; letter-spacing: .16em; }
+  :root[data-skin="noel2026"] .bouton { font-size: 15px; padding: 13px 15px; letter-spacing: .02em; text-align: center; text-wrap: balance; }
+  :root[data-skin="noel2026"] .grille .carte { padding: 26px 20px 22px; }
+  :root[data-skin="noel2026"] label { letter-spacing: .12em; }
+  :root[data-skin="noel2026"] .ecuries { gap: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root[data-skin="noel2026"] .bouton, :root[data-skin="noel2026"] .petit-bouton, :root[data-skin="noel2026"] .grille .carte, :root[data-skin="noel2026"] .ecurie { transition: none; }
+}
 </style>
+<link rel="stylesheet" href="shared/da_noel2026.css">
+<script src="shared/selecteur_da.js"></script>
 </head>
 <body>
 <main>

@@ -59,6 +59,11 @@ import { chargerSignatures, signatureDe, jingleEntree, suspenseSonore, ambianceS
 import { typeMoteur, preparerSonsReveal, creerSalle, jouerMoteur, chargerCri, jouerCri, parlerNom, creerBusFond } from './reveal_sons.js';
 
 const T = () => window.THREE;
+/* Habillage « noel2026 » : la couche « Gala du 23 décembre » (reveal_fret_noel2026.js, qui tire geometrie_da_3d.js et
+   sublimation_voitures_3d.js) n'est chargée QUE si l'habillage vaut « noel2026 » au lancement de la séquence ; les autres
+   habillages ne téléchargent rien de plus et gardent leur scène à l'identique. Renvoie null hors « noel2026 ». */
+const chargerGala = () => (typeof document !== 'undefined' && document.documentElement.dataset.skin === 'noel2026'
+  ? import('./reveal_fret_noel2026.js').catch((e) => { console.error('[reveal] couche « noel2026 » indisponible :', e); return null; }) : null);
 const STATS = [['vitesse', 'Vitesse', '#4cc9f0'], ['aerodynamisme', 'Aéro', '#3ddc97'], ['resistance_banane', 'Anti-banane', '#ffd166'],
   ['facteur_chaos', 'Facteur chaos', '#ff4d6d'], ['intimidation', 'Intimidation', '#b06bff']];
 const MUSIQUE_DOSSIER = '08_Reveal_Bolides';
@@ -345,6 +350,7 @@ export async function prechargerReveal(car, { mode = 'trailer', base = '..' } = 
   await Promise.all([chargerReveal(base).catch(() => null), chargerSignatures(base)]);
   const trailer = mode === 'trailer', R = infoRarete(car), cleA = R.arche && ARCHETYPES[R.arche] ? R.arche : archetypeDe(car);
   if (trailer) await prechargerPolices();
+  { const pg = chargerGala(); if (pg) await pg; }                       // habillage « noel2026 » : module de la couche Gala mis en cache
   if (snd.sortieAudio()) {
     const m = await (trailer ? chargerMusique(car.code, cleA, base, MUSIQUE_TRAILERS) : chargerMusique(car.code, themeDe(car).musique, base)).catch(() => null);
     res.musique = m ? m.url : null;
@@ -363,6 +369,7 @@ export async function revealFret(parent, opts = {}) {
   await Promise.all([chargerReveal(base).catch(() => null), chargerSignatures(base)]);
   const THREE = T();
   const trailer = mode === 'trailer';
+  const pGala = chargerGala(), moduleGala = pGala ? await pGala : null;   // habillage lu UNE fois, au lancement de la séquence (null hors « noel2026 »)
   const R = infoRarete(car);                                        // palier de base + habillage « rarete_custom » éventuel
   /* MODE DRAME (rareté signature à drapeau « drame », ex. Épave) : jusqu'au scellé, le reveal EST celui d'un Légendaire — RV, le profil
      « masque », fournit toutes les couleurs visibles avant le drame (liseré, lumières, bordereau, badge) ; R reprend la main ensuite.
@@ -483,6 +490,10 @@ export async function revealFret(parent, opts = {}) {
   sol.material = hangar.solMat; solDefaut = hangar.solMat;
   scene.background.set(0x050505); scene.fog.color.set(0x0a0908); scene.fog.density = 0.027;      // la nef se perd dans la pénombre
   hemi.color.set(0x7d8494); hemi.groundColor.set(0x17120c);
+  /* --- habillage « noel2026 » : couche « Gala du 23 décembre » (nappe de caustiques, contre-jour d'âtre, éclats de l'ouverture,
+     vernis du bolide). Objets SUPPLÉMENTAIRES ; gala === null pour les autres habillages, dont la scène reste inchangée. */
+  const gala = moduleGala ? moduleGala.creerGalaReveal(THREE, renderer, { scene, trailer, drame: DRAME, code: car.code, couleur: RV.couleur, D, L, P, H, dalle, hO, xO }) : null;
+  if (gala) gala.rechaufferHangar(hemi);
 
   /* --- le conteneur Lootbox Fret (cotes du STL ÷ 10 : 9,54 × 4,16 × 4,4 ; plus haut si le bolide l'exige) */
   const fret = new THREE.Group(); scene.add(fret);
@@ -646,6 +657,7 @@ export async function revealFret(parent, opts = {}) {
   const texQ = garde(texTrappe());
   const nLames = Math.max(10, Math.round(hO / 0.24)), hL = hO / nLames;
   const matFace = garde(peindre(new THREE.MeshStandardMaterial({ map: texQ, roughness: 0.55, metalness: 0.35 }), 1.0));   // le rideau prend la peinture (le « ? » reste lisible)
+  if (gala) gala.refleter([matTole, matCadre, matFace]);                 // « noel2026 » : la tôle reflète le salon du Gala
   const lames = [];
   for (let i = 0; i < nLames; i++) {
     const g = garde(new THREE.BoxGeometry(0.09, hL * 0.94, P - 0.34));
@@ -858,6 +870,7 @@ export async function revealFret(parent, opts = {}) {
   /* --- rivets éjectés (climax) : têtes d'acier chauffées au rouge, balistique, rebonds sur le béton */
   const N_RIVETS = 72;
   const matRivetEj = garde(new THREE.MeshStandardMaterial({ color: 0xb4bac2, metalness: 0.95, roughness: 0.25, emissive: new THREE.Color('#ff4a10'), emissiveIntensity: 0, envMap: env, envMapIntensity: 1.4 }));
+  if (gala) gala.refleter([matRivetEj], null);
   // profil de rivet à tête ronde (taille de lecture : tête Ø 24 cm à l'échelle du conteneur ×10), tige Ø 10 cm
   const geoRivetEj = garde(new THREE.LatheGeometry([[0, 0.12], [0.07, 0.115], [0.11, 0.08], [0.125, 0.035], [0.125, 0], [0.05, 0], [0.05, -0.2], [0, -0.2]].map(([x, y]) => new THREE.Vector2(x, y)), 14));
   const rivetsEj = new THREE.InstancedMesh(geoRivetEj, matRivetEj, N_RIVETS);
@@ -1096,6 +1109,7 @@ export async function revealFret(parent, opts = {}) {
     roulage = creerRoulage(paramsRoulage);
     cleV = new THREE.DirectionalLight(0xffffff, 1.25); cleV.position.set(6, 9, 10); cleV.target = voiture; scene.add(cleV);
     lisV = new THREE.PointLight(new THREE.Color(RV.lueur), 1.4, 16); lisV.position.set(0, 3, -3); voiture.add(lisV);
+    if (gala) gala.rechaufferCle(cleV);
   }
   const ombre = new THREE.Mesh(garde(new THREE.PlaneGeometry(LONG * 1.15, modele ? modele.largeur * 1.5 : 2.2)), garde(new THREE.MeshBasicMaterial({ map: texD, color: 0x000000, transparent: true, opacity: 0.75, depthWrite: false })));
   ombre.rotation.x = -Math.PI / 2; scene.add(ombre);
@@ -1117,6 +1131,9 @@ export async function revealFret(parent, opts = {}) {
 
   const miroirCar = decor && decor.miroir && modele ? creerMiroirModele(THREE, voiture) : null;       // reflet du bolide sur le sol laqué
   if (miroirCar) scene.add(miroirCar.racine);
+  /* « noel2026 » : vernis du bolide. APRÈS le miroir (voiture.clone() sérialise userData, où le socle range les matériaux d'origine :
+     le reflet garde donc les matériaux de l'univers), AVANT les repères pris sur les matériaux (phares, cel-shading, ombres portées). */
+  if (gala) gala.sublimer(modele);
 
   /* --- OUVERTURE SOLENNELLE : phares qui claquent dans la pénombre, contre-jour aveuglant, inserts macro dans le conteneur */
   const COL_BLANC = new THREE.Color(0xffffff);
@@ -1185,6 +1202,7 @@ export async function revealFret(parent, opts = {}) {
   if (CRASH) tSeuil = DR.seuil;                                       // crash : le « seuil » est le conteneur grand ouvert sur… rien
   D.bascule = tSeuil;
   if (pasFixe) window.__fretD = { ...D };
+  if (pasFixe) window.__fretGala = gala;                                // banc image par image : null hors « noel2026 »
   if (pasFixe) window.__fretDbg = { explosion: { strobe, ONDES, etincelles, arcs, uPeinture, ressortCam, uSouffle }, fondGlow, interieur, faisceau, lueurOuverture, scene, spotsPh, conesPh, flaresPh, striesPh, rasant, post, cle, contre, camera };                    // repères pour les captures de contrôle
 
   // univers manga : matériaux toon préparés (et compilés) d'avance, posés au moment de la déchirure
@@ -2139,6 +2157,7 @@ export async function revealFret(parent, opts = {}) {
         if (decor && etat.univers) { decor.maj(D.freeze + tLent, dt * 0.04, camera, cv.height); if (miroirCar) miroirCar.sync(); }
         if (modele) modele.maj(dt * 0.04, 0, D.freeze + tLent, 0);
         if (DRAME) drame.majFige(t, dt, D.freeze + tLent);
+        if (gala) gala.maj(t, dt * 0.04, 0, voiture.position.x, LONG * 0.5, modele ? modele.largeur * 0.5 : 1);   // « noel2026 » : les clones vernis suivent les feux animés
         majPost(t, dt); post.scene(scene, camera); post.passe();
         surcouche.dessiner({ phase: 'freeze', k: t - D.freeze, focus: focusFige, dt });
         if (DRAME) drame.dessiner(t);
@@ -2241,6 +2260,7 @@ export async function revealFret(parent, opts = {}) {
       }
       if (te >= 0 && !etat.dechire) {                                     // scellé : rang ≥ 3 → l'explosion titanesque est dans D.detonations
         etat.dechire = true;
+        if (gala && !DRAME) gala.ouvrir(t);                                // « noel2026 » : salve d'éclats, à l'instant D.ouvre de la chronologie
         if (DRAME) drame.petard(t);                                        // MODE DRAME : pétard mouillé
         else if (!D.detonations.some((x) => x.type === 'titan')) exploser({ type: 'scelle', k: 0, niveau: rang, force: 0.55, surchauffe: 0 }, t);
       }
@@ -2359,6 +2379,7 @@ export async function revealFret(parent, opts = {}) {
           post.u.gel1.value.set(decor.ambiance.lumieres[0]); post.u.gel2.value.set(decor.ambiance.lumieres[1]); post.u.gelForce.value = 0.9;
         }
         if (hangar) hangar.basculer();                                // le hangar s'efface : l'univers prend toute la place
+        if (gala) gala.basculer(etat.envMats);                        // « noel2026 » : le Gala du hangar s'éteint, l'univers du bolide n'est pas repeint
         hemi.color.set(0x8090ff); hemi.groundColor.set(0x100818); if (decor && decor.ambiance) hemi.color.lerp(new THREE.Color(decor.ambiance.lumieres[0]), 0.45); BASE.cle = 2.0; BASE.contre = 0.9; BASE.hemi = 0.35;
         if (cel) cel.appliquer();
         if (decor) {                                                   // le décor 3D de l'univers apparaît avec la déchirure : ciel, skyline, sol laqué, reflets, contre-jour
@@ -2410,6 +2431,7 @@ export async function revealFret(parent, opts = {}) {
         f('cle', cle); f('contre', contre); f('hemi', hemi); f('interieur', interieur); f('keyMacro', keyMacro); f('rasant', rasant); f('cleV', cleV); f('lisV', lisV);
         for (const sp of rimFond) f('rim', sp); for (const sp of spotsPh) f('phares', sp);
       }
+      if (gala) gala.maj(t, dt, Math.max(etat.noir || 0, etat.noirS || 0), voiture.position.x, LONG * 0.5, modele ? modele.largeur * 0.5 : 1);   // « noel2026 »
       // banc de contrôle image par image (pasFixe) : window.__fretRapide = t → simulation sans rendu jusqu'à t (captures d'impacts)
       const sansRendu = pasFixe && window.__fretRapide != null && t + pasFixe < window.__fretRapide;
       majPost(t, dt); if (!sansRendu) { post.scene(scene, camera); post.passe(); }
@@ -2539,6 +2561,7 @@ export async function revealFret(parent, opts = {}) {
         post.dispose();
         if (cel) { cel.annuler(); cel.dispose(); }
         if (drame && drame.restaurer) drame.restaurer();         // crash : les pièces détachées retournent au châssis (aucune fuite)
+        if (gala) gala.liberer(modele);                          // « noel2026 » : matériaux d'origine rendus au bolide, clones vernis et couche Gala libérés
         if (modele) modele.dispose();
         if (hangar) hangar.dispose();
         if (decor) decor.dispose();
@@ -2726,6 +2749,34 @@ function injecterCss() {
 .fret-reveal.cust-sncf .fret-rar-cust{animation-name:fretCustPreavis!important;animation-timing-function:steps(2)!important}
 @keyframes fretCustPreavis{50%{border-color:#ff9f1a;box-shadow:0 0 56px #ff9f1a,inset 0 0 24px rgba(255,159,26,.4)}}
 @media (max-width:820px){.fret-txt{left:3vw;right:3vw;width:auto;top:auto;bottom:3vh}.fret-alias{font-size:clamp(24px,7vw,40px)}}
-@media (prefers-reduced-motion:reduce){.fret-reveal *{transition:none!important;animation:none!important}}`;
+@media (prefers-reduced-motion:reduce){.fret-reveal *{transition:none!important;animation:none!important}}
+/* ===== Habillage « noel2026 » ===== */
+:root[data-skin="noel2026"] .fret-reveal{background:#040814}
+:root[data-skin="noel2026"] .fret-txt{background:var(--verre);border:1px solid;border-color:var(--givre) var(--ombre-arete) var(--ombre-arete) var(--givre);border-radius:20px;
+  box-shadow:inset 0 1px 0 rgba(255,244,214,.16),0 18px 44px rgba(0,0,0,.45),0 0 40px color-mix(in srgb,var(--rar-l) 24%,transparent);
+  -webkit-backdrop-filter:blur(18px) saturate(1.45);backdrop-filter:blur(18px) saturate(1.45);transition:opacity .7s var(--ressort),transform .7s var(--ressort)}
+:root[data-skin="noel2026"] .fret-txt::before{content:"";position:absolute;left:22px;right:30%;top:-1px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--rar),transparent)}
+:root[data-skin="noel2026"] .fret-txt::after{content:"";position:absolute;right:12px;bottom:12px;width:26px;height:26px;border:solid var(--gold-3,#efb034);border-width:0 2px 2px 0;border-radius:0 0 8px 0;opacity:.7;pointer-events:none}
+:root[data-skin="noel2026"][data-perf="medium"] .fret-txt,:root[data-skin="noel2026"][data-perf="low"] .fret-txt{background:var(--verre-plein)}
+:root[data-skin="noel2026"] .fret-equipe{color:var(--ink)}
+:root[data-skin="noel2026"] .fret-code{color:var(--gold-2);font-variant-numeric:tabular-nums}
+:root[data-skin="noel2026"] .fret-alias{background:var(--foil) 0 0/100% 1.02em;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;
+  filter:drop-shadow(0 2px 0 rgba(84,40,0,.75)) drop-shadow(0 0 16px var(--rar-l))}
+:root[data-skin="noel2026"] .fret-ecurie{color:var(--ink-dim)}
+:root[data-skin="noel2026"] .fret-cit{color:var(--gold-2)}
+:root[data-skin="noel2026"] .fret-lore{color:var(--ink)}
+:root[data-skin="noel2026"] .fret-stat{color:var(--ink);font-variant-numeric:tabular-nums}
+:root[data-skin="noel2026"] .fret-stat:nth-child(5){--c:#bfe9ff!important}
+:root[data-skin="noel2026"] .fret-stat i{background:rgba(255,236,190,.1);box-shadow:inset 0 0 0 1px rgba(255,228,158,.18)}
+:root[data-skin="noel2026"] .fret-stat b{background:linear-gradient(90deg,var(--c),#fff3c4);box-shadow:0 0 10px var(--c);transition:transform .7s var(--ressort)}
+:root[data-skin="noel2026"] .fret-stat em{color:var(--gold-1)}
+:root[data-skin="noel2026"] .fret-cote{color:var(--ink-dim);font-variant-numeric:tabular-nums}
+:root[data-skin="noel2026"] .fret-cote b{color:var(--gold-2)}
+:root[data-skin="noel2026"] .fret-proprio{background:var(--verre-plein);border:1px solid;border-color:var(--givre) var(--ombre-arete) var(--ombre-arete) var(--givre);color:var(--ink);
+  box-shadow:0 0 0 2px color-mix(in srgb,var(--rar) 70%,transparent),0 10px 24px rgba(0,0,0,.45);transition:opacity .6s var(--ressort) .35s,transform .6s var(--ressort) .35s}
+:root[data-skin="noel2026"] .fret-suivant{background:var(--verre-plein);border:1px solid;border-color:var(--givre) var(--ombre-arete) var(--ombre-arete) var(--givre);color:var(--ink);box-shadow:0 8px 20px rgba(0,0,0,.4)}
+:root[data-skin="noel2026"] .fret-suivant kbd{background:var(--foil-plat);color:#2a1500;box-shadow:0 2px 0 #6b3d05}
+:root[data-skin="noel2026"] .fret-rar{text-shadow:0 0 18px var(--rar-l),0 2px 0 rgba(3,5,14,.8)}
+:root[data-skin="noel2026"] .fret-rar.fret-rar-cust{text-shadow:0 0 12px var(--rar-l),0 0 30px var(--rar-l)}`;
   document.head.appendChild(st);
 }

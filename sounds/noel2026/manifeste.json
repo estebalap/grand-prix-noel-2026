@@ -1,0 +1,344 @@
+{
+ "pack": "noel2026",
+ "version": 1,
+ "licence": "CC0-1.0",
+ "echantillonnage": 44100,
+ "genere_par": "generer_pack_noel2026.py",
+ "note": "Créations originales par synthèse (CC0) ; les œuvres arrangées sont du domaine public. Le code ne demande jamais un fichier absent de cette liste.",
+ "octets_total": 5230659,
+ "pistes": {
+  "salon_gala": {
+   "type": "ambiance",
+   "titre": "Salon de gala",
+   "fichiers": {
+    "ogg": "salon_gala.ogg",
+    "mp3": "salon_gala.mp3"
+   },
+   "octets": {
+    "ogg": 700814,
+    "mp3": 752033
+   },
+   "duree": 62.60868,
+   "echantillons": 2761043,
+   "canaux": 2,
+   "boucle": true,
+   "gain": 0.85,
+   "lufs": -18.0,
+   "crete_db": -4.0,
+   "licence": "CC0-1.0",
+   "origine": "synthèse originale (generer_pack_noel2026.py)"
+  },
+  "carol_cloches": {
+   "type": "ambiance",
+   "titre": "Carol of the Bells, cloches et cordes",
+   "fichiers": {
+    "ogg": "carol_cloches.ogg",
+    "mp3": "carol_cloches.mp3"
+   },
+   "octets": {
+    "ogg": 514182,
+    "mp3": 603448
+   },
+   "duree": 50.23256,
+   "echantillons": 2215256,
+   "canaux": 2,
+   "boucle": true,
+   "gain": 0.8,
+   "lufs": -18.0,
+   "crete_db": -4.1,
+   "licence": "CC0-1.0",
+   "origine": "synthèse originale (generer_pack_noel2026.py)",
+   "oeuvre": {
+    "titre": "Chtchedryk (« Carol of the Bells »)",
+    "compositeur": "Mykola Leontovytch",
+    "annee": 1914,
+    "statut": "domaine public"
+   }
+  },
+  "fee_dragee": {
+   "type": "ambiance",
+   "titre": "Fée Dragée",
+   "fichiers": {
+    "ogg": "fee_dragee.ogg",
+    "mp3": "fee_dragee.mp3"
+   },
+   "octets": {
+    "ogg": 561706,
+    "mp3": 699056
+   },
+   "duree": 58.18181,
+   "echantillons": 2565818,
+   "canaux": 2,
+   "boucle": true,
+   "gain": 0.85,
+   "lufs": -18.0,
+   "crete_db": -3.6,
+   "licence": "CC0-1.0",
+   "origine": "synthèse originale (generer_pack_noel2026.py)",
+   "oeuvre": {
+    "titre": "Danse de la fée Dragée (Casse-Noisette, op. 71)",
+    "compositeur": "Piotr Ilitch Tchaïkovski",
+    "annee": 1892,
+    "statut": "domaine public"
+   }
+  },
+  "veillee": {
+   "type": "ambiance",
+   "titre": "Veillée",
+   "fichiers": {
+    "ogg": "veillee.ogg",
+    "mp3": "veillee.mp3"
+   },
+   "octets": {
+    "ogg": 345473,
+    "mp3": 497391
+   },
+   "duree": 49.68,
+   "echantillons": 2190888,
+   "canaux": 2,
+   "boucle": true,
+   "gain": 0.9,
+   "lufs": -18.0,
+   "crete_db": -4.5,
+   "licence": "CC0-1.0",
+   "origine": "synthèse originale (generer_pack_noel2026.py)",
+   "oeuvre": {
+    "titre": "Douce nuit, sainte nuit (Stille Nacht)",
+    "compositeur": "Franz Xaver Gruber",
+    "annee": 1818,
+    "statut": "domaine public"
+   }
+  },
+  "cheminee": {
+   "type": "fond",
+   "titre": "Crépitement de cheminée",
+   "fichiers": {
+    "ogg": "cheminee.ogg",
+    "mp3": "cheminee.mp3"
+   },
+   "octets": {
+    "ogg": 218889,
+    "mp3": 192489
+   },
+   "duree": 24.0,
+   "echantillons": 1058400,
+   "canaux": 2,
+   "boucle": true,
+   "gain": 0.7,
+   "lufs": -27.0,
+   "crete_db": -6.8,
+   "licence": "CC0-1.0",
+   "origine": "synthèse originale (generer_pack_noel2026.py)"
+  },
+  "survol": {
+   "type": "bruitage",
+   "titre": "Tintement cristallin (survol)",
+   "fichiers": {
+    "ogg": "survol.ogg",
+    "mp3": "survol.mp3"
+   },
+   "octets": {
+    "ogg": 5084,
+    "mp3": 3571
+   },
+   "duree": 0.37828,
+   "echantillons": 16682,
+   "canaux": 1,
+   "boucle": false,
+   "gain": 0.3,
+   "lufs": -21.5,
+   "crete_db": -9.0,
+   "licence": "CC0-1.0",
+   "origine": "synthèse originale (generer_pack_noel2026.py)"
+  },
+  "clic": {
+   "type": "bruitage",
+   "titre": "Clic doré",
+   "fichiers": {
+    "ogg": "clic.ogg",
+    "mp3": "clic.mp3"
+   },
+   "octets": {
+    "ogg": 4011,
+    "mp3": 1481
+   },
+   "duree": 0.12737,
+   "echantillons": 5617,
+   "canaux": 1,
+   "boucle": false,
+   "gain": 0.5,
+   "lufs": -21.9,
+   "crete_db": -5.0,
+   "licence": "CC0-1.0",
+   "origine": "synthèse originale (generer_pack_noel2026.py)"
+  },
+  "onglet": {
+   "type": "bruitage",
+   "titre": "Changement d'onglet",
+   "fichiers": {
+    "ogg": "onglet.ogg",
+    "mp3": "onglet.mp3"
+   },
+   "octets": {
+    "ogg": 4105,
+    "mp3": 1899
+   },
+   "duree": 0.16,
+   "echantillons": 7056,
+   "canaux": 1,
+   "boucle": false,
+   "gain": 0.45,
+   "lufs": -24.0,
+   "crete_db": -7.0,
+   "licence": "CC0-1.0",
+   "origine": "synthèse originale (generer_pack_noel2026.py)"
+  },
+  "valide": {
+   "type": "bruitage",
+   "titre": "Validation",
+   "fichiers": {
+    "ogg": "valide.ogg",
+    "mp3": "valide.mp3"
+   },
+   "octets": {
+    "ogg": 7252,
+    "mp3": 6288
+   },
+   "duree": 0.729,
+   "echantillons": 32149,
+   "canaux": 1,
+   "boucle": false,
+   "gain": 0.55,
+   "lufs": -17.3,
+   "crete_db": -5.0,
+   "licence": "CC0-1.0",
+   "origine": "synthèse originale (generer_pack_noel2026.py)"
+  },
+  "erreur": {
+   "type": "bruitage",
+   "titre": "Erreur douce",
+   "fichiers": {
+    "ogg": "erreur.ogg",
+    "mp3": "erreur.mp3"
+   },
+   "octets": {
+    "ogg": 5469,
+    "mp3": 4407
+   },
+   "duree": 0.48839,
+   "echantillons": 21538,
+   "canaux": 1,
+   "boucle": false,
+   "gain": 0.5,
+   "lufs": -18.3,
+   "crete_db": -6.0,
+   "licence": "CC0-1.0",
+   "origine": "synthèse originale (generer_pack_noel2026.py)"
+  },
+  "activation": {
+   "type": "bruitage",
+   "titre": "Son activé",
+   "fichiers": {
+    "ogg": "activation.ogg",
+    "mp3": "activation.mp3"
+   },
+   "octets": {
+    "ogg": 8873,
+    "mp3": 8378
+   },
+   "duree": 0.97814,
+   "echantillons": 43136,
+   "canaux": 1,
+   "boucle": false,
+   "gain": 0.55,
+   "lufs": -15.9,
+   "crete_db": -5.0,
+   "licence": "CC0-1.0",
+   "origine": "synthèse originale (generer_pack_noel2026.py)"
+  },
+  "whoosh_habillage": {
+   "type": "bruitage",
+   "titre": "Changement d'habillage",
+   "fichiers": {
+    "ogg": "whoosh_habillage.ogg",
+    "mp3": "whoosh_habillage.mp3"
+   },
+   "octets": {
+    "ogg": 8132,
+    "mp3": 5661
+   },
+   "duree": 0.63197,
+   "echantillons": 27870,
+   "canaux": 1,
+   "boucle": false,
+   "gain": 0.5,
+   "lufs": -19.0,
+   "crete_db": -6.0,
+   "licence": "CC0-1.0",
+   "origine": "synthèse originale (generer_pack_noel2026.py)"
+  },
+  "whoosh_bolide": {
+   "type": "bruitage",
+   "titre": "Changement de bolide (souffle + scintillement)",
+   "fichiers": {
+    "ogg": "whoosh_bolide.ogg",
+    "mp3": "whoosh_bolide.mp3"
+   },
+   "octets": {
+    "ogg": 7659,
+    "mp3": 5661
+   },
+   "duree": 0.62977,
+   "echantillons": 27773,
+   "canaux": 1,
+   "boucle": false,
+   "gain": 0.55,
+   "lufs": -21.4,
+   "crete_db": -5.0,
+   "licence": "CC0-1.0",
+   "origine": "synthèse originale (generer_pack_noel2026.py)"
+  },
+  "fanfare_coffret": {
+   "type": "bruitage",
+   "titre": "Fanfare de coffret collector",
+   "fichiers": {
+    "ogg": "fanfare_coffret.ogg",
+    "mp3": "fanfare_coffret.mp3"
+   },
+   "octets": {
+    "ogg": 14405,
+    "mp3": 17364
+   },
+   "duree": 2.09043,
+   "echantillons": 92188,
+   "canaux": 1,
+   "boucle": false,
+   "gain": 0.65,
+   "lufs": -15.2,
+   "crete_db": -3.0,
+   "licence": "CC0-1.0",
+   "origine": "synthèse originale (generer_pack_noel2026.py)"
+  },
+  "rugir": {
+   "type": "bruitage",
+   "titre": "Rugissement stylisé d'appoint",
+   "fichiers": {
+    "ogg": "rugir.ogg",
+    "mp3": "rugir.mp3"
+   },
+   "octets": {
+    "ogg": 13339,
+    "mp3": 12139
+   },
+   "duree": 1.43805,
+   "echantillons": 63418,
+   "canaux": 1,
+   "boucle": false,
+   "gain": 0.6,
+   "lufs": -11.0,
+   "crete_db": -3.0,
+   "licence": "CC0-1.0",
+   "origine": "synthèse originale (generer_pack_noel2026.py)"
+  }
+ }
+}

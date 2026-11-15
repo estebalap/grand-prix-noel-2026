@@ -61,3 +61,102 @@ html.capture #stage{border-radius:0}html.capture #atmo,html.capture .vignette{di
   #rail{min-width:0}
 }
 
+
+/* ===== Habillage « noel2026 » ===== */
+/* Atelier mécatronique P1S : établi de verre nuit, rail d'outillage serti d'or, témoins d'état lisibles. */
+html:root[data-skin="noel2026"]{background:#040814}
+/* le socle habille « #hud » comme le bandeau de la TV : ici c'est la rangée flottante de la scène, on la laisse nue */
+:root[data-skin="noel2026"] #lb #hud{background:none;backdrop-filter:none;-webkit-backdrop-filter:none;border:0;box-shadow:none;gap:14px;padding:0 14px;flex-wrap:wrap;bottom:32px}
+:root[data-skin="noel2026"] #lb .brand b{font-size:36px;white-space:nowrap}
+:root[data-skin="noel2026"] #lb header{gap:14px}
+:root[data-skin="noel2026"] #lb #modes button,:root[data-skin="noel2026"] #lb #modes .lk{padding:.68em 1.15em;font-size:13px;letter-spacing:.12em}
+/* rail : jetons d'outillage sertis (la couleur de rareté --rc reste la teinte du jeton) */
+:root[data-skin="noel2026"] #lb #rail{padding:10px 4px 56px;gap:8px;scroll-padding-bottom:56px}
+:root[data-skin="noel2026"] #lb #rail button{opacity:.74;font-weight:800;letter-spacing:.05em;color:var(--ink-dim);padding:6px 2px 7px;border-radius:14px}
+:root[data-skin="noel2026"] #lb #rail button:hover{opacity:1;transform:translateY(-2px);color:var(--ink)}
+:root[data-skin="noel2026"] #lb #rail button:active{transform:scale(.95);transition-duration:.06s}
+:root[data-skin="noel2026"] #lb #rail button.on{opacity:1;color:var(--gold-1);transform:scale(1.04);background:linear-gradient(180deg,rgba(239,176,52,.16),rgba(239,176,52,.02))}
+:root[data-skin="noel2026"] #lb #rail button .aic{border-radius:18px;border:1px solid rgba(255,253,242,.42);border-bottom-color:rgba(3,5,14,.6);border-right-color:rgba(3,5,14,.5);
+  box-shadow:0 0 0 2px rgba(3,5,14,.7),0 0 0 3px rgba(239,176,52,.4),0 8px 18px -6px var(--rc),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -10px 16px -8px rgba(3,5,14,.45)}
+html:root[data-skin="noel2026"] #lb #rail button.on .aic{box-shadow:0 0 0 2px #fffdf2,0 0 0 4px var(--gold-3),0 0 0 5px var(--gold-4),0 0 26px var(--rc),inset 0 1px 0 rgba(255,255,255,.5)}
+:root[data-skin="noel2026"] #lb #rail button .ok{background:linear-gradient(180deg,#7df0bd,#27b983);color:#04281a;box-shadow:0 0 0 2px #0b1528,0 0 0 3px rgba(239,176,52,.55)}
+:root[data-skin="noel2026"] #lb #rail .sep{margin-top:8px;font-size:9.5px;letter-spacing:.24em;padding-bottom:5px;border-bottom:1px solid rgba(255,228,158,.22)}
+:root[data-skin="noel2026"] #lb #rail .sep.ko{color:#ff8494;border-bottom-color:rgba(200,16,46,.45)}
+:root[data-skin="noel2026"] #lb #rail .refuse{color:var(--ink-dim);opacity:.45}
+/* écrin de la scène 3D : ferrures d'or aux deux coins */
+:root[data-skin="noel2026"] #lb #stage::before,:root[data-skin="noel2026"] #lb #stage::after{content:"";position:absolute;z-index:2;width:30px;height:30px;border:2px solid var(--gold-3);pointer-events:none;
+  filter:drop-shadow(0 1px 0 rgba(84,40,0,.8))}
+:root[data-skin="noel2026"] #lb #stage::before{left:14px;top:14px;border-right:0;border-bottom:0;border-radius:11px 0 0 0;
+  background:radial-gradient(circle at 7px 7px,#fffdf2 0 1.5px,#efb034 1.7px 3.2px,transparent 3.6px)}
+:root[data-skin="noel2026"] #lb #stage::after{right:14px;bottom:14px;border-left:0;border-top:0;border-radius:0 0 11px 0;
+  background:radial-gradient(circle at calc(100% - 7px) calc(100% - 7px),#fffdf2 0 1.5px,#efb034 1.7px 3.2px,transparent 3.6px)}
+/* mode capture (vignettes) : la scène reste nue, sans cadre ni ferrures */
+html.capture:root[data-skin="noel2026"] #lb #stage{border:0;border-radius:0;box-shadow:none}
+html.capture:root[data-skin="noel2026"] #lb #stage::before,html.capture:root[data-skin="noel2026"] #lb #stage::after{display:none}
+/* HUD : témoins d'atelier */
+:root[data-skin="noel2026"] #ral{color:var(--ice);font-weight:800;padding:8px 13px;border-radius:10px;background:rgba(3,5,14,.62);border:1px solid rgba(191,233,255,.28);font-variant-numeric:tabular-nums lining-nums;white-space:nowrap}
+:root[data-skin="noel2026"] #lb #etat{font-weight:800;font-size:15px;padding:9px 16px;white-space:nowrap;color:var(--gold-1);
+  background:linear-gradient(155deg,rgba(20,30,60,.92),rgba(6,9,22,.94));box-shadow:0 8px 20px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,244,214,.16)}
+:root[data-skin="noel2026"] #lb #etat.armed{color:var(--gold-2);border-color:var(--gold-3);box-shadow:0 8px 20px rgba(0,0,0,.45),0 0 18px rgba(239,176,52,.25),inset 0 1px 0 rgba(255,244,214,.2)}
+:root[data-skin="noel2026"] #lb #etat.fired{color:#ffb3bd;border-color:var(--carmin);box-shadow:0 8px 20px rgba(0,0,0,.45),0 0 20px rgba(200,16,46,.4),inset 0 1px 0 rgba(255,244,214,.16)}
+:root[data-skin="noel2026"] #lb #go{color:#fff6e4;letter-spacing:.14em;padding:15px 32px;text-shadow:0 2px 0 rgba(60,0,10,.75);
+  background:linear-gradient(105deg,transparent 42%,rgba(255,235,200,.5) 50%,transparent 58%) 140% 0/250% 100% no-repeat,linear-gradient(180deg,#ef4a5f,#c8102e 55%,#7d0a1d);
+  transition:transform .45s var(--ressort),background-position .75s var(--ressort),box-shadow .45s var(--ressort)}
+:root[data-skin="noel2026"] #lb #go:hover{transform:translateY(-2px);background-position:-40% 0,0 0;box-shadow:0 8px 0 #4d0612,0 0 0 3px rgba(239,176,52,.4),0 0 46px rgba(200,16,46,.6)}
+:root[data-skin="noel2026"] #lb #go:active{transform:translateY(5px) scale(.985)}
+:root[data-skin="noel2026"] #score{font-weight:800;font-variant-numeric:tabular-nums lining-nums;text-shadow:0 2px 0 rgba(3,5,14,.9),0 0 14px rgba(3,5,14,.9)}
+:root[data-skin="noel2026"] #score:not(:empty){padding:8px 14px;border-radius:10px;background:rgba(3,5,14,.7);border:1px solid;border-color:var(--givre) var(--ombre-arete) var(--ombre-arete) var(--givre)}
+:root[data-skin="noel2026"] #score.parfait{color:#5fe0ad}:root[data-skin="noel2026"] #score.tot{color:var(--gold-2)}:root[data-skin="noel2026"] #score.tard{color:#ff8494}
+:root[data-skin="noel2026"] #pas button{color:var(--gold-1);border:1px solid;border-color:var(--givre) var(--ombre-arete) var(--ombre-arete) var(--givre);border-radius:11px;
+  background:linear-gradient(105deg,transparent 42%,rgba(255,228,158,.24) 50%,transparent 58%) 140% 0/250% 100% no-repeat,linear-gradient(155deg,rgba(20,30,60,.92),rgba(6,9,22,.94));
+  box-shadow:0 3px 0 rgba(3,5,14,.8),inset 0 1px 0 rgba(255,244,214,.16);transition:transform .45s var(--ressort),background-position .75s var(--ressort),box-shadow .3s}
+:root[data-skin="noel2026"] #pas button:hover{transform:translateY(-2px);background-position:-40% 0,0 0}
+:root[data-skin="noel2026"] #pas button:active{transform:translateY(3px);transition-duration:.06s;box-shadow:0 0 0 rgba(3,5,14,.8),inset 0 2px 6px rgba(0,0,0,.55)}
+:root[data-skin="noel2026"] #pas button.on{color:#2a1500;border-color:#fffdf2 #9e5808 #9e5808 #fffdf2;
+  background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.6) 50%,transparent 58%) 140% 0/250% 100% no-repeat,var(--foil-plat);box-shadow:0 3px 0 #6b3d05,0 0 18px rgba(239,176,52,.3),inset 0 1px 0 rgba(255,255,255,.6)}
+:root[data-skin="noel2026"] #pas b{color:var(--gold-1);font-variant-numeric:tabular-nums lining-nums;text-shadow:0 2px 0 rgba(3,5,14,.9)}
+/* colonne des fiches */
+:root[data-skin="noel2026"] #lb #info{padding:6px 8px 14px 2px}
+:root[data-skin="noel2026"] #lb .panel{padding:24px 24px 22px}
+:root[data-skin="noel2026"] #lb .panel h2{font-size:30px;line-height:1.08;margin:8px 0 8px;overflow-wrap:anywhere}
+:root[data-skin="noel2026"] .vign{border-radius:16px;border:1px solid;border-color:var(--givre) var(--ombre-arete) var(--ombre-arete) var(--givre);
+  box-shadow:0 0 0 3px rgba(3,5,14,.6),0 0 0 4px rgba(239,176,52,.35),0 14px 30px rgba(0,0,0,.45);margin-bottom:16px}
+:root[data-skin="noel2026"] #lb .kv{grid-template-columns:128px minmax(0,1fr);gap:7px 14px}
+:root[data-skin="noel2026"] #lb .kv b{color:var(--gold-2);font:700 11.5px/1.5 var(--font-display);letter-spacing:.1em;text-transform:uppercase}
+:root[data-skin="noel2026"] #lb .kv span{color:var(--ink);font-variant-numeric:tabular-nums lining-nums}
+/* le socle peint toutes les étiquettes .arch en or : la nuance « Mobile » (sapin) redevient distincte de « Asservi » (or) */
+:root[data-skin="noel2026"] #lb .arch,:root[data-skin="noel2026"] #lb .valid{border-radius:7px;padding:4px 10px;box-shadow:inset 0 1px 0 rgba(255,244,214,.12)}
+:root[data-skin="noel2026"] #lb .arch.mobile{background:rgba(191,233,255,.12);color:var(--ice);border-color:rgba(191,233,255,.5)}
+:root[data-skin="noel2026"] #lb .valid{background:rgba(39,185,131,.16);color:#9dffd4;border-color:rgba(39,185,131,.55)}
+:root[data-skin="noel2026"] .notes{gap:8px 14px;margin:8px 0 12px}
+:root[data-skin="noel2026"] .notes span{padding:8px 10px;border-radius:10px;background:rgba(3,5,14,.42);border:1px solid;border-color:rgba(255,228,158,.24) rgba(3,5,14,.6) rgba(3,5,14,.6) rgba(255,228,158,.24)}
+:root[data-skin="noel2026"] .notes b{color:var(--ink-dim);letter-spacing:.04em}
+:root[data-skin="noel2026"] .notes i{color:var(--gold-2);text-shadow:0 0 10px rgba(239,176,52,.4)}
+:root[data-skin="noel2026"] .etape p{color:var(--ink)}
+:root[data-skin="noel2026"] .pl{padding-bottom:10px;border-bottom:1px dotted rgba(255,228,158,.18)}
+:root[data-skin="noel2026"] .pl:last-child{border-bottom:0;padding-bottom:0}
+:root[data-skin="noel2026"] .pl .fil{box-shadow:0 0 0 2px rgba(3,5,14,.7),0 0 0 3px rgba(239,176,52,.5),inset 0 2px 3px rgba(255,255,255,.35),0 4px 10px rgba(0,0,0,.4)}
+:root[data-skin="noel2026"] .pl b{color:var(--gold-1)}
+:root[data-skin="noel2026"] .pl em{color:#9dffd4}
+:root[data-skin="noel2026"] .pl code{color:var(--gold-2);font-variant-numeric:tabular-nums}
+:root[data-skin="noel2026"] .ql li::marker{color:var(--gold-3)}
+:root[data-skin="noel2026"] .ql b{color:var(--gold-1)}
+:root[data-skin="noel2026"] details summary{color:var(--gold-2);transition:color .3s}
+:root[data-skin="noel2026"] details summary:hover{color:var(--gold-1)}
+:root[data-skin="noel2026"] #lb textarea,:root[data-skin="noel2026"] #lb input.fld{color:var(--gold-1);background:rgba(3,5,14,.66)}
+@media (max-width:900px){
+  :root[data-skin="noel2026"] #lb .brand b{font-size:24px}
+  :root[data-skin="noel2026"] #lb header{gap:8px}
+  :root[data-skin="noel2026"] #lb #modes button,:root[data-skin="noel2026"] #lb #modes .lk{padding:.62em 1em;font-size:11px;letter-spacing:.09em}
+  :root[data-skin="noel2026"] #lb #rail{flex-direction:row;align-items:center;padding:6px 8px;gap:6px}
+  :root[data-skin="noel2026"] #lb #rail button{flex:none;min-width:64px}
+  :root[data-skin="noel2026"] #lb #rail .sep{flex:none;margin:0 4px;padding:0;border-bottom:0;writing-mode:vertical-rl;transform:rotate(180deg)}
+  :root[data-skin="noel2026"] #lb #hud{bottom:12px;gap:8px}
+  :root[data-skin="noel2026"] #ral{font-size:10.5px;letter-spacing:.12em;padding:7px 10px}
+  :root[data-skin="noel2026"] #lb #etat{font-size:12.5px;letter-spacing:.14em;padding:8px 12px}
+  :root[data-skin="noel2026"] #lb #go{font-size:17px;padding:12px 20px}
+  :root[data-skin="noel2026"] #score{min-width:0;font-size:14px}
+  :root[data-skin="noel2026"] #pas button{padding:8px 12px;font-size:13px}
+  :root[data-skin="noel2026"] #lb .panel h2{font-size:25px}
+  :root[data-skin="noel2026"] #lb #info{padding:12px 2px 56px}
+}

@@ -17,6 +17,7 @@
    creerFret(THREE, { envMap, yPose }) → { groupe, fumee, K, dims, Y_PLATEAU, Z_TROPHEE, maj(t, D, { tiroir, enfonce }) → { lumiere, posLumiere },
                                           obb() (boîte pleine : voitures), murs() (parois : trophée, intérieur creux), cacher() } */
 import { clamp, lerp, smoother, doux, ressort, prng, texCanvas, haloSprite, obbFixe } from './arene_outils.js';
+import { enrichirFret } from './da_noel2026_v9.js';        // DA « noel2026 » : opt-in (?da=noel2026), null sinon
 
 const K = 3;
 const GAB = { dalle: 0.46, ep: 0.16, linteau: 0.05, hauteurStl: 4.16 };
@@ -180,6 +181,8 @@ export function creerFret(THREE, { envMap = null, yPose = 22, demiH = 540 } = {}
   const Y_PLATEAU = (dalle + EP_PLATEAU) * K, Z_TROPHEE = X_TROPHEE * K;         // dessus du plateau et position de la coupe (repère monde, conteneur posé)
   groupe.rotation.y = -Math.PI / 2;                           // porte (+x local) tournée vers +z (vers la caméra des plans lootbox)
   let visibleObb = false, yCourant = yPose, ouvCourant = 0;
+  // DA « noel2026 » (uniquement avec ?da=noel2026) : éclats de Lloyd soulevés du tapis par l'atterrissage lourd
+  const da = enrichirFret(THREE, { rayon: dims.L * 0.78 }); if (da) groupe.add(da.groupe);
 
   function maj(t, D, { tiroir: ext = 0, enfonce = 0 } = {}) {
     const tPose = D.pose ?? D.verrous - 0.2;
@@ -197,6 +200,7 @@ export function creerFret(THREE, { envMap = null, yPose = 22, demiH = 540 } = {}
     groupe.visible = t >= D.descente - 0.4 && enfonce < 0.999;
     visibleObb = groupe.visible;
     yCourant = groupe.position.y;
+    if (da) da.maj(t - tPose, yPose - groupe.position.y);
     // élingues : tendues vers le haut pendant la descente, larguées (remontent) après le verrouillage
     const largue = smoother((t - tPose - 0.25) / 0.7);
     for (const e of elingues) { e.visible = largue < 0.99; e.scale.set(1, 140 * (1 - largue) + 0.01, 1); e.position.y = H + largue * 40; }

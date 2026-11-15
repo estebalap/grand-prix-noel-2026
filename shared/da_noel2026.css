@@ -1,0 +1,340 @@
+/* ============================================================================
+   DIRECTION ARTISTIQUE « FÉERIE MÉCANIQUE & GALA DU 23 DÉCEMBRE »
+   Activée par :root[data-skin="noel2026"] (sélecteur flottant shared/selecteur_da.js, touche K, ?skin=noel2026).
+   TOUTES les règles de ce fichier sont scopées sous cet attribut : les habillages « nintendo » (shared/nintendo.css)
+   et « neon » (shared/tokens.css seul) ne sont jamais touchés.
+   À charger APRÈS nintendo.css et AVANT perf.css.
+
+   Les 3 couches (« sandwich de profondeur ») :
+     0. #atmo + .vignette : nuit d'hiver sapin / velours, braises de cheminée en bas d'écran, constellation de
+        Delaunay précalculée (shared/fx.js) ;
+     1. titres .display.foil : feuille d'or impériale et givre, ombre sculptée ;
+     2. cartes .deco / .card / #hud / #rail / #info : verre asymétrique (arêtes haute et gauche givrées d'or,
+        arêtes basse et droite sombres), ferrures d'or aux coins façon coffret collector.
+   Palette : nuit #040814 → #0b1528 → #170b1c, or #fffdf2 → #efb034 → #9e5808, carmin royal #c8102e, sapin #0f3d2e,
+   givre #bfe9ff. Aucun violet ni indigo.
+   ========================================================================= */
+@font-face{font-family:"GP Gala Texte";src:url(../fonts/nunito-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"GP Gala Texte";src:url(../fonts/nunito-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"GP Gala Texte";src:url(../fonts/nunito-latin-800-normal.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:"GP Gala Texte";src:url(../fonts/nunito-latin-900-normal.woff2) format("woff2");font-weight:900;font-display:swap}
+
+:root[data-skin="noel2026"]{
+  --night-0:#040814; --night-1:#0b1528; --night-2:#101d38; --night-3:#18294b; --velours:#170b1c;
+  --ink:#f8f2e4; --ink-dim:#c0c5d4; --ink-faint:#8d95ac;
+  --gold-1:#fffdf2; --gold-2:#ffe596; --gold-3:#efb034; --gold-4:#9e5808;
+  --carmin:#c8102e; --red:#e8364f; --red-deep:#8e0b20;
+  --pine:#27b983; --pine-deep:#0f3d2e; --ice:#bfe9ff; --violet:#7cc8f2;
+  --glass:rgba(255,236,190,.05); --glass-2:rgba(255,236,190,.095); --hair:rgba(255,228,158,.32);
+  --givre:rgba(255,228,158,.48); --ombre-arete:rgba(3,5,14,.78);
+  --verre:linear-gradient(155deg,rgba(18,28,56,.82),rgba(10,14,32,.90));
+  --verre-plein:linear-gradient(155deg,rgba(20,30,60,.97),rgba(10,14,32,.98));
+  --radius:20px; --radius-s:13px;
+  --ressort:cubic-bezier(.22,1,.36,1);
+  --font-body:"GP Gala Texte","Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",sans-serif;
+  /* même police embarquée sur la TV, le PC et les téléphones (Bahnschrift n'existe que sous Windows) : rendu identique partout */
+  --font-display:"GP Gala Texte","Bahnschrift","DIN Alternate","Segoe UI",system-ui,sans-serif;
+  --font-serif:"Palatino Linotype","Book Antiqua",Palatino,Georgia,"Noto Serif",serif;
+  --foil:linear-gradient(180deg,#fffdf2 0%,#ffe596 26%,#efb034 52%,#9e5808 76%,#ffeba8 100%);
+  --foil-plat:linear-gradient(180deg,#fff6d2,#ffe596 30%,#efb034 68%,#b97410);
+  --rainbow:linear-gradient(90deg,var(--lane-1),var(--lane-5),var(--lane-4),var(--lane-3),var(--lane-2),var(--lane-1));
+  scrollbar-color:rgba(239,176,52,.55) transparent;
+}
+
+/* ---------------------------------------------------------------- couche 0 : nuit d'hiver, velours, braises */
+:root[data-skin="noel2026"] body{
+  background:radial-gradient(90% 46% at 50% 108%,rgba(255,138,44,.17),transparent 70%),
+    radial-gradient(70% 40% at 82% -6%,rgba(191,233,255,.07),transparent 70%),
+    linear-gradient(180deg,#040814 0%,#0b1528 52%,#170b1c 100%) fixed;
+  color:var(--ink)}
+:root[data-skin="noel2026"] .vignette::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(80% 34% at 50% 112%,rgba(255,150,56,.20),rgba(200,16,46,.06) 55%,transparent 78%)}
+:root[data-skin="noel2026"] ::selection{background:rgba(239,176,52,.4);color:#fff}
+:root[data-skin="noel2026"] :focus-visible{outline:2px solid var(--gold-2);outline-offset:3px}
+:root[data-skin="noel2026"] ::-webkit-scrollbar{width:8px;height:8px}
+:root[data-skin="noel2026"] ::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#ffe596,#9e5808);border-radius:8px}
+:root[data-skin="noel2026"] ::-webkit-scrollbar-track{background:transparent}
+
+/* ---------------------------------------------------------------- couche 1 : typographie feuille d'or et givre */
+:root[data-skin="noel2026"] .foil{background:var(--foil);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 1px 0 rgba(255,253,242,.28)) drop-shadow(0 3px 0 rgba(84,40,0,.72)) drop-shadow(0 8px 14px rgba(0,0,0,.5)) drop-shadow(0 0 22px rgba(239,176,52,.2))}
+:root[data-skin="noel2026"] .display{font-weight:800;letter-spacing:.05em}
+:root[data-skin="noel2026"] .eyebrow{color:var(--gold-2);letter-spacing:.46em;font-weight:600}
+:root[data-skin="noel2026"] .serif{color:var(--gold-1)}
+:root[data-skin="noel2026"] .mono,:root[data-skin="noel2026"] .kv b,:root[data-skin="noel2026"] .stat b,:root[data-skin="noel2026"] .coin{font-variant-numeric:tabular-nums lining-nums}
+:root[data-skin="noel2026"] .coin{color:var(--gold-2);text-shadow:0 0 12px rgba(239,176,52,.45)}
+:root[data-skin="noel2026"] .dim{color:var(--ink-dim)}
+:root[data-skin="noel2026"] a{color:var(--ice)}
+
+/* ---------------------------------------------------------------- couche 2 : verre asymétrique + ferrures d'or */
+:root[data-skin="noel2026"] .deco{
+  background:
+    linear-gradient(var(--gold-3),var(--gold-3)) right 10px top 10px/16px 1.5px no-repeat,
+    linear-gradient(var(--gold-3),var(--gold-3)) right 10px top 10px/1.5px 16px no-repeat,
+    linear-gradient(var(--gold-3),var(--gold-3)) left 10px bottom 10px/16px 1.5px no-repeat,
+    linear-gradient(var(--gold-3),var(--gold-3)) left 10px bottom 10px/1.5px 16px no-repeat,
+    linear-gradient(180deg,rgba(255,244,214,.07),transparent 26%),
+    var(--verre);
+  border:1px solid;border-color:var(--givre) var(--ombre-arete) var(--ombre-arete) var(--givre);border-radius:var(--radius);
+  backdrop-filter:blur(18px) saturate(1.45);-webkit-backdrop-filter:blur(18px) saturate(1.45);
+  box-shadow:0 24px 60px rgba(0,0,0,.5),0 2px 0 rgba(0,0,0,.35),inset 0 1px 0 rgba(255,244,214,.2),inset 1px 0 0 rgba(255,244,214,.08),inset 0 -18px 30px -22px rgba(200,16,46,.2)}
+/* ferrures : équerre d'or + rivet (haut-gauche et bas-droite) ; les deux autres coins sont les filets fins ci-dessus */
+:root[data-skin="noel2026"] .deco::before,:root[data-skin="noel2026"] .deco::after{content:"";position:absolute;width:24px;height:24px;border:2px solid var(--gold-3);opacity:1;pointer-events:none;
+  filter:drop-shadow(0 1px 0 rgba(84,40,0,.8))}
+:root[data-skin="noel2026"] .deco::before{left:8px;top:8px;right:auto;bottom:auto;border-right:0;border-bottom:0;border-radius:9px 0 0 0;
+  background:radial-gradient(circle at 6px 6px,#fffdf2 0 1.4px,#efb034 1.6px 3px,transparent 3.4px)}
+:root[data-skin="noel2026"] .deco::after{right:8px;bottom:8px;left:auto;top:auto;border-left:0;border-top:0;border-radius:0 0 9px 0;display:block;
+  background:radial-gradient(circle at calc(100% - 6px) calc(100% - 6px),#fffdf2 0 1.4px,#efb034 1.6px 3px,transparent 3.4px)}
+:root[data-skin="noel2026"] .deco.plain::before,:root[data-skin="noel2026"] .deco.plain::after{display:none}
+:root[data-skin="noel2026"] .deco.plain{background:linear-gradient(180deg,rgba(255,244,214,.07),transparent 26%),var(--verre)}
+/* paliers modestes (shared/perf.js) : pas de flou, aplat velours de la même teinte */
+html:root[data-skin="noel2026"][data-perf="medium"] .deco,html:root[data-skin="noel2026"][data-perf="low"] .deco{
+  backdrop-filter:none;-webkit-backdrop-filter:none;
+  background:
+    linear-gradient(var(--gold-3),var(--gold-3)) right 10px top 10px/16px 1.5px no-repeat,
+    linear-gradient(var(--gold-3),var(--gold-3)) right 10px top 10px/1.5px 16px no-repeat,
+    linear-gradient(var(--gold-3),var(--gold-3)) left 10px bottom 10px/16px 1.5px no-repeat,
+    linear-gradient(var(--gold-3),var(--gold-3)) left 10px bottom 10px/1.5px 16px no-repeat,
+    var(--verre-plein)}
+
+/* ---------------------------------------------------------------- pastilles, boutons (ressort + éclat spéculaire) */
+:root[data-skin="noel2026"] .pill{background:linear-gradient(180deg,rgba(255,236,190,.13),rgba(255,236,190,.04));border:1px solid;border-color:var(--givre) rgba(255,228,158,.18) rgba(255,228,158,.18) var(--givre);
+  letter-spacing:.14em;font-weight:600;box-shadow:inset 0 1px 0 rgba(255,244,214,.16),0 4px 12px rgba(0,0,0,.3)}
+:root[data-skin="noel2026"] .btn{border-radius:14px;letter-spacing:.13em;color:var(--btn-ink,#2a1500);
+  background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.62) 50%,transparent 58%) 140% 0/250% 100% no-repeat,
+    linear-gradient(180deg,var(--btn-1,#fff6d2),var(--btn-2,#efb034) 58%,var(--btn-3,#9e5808));
+  border:1px solid rgba(255,253,242,.55);border-bottom-color:rgba(84,40,0,.6);
+  box-shadow:0 5px 0 var(--btn-sh,#6b3d05),0 16px 30px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.55);
+  transition:transform .45s var(--ressort),box-shadow .45s var(--ressort),background-position .75s var(--ressort),filter .25s}
+:root[data-skin="noel2026"] .btn:hover:not(:disabled){transform:translateY(-2px);background-position:-40% 0,0 0;
+  box-shadow:0 7px 0 var(--btn-sh,#6b3d05),0 22px 38px rgba(0,0,0,.5),0 0 26px rgba(239,176,52,.28),inset 0 1px 0 rgba(255,255,255,.6)}
+:root[data-skin="noel2026"] .btn:active:not(:disabled){transform:translateY(5px) scale(.985);transition-duration:.06s;
+  box-shadow:0 0 0 var(--btn-sh,#6b3d05),0 5px 12px rgba(0,0,0,.5),inset 0 2px 6px rgba(84,40,0,.45)}
+:root[data-skin="noel2026"] .btn.red{color:#fff6e4;border-color:rgba(255,200,190,.5);border-bottom-color:rgba(60,0,10,.7);
+  background:linear-gradient(105deg,transparent 42%,rgba(255,235,200,.5) 50%,transparent 58%) 140% 0/250% 100% no-repeat,linear-gradient(180deg,#ef4a5f,#c8102e 55%,#7d0a1d);
+  box-shadow:0 5px 0 #4d0612,0 16px 30px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.35)}
+:root[data-skin="noel2026"] .btn.green{color:#eafff4;border-color:rgba(190,255,225,.45);border-bottom-color:rgba(0,30,18,.7);
+  background:linear-gradient(105deg,transparent 42%,rgba(235,255,240,.45) 50%,transparent 58%) 140% 0/250% 100% no-repeat,linear-gradient(180deg,#2fbf88,#167a55 55%,#0f3d2e);
+  box-shadow:0 5px 0 #082619,0 16px 30px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.3)}
+:root[data-skin="noel2026"] .btn.red:hover:not(:disabled),:root[data-skin="noel2026"] .btn.green:hover:not(:disabled){background-position:-40% 0,0 0}
+:root[data-skin="noel2026"] .btn.ghost{color:var(--ink);border:1px solid;border-color:var(--givre) rgba(255,228,158,.16) rgba(255,228,158,.16) var(--givre);
+  background:linear-gradient(105deg,transparent 42%,rgba(255,228,158,.22) 50%,transparent 58%) 140% 0/250% 100% no-repeat,linear-gradient(155deg,rgba(255,236,190,.12),rgba(255,236,190,.03));
+  box-shadow:inset 0 1px 0 rgba(255,244,214,.16),0 8px 18px rgba(0,0,0,.3)}
+:root[data-skin="noel2026"] .btn.ghost:hover:not(:disabled){background-position:-40% 0,0 0;box-shadow:inset 0 1px 0 rgba(255,244,214,.2),0 12px 24px rgba(0,0,0,.36)}
+:root[data-skin="noel2026"] .btn.ghost:active:not(:disabled){transform:scale(.97);box-shadow:inset 0 2px 8px rgba(0,0,0,.5)}
+
+/* ---------------------------------------------------------------- médailles, jauges, filet prismatique, toasts */
+:root[data-skin="noel2026"] .medal{box-shadow:0 0 0 2px #fffdf2,0 0 0 5px var(--gold-3),0 0 0 6.5px var(--gold-4),0 0 0 9px rgba(3,5,14,.55),0 12px 26px rgba(0,0,0,.55)}
+:root[data-skin="noel2026"] .bar{height:8px;background:rgba(3,5,14,.55);box-shadow:inset 0 1px 2px rgba(0,0,0,.6),0 1px 0 rgba(255,244,214,.1)}
+:root[data-skin="noel2026"] .bar>i{background:linear-gradient(180deg,rgba(255,255,255,.4) 0 40%,transparent 41%),linear-gradient(90deg,var(--c1,#bfe9ff),var(--c2,#efb034))}
+:root[data-skin="noel2026"] .rainbow-line{height:3px;box-shadow:0 0 14px rgba(255,228,158,.35)}
+:root[data-skin="noel2026"] .toast{background:var(--verre-plein);border:1px solid;border-color:var(--givre) var(--ombre-arete) var(--ombre-arete) var(--givre);border-radius:14px;color:var(--ink);
+  box-shadow:0 14px 34px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,244,214,.18);animation:galaPose .5s var(--ressort) both}
+:root[data-skin="noel2026"] .toast.err{border-color:var(--red);color:#ffd9de}
+:root[data-skin="noel2026"] .toast.win{border-color:var(--pine);color:#d6ffec}
+@keyframes galaPose{0%{transform:translateY(-14px) scale(.94);opacity:0}100%{transform:none;opacity:1}}
+@keyframes galaEclat{0%{background-position:160% 0,0 0}100%{background-position:-60% 0,0 0}}
+:root[data-skin="noel2026"] body.theme-switch::before{background:radial-gradient(circle at 50% 50%,#fffdf2 0 16%,#ffe596 17% 40%,#efb034 41% 68%,#c8102e 69% 84%,#0f3d2e 85%)}
+:root[data-skin="noel2026"] input[type=text],:root[data-skin="noel2026"] input[type=search],:root[data-skin="noel2026"] input.fld,:root[data-skin="noel2026"] textarea,:root[data-skin="noel2026"] select{
+  background:rgba(3,5,14,.6);border:1px solid rgba(255,228,158,.3);border-radius:12px;color:var(--ink);box-shadow:inset 0 2px 6px rgba(0,0,0,.5)}
+:root[data-skin="noel2026"] input[type=text]:focus,:root[data-skin="noel2026"] input[type=search]:focus,:root[data-skin="noel2026"] input.fld:focus,:root[data-skin="noel2026"] textarea:focus{outline:2px solid var(--gold-2);outline-offset:1px}
+
+/* ============================================================================
+   VITRINES « COFFRET COLLECTOR & ATELIER P1S » : Showroom (#sr), Caisses (#sc), Labo (#lb), Panthéon (#pt)
+   ========================================================================= */
+:root[data-skin="noel2026"] :is(#sr,#sc,#lb,#pt)>header{position:relative}
+:root[data-skin="noel2026"] :is(#sr,#sc,#lb,#pt)>header::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:1px;pointer-events:none;
+  background:linear-gradient(90deg,var(--gold-3),rgba(255,228,158,.25) 30%,rgba(255,228,158,.08) 70%,transparent)}
+:root[data-skin="noel2026"] :is(#sr,#sc,#lb,#pt) .brand b{letter-spacing:.1em}
+/* onglets : pastilles de verre, sélection en feuille d'or, ressort et balayage spéculaire */
+:root[data-skin="noel2026"] :is(#sr,#lb,#pt) #modes button,:root[data-skin="noel2026"] :is(#sr,#lb,#pt) #modes .lk,
+:root[data-skin="noel2026"] #fams button,:root[data-skin="noel2026"] .liens .lk{
+  color:var(--ink);border:1px solid;border-color:var(--givre) rgba(255,228,158,.16) rgba(255,228,158,.16) var(--givre);border-radius:12px;white-space:nowrap;
+  background:linear-gradient(105deg,transparent 42%,rgba(255,228,158,.24) 50%,transparent 58%) 140% 0/250% 100% no-repeat,linear-gradient(155deg,rgba(255,236,190,.11),rgba(255,236,190,.025));
+  box-shadow:inset 0 1px 0 rgba(255,244,214,.15),0 6px 14px rgba(0,0,0,.28);
+  transition:transform .45s var(--ressort),background-position .75s var(--ressort),box-shadow .3s,border-color .3s,color .3s}
+:root[data-skin="noel2026"] :is(#sr,#lb,#pt) #modes button:hover,:root[data-skin="noel2026"] :is(#sr,#lb,#pt) #modes .lk:hover,
+:root[data-skin="noel2026"] #fams button:hover,:root[data-skin="noel2026"] .liens .lk:hover{transform:translateY(-2px);background-position:-40% 0,0 0}
+:root[data-skin="noel2026"] :is(#sr,#lb,#pt) #modes button:active,:root[data-skin="noel2026"] #fams button:active{transform:translateY(2px) scale(.97);transition-duration:.06s}
+:root[data-skin="noel2026"] :is(#sr,#lb,#pt) #modes button.on,:root[data-skin="noel2026"] #fams button.on{color:#2a1500;border-color:#fffdf2 #9e5808 #9e5808 #fffdf2;
+  background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.6) 50%,transparent 58%) 140% 0/250% 100% no-repeat,var(--foil-plat);
+  box-shadow:0 3px 0 #6b3d05,0 10px 22px rgba(0,0,0,.4),0 0 22px rgba(239,176,52,.25),inset 0 1px 0 rgba(255,255,255,.6)}
+/* rails latéraux : vitrine d'horlogerie (montants de verre, filet d'or) */
+:root[data-skin="noel2026"] #sr:not(.cars) #rail,:root[data-skin="noel2026"] #lb #rail,:root[data-skin="noel2026"] #pt #rail{
+  background:linear-gradient(180deg,rgba(255,244,214,.06),transparent 18%),linear-gradient(155deg,rgba(18,28,56,.6),rgba(10,14,32,.72));
+  border:1px solid;border-color:var(--givre) var(--ombre-arete) var(--ombre-arete) var(--givre);border-radius:18px;
+  box-shadow:inset 0 1px 0 rgba(255,244,214,.16),inset 0 0 26px rgba(0,0,0,.35),0 16px 36px rgba(0,0,0,.35)}
+:root[data-skin="noel2026"] #rail button{transition:transform .45s var(--ressort),opacity .3s,background .3s,border-color .3s}
+:root[data-skin="noel2026"] #sr #rail button.on .medal{box-shadow:0 0 0 2px #fffdf2,0 0 0 5px var(--gold-3),0 0 0 6.5px var(--gold-4),0 0 30px rgba(255,214,120,.65)}
+:root[data-skin="noel2026"] #sr #rail .tr{background:var(--verre);border-color:var(--givre);color:var(--gold-2)}
+:root[data-skin="noel2026"] #rail .sep{color:var(--gold-2);letter-spacing:.3em}
+:root[data-skin="noel2026"] #pt #rail button.on{background:linear-gradient(90deg,rgba(239,176,52,.2),rgba(239,176,52,.04));border-color:var(--givre)}
+:root[data-skin="noel2026"] #lb #rail button.on .aic{box-shadow:0 0 0 2px #fffdf2,0 0 0 4px var(--gold-3),0 0 28px var(--rc)}
+/* scènes 3D : écrin de velours nuit, cadre d'or */
+:root[data-skin="noel2026"] :is(#sc,#lb,#pt) #stage{border-radius:22px;border:1px solid;border-color:var(--givre) var(--ombre-arete) var(--ombre-arete) var(--givre);
+  background:radial-gradient(70% 40% at 50% 104%,rgba(255,150,56,.16),transparent 70%),radial-gradient(120% 90% at 50% 6%,#16284a,#0b1528 46%,#070b18 76%);
+  box-shadow:inset 0 0 0 4px rgba(3,5,14,.55),inset 0 0 0 5px rgba(239,176,52,.28),inset 0 0 90px rgba(0,0,0,.55),0 22px 50px rgba(0,0,0,.45)}
+:root[data-skin="noel2026"] #statut,:root[data-skin="noel2026"] #etat{background:rgba(3,5,14,.7);border-color:var(--givre);border-radius:10px;letter-spacing:.2em}
+:root[data-skin="noel2026"] #demoL{border-color:var(--gold-3);background:rgba(239,176,52,.12);color:var(--gold-2);border-radius:10px;transition:transform .45s var(--ressort),background .3s}
+:root[data-skin="noel2026"] #demoL:hover{transform:translateY(-2px);background:rgba(239,176,52,.22)}
+:root[data-skin="noel2026"] #go{background:linear-gradient(180deg,#ef4a5f,#c8102e 55%,#7d0a1d);border:1px solid rgba(255,214,150,.7);box-shadow:0 6px 0 #4d0612,0 0 0 3px rgba(239,176,52,.25),0 0 40px rgba(200,16,46,.55);
+  border-radius:14px;transition:transform .45s var(--ressort)}
+:root[data-skin="noel2026"] #go:active{transform:translateY(5px);box-shadow:0 1px 0 #4d0612,0 0 20px rgba(200,16,46,.5);transition-duration:.06s}
+:root[data-skin="noel2026"] #hint{color:var(--ink-faint);letter-spacing:.14em;text-transform:uppercase;font-size:11px}
+:root[data-skin="noel2026"] #cartel b{color:var(--gold-2);text-shadow:0 2px 0 rgba(84,40,0,.8),0 0 26px rgba(239,176,52,.6)}
+/* fiches techniques : libellés d'or espacés, chiffres tabulaires, filets pointillés */
+:root[data-skin="noel2026"] .h2{color:var(--gold-2);letter-spacing:.3em;font-weight:600}
+:root[data-skin="noel2026"] .panel h2{letter-spacing:.05em}
+:root[data-skin="noel2026"] .qt{color:var(--gold-1);border-left:2px solid var(--gold-3);padding-left:14px}
+:root[data-skin="noel2026"] .stat{color:var(--ink-dim)}
+:root[data-skin="noel2026"] .kv>*{padding-bottom:5px;border-bottom:1px dotted rgba(255,228,158,.18)}
+:root[data-skin="noel2026"] .concept{border-top-color:rgba(255,228,158,.3)}
+:root[data-skin="noel2026"] .sw i{border-color:rgba(255,253,242,.85);box-shadow:0 0 0 2px var(--gold-4),0 6px 12px rgba(0,0,0,.45)}
+:root[data-skin="noel2026"] .tier{background:linear-gradient(155deg,rgba(255,236,190,.07),rgba(255,236,190,.015));border:1px solid;border-color:rgba(255,228,158,.3) rgba(3,5,14,.6) rgba(3,5,14,.6) rgba(255,228,158,.3);border-radius:14px;
+  transition:transform .45s var(--ressort),box-shadow .3s,border-color .3s}
+:root[data-skin="noel2026"] .tier:hover{transform:translateX(3px)}
+:root[data-skin="noel2026"] .tier.on{border-color:var(--gold-2);box-shadow:0 0 0 1px var(--gold-3),0 0 26px rgba(239,176,52,.22),inset 0 1px 0 rgba(255,244,214,.2)}
+:root[data-skin="noel2026"] .tier .pz{color:var(--gold-2);font-variant-numeric:tabular-nums}
+:root[data-skin="noel2026"] .contenu i{background:rgba(3,5,14,.45)}
+:root[data-skin="noel2026"] .arch{background:rgba(239,176,52,.14);color:var(--gold-2);border-color:rgba(239,176,52,.5)}
+:root[data-skin="noel2026"] .motor button{border-color:var(--givre);color:var(--gold-1);background:var(--glass-2);transition:transform .45s var(--ressort)}
+:root[data-skin="noel2026"] .motor button:hover{transform:translateY(-2px)}
+:root[data-skin="noel2026"] #sr.cars #rail .carchip{background:linear-gradient(155deg,rgba(18,28,56,.72),rgba(10,14,32,.84));border:1px solid;border-color:rgba(255,228,158,.3) rgba(3,5,14,.7) rgba(3,5,14,.7) rgba(255,228,158,.3);
+  transition:transform .45s var(--ressort),border-color .3s,box-shadow .3s}
+:root[data-skin="noel2026"] #sr.cars #rail .carchip:hover{transform:translateY(-3px)}
+:root[data-skin="noel2026"] #sr.cars #rail .carchip.on{border-color:var(--gold-2);background:linear-gradient(155deg,rgba(239,176,52,.2),rgba(239,176,52,.05));box-shadow:0 0 0 1px var(--gold-3),0 12px 26px rgba(0,0,0,.4)}
+:root[data-skin="noel2026"] .filters button{border-color:rgba(255,228,158,.3);background:var(--glass);border-radius:10px}
+:root[data-skin="noel2026"] .filters button.on{background:var(--foil-plat);color:#2a1500;border-color:#fffdf2}
+
+/* ============================================================================
+   TV & RÉGIE : « Plateau Gala × Veillée de Noël »
+   ========================================================================= */
+:root[data-skin="noel2026"] #hud{
+  background:linear-gradient(180deg,rgba(255,244,214,.07),transparent 40%),linear-gradient(180deg,rgba(11,21,40,.9),rgba(11,21,40,.62));
+  backdrop-filter:blur(18px) saturate(1.45);-webkit-backdrop-filter:blur(18px) saturate(1.45);
+  border-bottom:1px solid var(--givre);box-shadow:0 1px 0 rgba(3,5,14,.8),0 3px 0 -1px rgba(239,176,52,.5),0 18px 40px rgba(0,0,0,.4)}
+html:root[data-skin="noel2026"][data-perf="medium"] #hud,html:root[data-skin="noel2026"][data-perf="low"] #hud{backdrop-filter:none;-webkit-backdrop-filter:none;background:linear-gradient(180deg,rgba(13,24,46,.98),rgba(11,21,40,.9))}
+:root[data-skin="noel2026"] #modeRibbon{color:var(--gold-1);letter-spacing:.24em;border-bottom:1px solid rgba(255,228,158,.22);
+  background:linear-gradient(90deg,transparent,rgba(200,16,46,.22) 30%,rgba(200,16,46,.22) 70%,transparent)}
+:root[data-skin="noel2026"] #ticker{border-top:1px solid var(--givre);box-shadow:0 -3px 0 -1px rgba(239,176,52,.45),0 -18px 40px rgba(0,0,0,.35);
+  background:linear-gradient(0deg,rgba(23,11,28,.97),rgba(11,21,40,.9))}
+:root[data-skin="noel2026"] .tk-tag{background:linear-gradient(180deg,#e2364d,#c8102e 50%,#8e0b20);color:var(--gold-1);letter-spacing:.26em;
+  border-right:2px solid var(--gold-3);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),8px 0 22px rgba(200,16,46,.35);text-shadow:0 1px 0 rgba(60,0,10,.8)}
+:root[data-skin="noel2026"] #tkTrack span::before{content:"❄";color:var(--gold-2)}
+/* compte à rebours monumental : chiffres en feuille d'or */
+:root[data-skin="noel2026"] .countdown{background:radial-gradient(circle,rgba(11,21,40,.5),rgba(4,8,20,.93))}
+:root[data-skin="noel2026"] .countdown .digit{background:var(--foil);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 6px 0 rgba(84,40,0,.8)) drop-shadow(0 22px 34px rgba(0,0,0,.6)) drop-shadow(0 0 70px rgba(239,176,52,.4))}
+:root[data-skin="noel2026"] .countdown.go .digit{background:linear-gradient(180deg,#f2fff8,#7df0bd 30%,#27b983 58%,#0f3d2e 86%);-webkit-background-clip:text;background-clip:text;text-shadow:none;
+  filter:drop-shadow(0 6px 0 rgba(4,40,26,.85)) drop-shadow(0 0 80px rgba(39,185,131,.55))}
+/* couloirs : verre nuit, liseré prismatique de la voie (--lc), arêtes asymétriques */
+:root[data-skin="noel2026"] .lane{border-radius:0 0 var(--radius) var(--radius);box-shadow:0 24px 60px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,244,214,.16),inset 0 -3px 0 var(--lc),0 0 34px -12px var(--lc)}
+:root[data-skin="noel2026"] .lane .ln{border-radius:10px 10px 0 0;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 -6px 18px -6px var(--lc);letter-spacing:.14em}
+:root[data-skin="noel2026"] .lane.win{box-shadow:0 0 0 2px #fffdf2,0 0 0 5px var(--gold-3),0 0 100px rgba(239,176,52,.5)}
+:root[data-skin="noel2026"] .lane .pool{color:var(--gold-2)}
+:root[data-skin="noel2026"] .bubble{background:linear-gradient(180deg,#fffdf2,#ffeebc);color:#2a1500;border:1px solid var(--gold-3);box-shadow:0 12px 30px rgba(0,0,0,.5),inset 0 1px 0 #fff}
+/* carton d'introduction du mode : coffret collector */
+:root[data-skin="noel2026"] .mi-card{border-radius:24px;border:1px solid var(--gold-2);
+  background:radial-gradient(80% 50% at 50% 108%,rgba(200,16,46,.22),transparent 70%),linear-gradient(155deg,rgba(18,28,56,.95),rgba(10,14,32,.97));
+  box-shadow:0 0 0 5px rgba(3,5,14,.7),0 0 0 6px var(--gold-3),0 0 0 7px var(--gold-4),0 40px 100px rgba(0,0,0,.6),0 0 110px rgba(239,176,52,.28),inset 0 1px 0 rgba(255,244,214,.25);
+  animation:galaPose .7s var(--ressort) both}
+:root[data-skin="noel2026"] .mi-card li{background:linear-gradient(155deg,rgba(255,236,190,.08),rgba(255,236,190,.02));border:1px solid;border-color:rgba(255,228,158,.36) rgba(3,5,14,.6) rgba(3,5,14,.6) rgba(255,228,158,.36);border-radius:14px}
+:root[data-skin="noel2026"] .mi-tag{color:var(--gold-1)}
+/* classement */
+:root[data-skin="noel2026"] .row{background:linear-gradient(90deg,rgba(255,236,190,.09),rgba(255,236,190,.02));border:1px solid;border-color:rgba(255,228,158,.3) rgba(3,5,14,.6) rgba(3,5,14,.6) rgba(255,228,158,.3);border-radius:14px}
+:root[data-skin="noel2026"] .row.top1{border-color:var(--gold-2);background:linear-gradient(90deg,rgba(239,176,52,.34),rgba(239,176,52,.04));box-shadow:0 0 30px rgba(239,176,52,.2),inset 0 1px 0 rgba(255,244,214,.3)}
+:root[data-skin="noel2026"] .row.top2{border-color:#d9e3ee}
+:root[data-skin="noel2026"] .row.top3{border-color:#c98a4b}
+:root[data-skin="noel2026"] .row .sc,:root[data-skin="noel2026"] .row .rk{font-variant-numeric:tabular-nums}
+:root[data-skin="noel2026"] .row .barw i{background:linear-gradient(90deg,var(--tc),#fffdf2)}
+:root[data-skin="noel2026"] #drawer{background:linear-gradient(180deg,rgba(13,24,46,.97),rgba(10,10,26,.98));border-left:1px solid var(--givre);box-shadow:-3px 0 0 -2px var(--gold-4),-30px 0 60px rgba(0,0,0,.5)}
+:root[data-skin="noel2026"] #offline>div{border:1px solid var(--givre)}
+:root[data-skin="noel2026"] #nowPlaying{color:var(--gold-1)}
+
+/* ============================================================================
+   POCKET PIT : « Billet d'Or & Jeton de Casino du Salon »
+   ========================================================================= */
+:root[data-skin="noel2026"] #top{background:linear-gradient(180deg,rgba(255,244,214,.07),transparent 50%),linear-gradient(180deg,rgba(23,11,28,.97),rgba(11,21,40,.92));
+  border-bottom:1px solid var(--givre);box-shadow:0 3px 0 -1px rgba(239,176,52,.5),0 12px 26px rgba(0,0,0,.45)}
+:root[data-skin="noel2026"] .purse{color:#2a1500;border:1px solid #fffdf2;border-bottom-color:#9e5808;
+  background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.75) 50%,transparent 60%) 160% 0/260% 100% no-repeat,var(--foil-plat);
+  box-shadow:0 3px 0 #6b3d05,0 0 22px rgba(239,176,52,.45),inset 0 1px 0 rgba(255,255,255,.7);animation:galaEclat 5.5s var(--ressort) infinite;font-variant-numeric:tabular-nums}
+:root[data-skin="noel2026"] .purse .ico,:root[data-skin="noel2026"] .purse .coin{color:#6b3d05;text-shadow:none}
+:root[data-skin="noel2026"] .purse.bump{animation:pop .4s,galaEclat 5.5s var(--ressort) infinite}
+:root[data-skin="noel2026"] .purse.lost{color:#fff6e4;background:linear-gradient(180deg,#ef4a5f,#c8102e 55%,#7d0a1d);border-color:#ffb9c2;box-shadow:0 3px 0 #4d0612,0 0 18px rgba(200,16,46,.5);animation:none}
+:root[data-skin="noel2026"] #tabs{background:linear-gradient(0deg,rgba(23,11,28,.98),rgba(11,21,40,.96));border-top:1px solid var(--givre);box-shadow:0 -3px 0 -1px rgba(239,176,52,.45),0 -12px 26px rgba(0,0,0,.4)}
+:root[data-skin="noel2026"] #tabs button{position:relative;color:var(--ink-faint);transition:color .3s,transform .45s var(--ressort)}
+:root[data-skin="noel2026"] #tabs button::before{content:"";position:absolute;left:50%;top:0;width:34px;height:3px;border-radius:0 0 4px 4px;background:var(--foil-plat);
+  transform:translateX(-50%) scaleX(0);transition:transform .45s var(--ressort);box-shadow:0 0 12px rgba(239,176,52,.7)}
+:root[data-skin="noel2026"] #tabs button.on{color:var(--gold-2);transform:translateY(-1px)}
+:root[data-skin="noel2026"] #tabs button.on::before{transform:translateX(-50%) scaleX(1)}
+:root[data-skin="noel2026"] #tabs button:active{transform:scale(.94);transition-duration:.06s}
+:root[data-skin="noel2026"] .modechip{border-color:var(--givre);background:rgba(3,5,14,.5);color:var(--gold-1)}
+:root[data-skin="noel2026"] .tauntgrid button{border:1px solid;border-color:var(--givre) rgba(3,5,14,.7) rgba(3,5,14,.7) var(--givre);border-radius:50%;color:var(--gold-2);
+  background:radial-gradient(circle at 50% 30%,rgba(255,236,190,.18),rgba(10,14,32,.9) 70%);
+  box-shadow:0 4px 0 rgba(3,5,14,.8),0 0 0 3px rgba(239,176,52,.14),inset 0 1px 0 rgba(255,244,214,.3);transition:transform .45s var(--ressort),box-shadow .2s}
+:root[data-skin="noel2026"] .tauntgrid button:active:not(:disabled){transform:translateY(4px) scale(.95);box-shadow:0 0 0 rgba(3,5,14,.8),0 0 0 3px rgba(239,176,52,.4),inset 0 2px 8px rgba(0,0,0,.6);transition-duration:.06s}
+:root[data-skin="noel2026"] .chips button{border:1px solid;border-color:var(--givre) rgba(3,5,14,.7) rgba(3,5,14,.7) var(--givre);border-radius:12px;color:var(--ink);
+  background:linear-gradient(155deg,rgba(255,236,190,.12),rgba(255,236,190,.03));box-shadow:0 3px 0 rgba(3,5,14,.75),inset 0 1px 0 rgba(255,244,214,.18);
+  font-variant-numeric:tabular-nums;transition:transform .45s var(--ressort),box-shadow .2s,background .3s}
+:root[data-skin="noel2026"] .chips button:active{transform:translateY(3px);box-shadow:0 0 0 rgba(3,5,14,.75),inset 0 2px 6px rgba(0,0,0,.5);transition-duration:.06s}
+:root[data-skin="noel2026"] .chips button.on{color:#2a1500;background:var(--foil-plat);border-color:#fffdf2 #9e5808 #9e5808 #fffdf2;box-shadow:0 3px 0 #6b3d05,0 0 18px rgba(239,176,52,.4),inset 0 1px 0 rgba(255,255,255,.6)}
+:root[data-skin="noel2026"] .chips button.kelly{border-color:rgba(191,233,255,.6);color:var(--ice)}
+:root[data-skin="noel2026"] .chips button.kelly.on{background:linear-gradient(180deg,#e9f8ff,#9fd8f5 60%,#4f9fc8);color:#04202e;border-color:#fff}
+:root[data-skin="noel2026"] .item{background:linear-gradient(155deg,rgba(18,28,56,.82),rgba(10,14,32,.9));border-color:rgba(255,228,158,.26);transition:transform .45s var(--ressort)}
+:root[data-skin="noel2026"] .item:active:not(:disabled){transform:scale(.96);transition-duration:.06s}
+:root[data-skin="noel2026"] .item .pr{color:var(--gold-2);font-variant-numeric:tabular-nums}
+:root[data-skin="noel2026"] .eco-tiles div{background:linear-gradient(155deg,rgba(255,236,190,.1),rgba(255,236,190,.02));border:1px solid;border-color:var(--givre) rgba(3,5,14,.7) rgba(3,5,14,.7) var(--givre);border-radius:14px;box-shadow:inset 0 1px 0 rgba(255,244,214,.16)}
+:root[data-skin="noel2026"] .eco-tiles b{color:var(--gold-2);font-variant-numeric:tabular-nums}
+:root[data-skin="noel2026"] .slotc{border-color:rgba(255,228,158,.28);border-radius:10px}
+:root[data-skin="noel2026"] .slotc.f{border-color:var(--gold-3);background:linear-gradient(135deg,rgba(239,176,52,.18),rgba(239,176,52,.03))}
+:root[data-skin="noel2026"] #sheet{background:rgba(4,8,20,.84)}
+:root[data-skin="noel2026"] #sheet .in{background:radial-gradient(90% 30% at 50% 0%,rgba(239,176,52,.14),transparent 70%),linear-gradient(180deg,#14213f,#0b1020 70%,#170b1c);
+  border:1px solid var(--givre);border-top:3px solid var(--gold-3);border-radius:24px 24px 0 0;box-shadow:0 -1px 0 #fffdf2,0 -4px 0 var(--gold-4),0 -30px 70px rgba(0,0,0,.6)}
+:root[data-skin="noel2026"] .card.elim{border-color:var(--red)}
+:root[data-skin="noel2026"] #net{background:linear-gradient(180deg,#e2364d,#8e0b20);color:var(--gold-1)}
+
+/* ============================================================================
+   LANCEMENT (start/) : cartes de format et de mode, bloc de lancement
+   ========================================================================= */
+:root[data-skin="noel2026"] .hero h1{letter-spacing:.1em}
+:root[data-skin="noel2026"] .hero .tagline{color:var(--gold-1)}
+:root[data-skin="noel2026"] .step{color:var(--gold-2);letter-spacing:.3em}
+:root[data-skin="noel2026"] .step i{background:var(--foil-plat);color:#2a1500;box-shadow:0 0 0 2px rgba(3,5,14,.7),0 0 0 3px var(--gold-4),0 6px 14px rgba(0,0,0,.4);font-variant-numeric:tabular-nums}
+:root[data-skin="noel2026"] :is(#formats,#modes) .card{
+  background:linear-gradient(180deg,rgba(255,244,214,.07),transparent 26%),var(--verre);
+  border:1px solid;border-color:var(--givre) var(--ombre-arete) var(--ombre-arete) var(--givre);
+  backdrop-filter:blur(18px) saturate(1.45);-webkit-backdrop-filter:blur(18px) saturate(1.45);
+  box-shadow:0 18px 44px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,244,214,.18);
+  transition:transform .55s var(--ressort),box-shadow .35s,border-color .3s,background .3s}
+html:root[data-skin="noel2026"][data-perf="medium"] :is(#formats,#modes) .card,html:root[data-skin="noel2026"][data-perf="low"] :is(#formats,#modes) .card{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--verre-plein)}
+:root[data-skin="noel2026"] :is(#formats,#modes) .card:hover{transform:translateY(-5px);border-color:var(--gold-2) var(--ombre-arete) var(--ombre-arete) var(--gold-2);box-shadow:0 26px 54px rgba(0,0,0,.5),0 0 30px rgba(239,176,52,.16),inset 0 1px 0 rgba(255,244,214,.26)}
+:root[data-skin="noel2026"] :is(#formats,#modes) .card:active{transform:translateY(1px) scale(.985);transition-duration:.06s}
+:root[data-skin="noel2026"] :is(#formats,#modes) .card.on{border-color:var(--gold-2);
+  background:linear-gradient(155deg,rgba(239,176,52,.26),rgba(239,176,52,.05) 60%),var(--verre-plein);
+  box-shadow:0 0 0 1px var(--gold-3),0 0 0 4px rgba(3,5,14,.6),0 0 0 5px var(--gold-4),0 22px 54px rgba(0,0,0,.5),0 0 44px rgba(239,176,52,.22)}
+:root[data-skin="noel2026"] .card.on::after{background:var(--foil-plat);color:#2a1500;box-shadow:0 0 0 2px rgba(3,5,14,.7),0 4px 10px rgba(0,0,0,.4)}
+:root[data-skin="noel2026"] .card .ic{border-radius:14px;color:var(--gold-2);background:radial-gradient(circle at 30% 25%,rgba(255,236,190,.22),rgba(3,5,14,.5));border:1px solid var(--givre);box-shadow:inset 0 1px 0 rgba(255,244,214,.25)}
+:root[data-skin="noel2026"] .card .rec{background:linear-gradient(180deg,#e2364d,#8e0b20);border-color:var(--gold-3);color:var(--gold-1)}
+:root[data-skin="noel2026"] .join .qr{border-radius:14px;box-shadow:0 0 0 3px var(--gold-3),0 0 0 4.5px var(--gold-4),0 0 0 9px rgba(3,5,14,.6),0 18px 40px rgba(0,0,0,.5)}
+:root[data-skin="noel2026"] .join .c b{color:var(--gold-2)}
+:root[data-skin="noel2026"] .chk input{accent-color:#efb034}
+
+/* ============================================================================
+   CINÉMA : salle de projection de gala (rideau carmin, velours nuit)
+   ========================================================================= */
+:root[data-skin="noel2026"] body.cinema{
+  background:radial-gradient(60% 34% at 50% -8%,rgba(200,16,46,.3),transparent 70%),radial-gradient(90% 40% at 50% 108%,rgba(255,138,44,.14),transparent 70%),linear-gradient(180deg,#040814,#0b1528 52%,#170b1c) fixed}
+:root[data-skin="noel2026"] #tete{background:linear-gradient(rgba(6,11,24,.96),rgba(6,11,24,.86) 70%,rgba(6,11,24,0));border-bottom:0}
+:root[data-skin="noel2026"] #tete .eyebrow{color:var(--gold-2)}
+:root[data-skin="noel2026"] #tete input[type=search],:root[data-skin="noel2026"] #tete select,:root[data-skin="noel2026"] #tete .lk{background:rgba(3,5,14,.6);border:1px solid rgba(255,228,158,.3);color:var(--ink)}
+:root[data-skin="noel2026"] #tete button{background:var(--foil-plat);color:#2a1500;border:1px solid #fffdf2;border-bottom-color:#9e5808;box-shadow:0 3px 0 #6b3d05;transition:transform .45s var(--ressort)}
+:root[data-skin="noel2026"] #tete button:hover{transform:translateY(-2px)}
+:root[data-skin="noel2026"] #tete button:active{transform:translateY(3px);box-shadow:0 0 0 #6b3d05;transition-duration:.06s}
+:root[data-skin="noel2026"] .carte{background:linear-gradient(160deg,color-mix(in srgb,var(--rar) 16%,#101d38),#0a0f20 70%);border-color:color-mix(in srgb,var(--rar) 50%,rgba(255,228,158,.3));
+  transition:transform .45s var(--ressort),box-shadow .3s}
+:root[data-skin="noel2026"] .carte:hover{transform:translateY(-4px)}
+
+/* ---------------------------------------------------------------- mode calme et mouvement réduit */
+:root[data-skin="noel2026"][data-calme] .purse{animation:none}
+@media (prefers-reduced-motion:reduce){:root[data-skin="noel2026"] .purse{animation:none}}

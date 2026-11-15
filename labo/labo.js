@@ -9,7 +9,7 @@
 import { $, $$, esc, DATA, findRelay, loadData } from '../shared/core.js';
 import { startAtmosphere } from '../shared/fx.js';
 import { icon } from '../shared/icons.js';
-import { RIGS, buildToyCar, buildLane, carPose, mats, RALENTI, VCAR, X0 } from '../shared/arsenal3d.js';
+import { RIGS, buildToyCar, buildLane, carPose, mats, RALENTI, VCAR, X0, habillerLaboNoel2026 } from '../shared/arsenal3d.js';
 import { construireMontage } from '../shared/atelier3d.js';
 import { environnementStudio } from '../shared/stl.js';
 import { budget, boucle as boucleUnique, dprPour, onNiveau, tailleOmbre } from '../shared/perf.js';
@@ -21,7 +21,7 @@ if (!CAPTURE) startAtmosphere({ road: false, snow: 0.4, aurora: 0.8 });
 const THREE = window.THREE;
 const st = { id: null, mode: 'auto', t: 0, tTrig: null, last: performance.now(), rig: null, rigDef: null, car: null,
   atelier: null, fiche: null, montage: null, etape: 0, tEtape: 1, eclate: false, jeton: 0 };
-let renderer, scene, camera, root, piste, rootAtelier;
+let renderer, scene, camera, root, piste, rootAtelier, decorDA;
 const fr = (x, d = 0) => Number(x).toLocaleString('fr-FR', { maximumFractionDigits: d, minimumFractionDigits: d });
 const etoiles = (n) => '★'.repeat(Math.round(n)) + '☆'.repeat(5 - Math.round(n));
 
@@ -77,6 +77,7 @@ function initScene() {
   piste = buildLane(THREE, 56); piste.position.x = -14; scene.add(piste);
   root = new THREE.Group(); scene.add(root);
   rootAtelier = new THREE.Group(); scene.add(rootAtelier);
+  decorDA = habillerLaboNoel2026(THREE, renderer, scene, { piste, longueur: 56, fige: CAPTURE });   // habillage « noel2026 » (bascule en direct)
   const resize = () => { const r = c.getBoundingClientRect(); renderer.setPixelRatio(CAPTURE ? Math.min(2, window.devicePixelRatio || 1) : dprPour(r.width, r.height, '3d')); renderer.setSize(r.width, r.height, false); camera.aspect = r.width / Math.max(1, r.height); camera.updateProjectionMatrix(); };
   window.addEventListener('resize', resize); resize();
   if (!CAPTURE) onNiveau((n, b) => {
@@ -96,6 +97,7 @@ async function choisir(id) {
   root.add(st.rig.group);
   st.car = buildToyCar(THREE, 0x1f4e8f);
   root.add(st.car);
+  decorDA.voiture(st.car);
   st.fiche = st.atelier.fiches.find((f) => f.id === id);
   const n = (st.fiche.etapes || []).length;
   st.etape = Q.has('etape') && Q.get('piece') === id ? Math.max(0, Math.min(n, +Q.get('etape'))) : n;
@@ -210,6 +212,7 @@ function boucle(now) {
     const reussi = st.tTrig != null && (st.mode === 'auto' || dansFenetre(st.tTrig));
     const p = reussi ? carPose(st.rigDef, st.t, st.tTrig) : carPose({ ...st.rigDef, reaction: 'none', impactX: 99 }, st.t, null);
     st.car.position.set(p.x, p.y, p.z); st.car.rotation.set(p.rx, p.ry, p.rz);
+    decorDA.maj(now / 1000, dt, st.car, st.rigDef, reussi ? st.t : -1);
     if (st.t > (14 - X0) / VCAR) rejouer();
     const a = now / 9000;
     camera.position.set(10 + Math.sin(a) * 3, 17, 27 + Math.cos(a) * 2);

@@ -5,13 +5,13 @@ import { $, $$, esc, DATA, findRelay, relayBase, loadData } from '../shared/core
 import { startAtmosphere } from '../shared/fx.js';
 import { icon } from '../shared/icons.js';
 import * as LBX from '../shared/lootbox.js';
-import { buildCaisse, vignette, DESIGNS, preparerScene, creerBloom } from '../shared/caisses3d.js';
+import { buildCaisse, vignette, DESIGNS, preparerScene, creerBloom, habillerSalleCaissesNoel2026 } from '../shared/caisses3d.js';
 import { budget, boucle as boucleUnique, dprPour, onNiveau, tailleOmbre } from '../shared/perf.js';
 
 startAtmosphere({ road: false, snow: 0.35, aurora: 0.9 });
 const THREE = window.THREE;
 const st = { fam: new URLSearchParams(location.search).get('famille') === 'bonus' ? 'bonus' : 'piege', tier: 'elite', seed: null, nonce: 0, ouvre: false, relais: false, vign: {} };
-let renderer, scene, camera, caisses = [], ray, mouse, bloom;
+let renderer, scene, camera, caisses = [], ray, mouse, bloom, decorDA;
 
 (async () => {
   st.relais = !!(await findRelay());
@@ -55,6 +55,7 @@ function initScene() {
     const s = new THREE.Mesh(new THREE.CylinderGeometry(1.45, 1.6, 0.35, 64), socle); s.position.set(x, -0.18, 0); s.receiveShadow = true; scene.add(s);
     const a = new THREE.Mesh(new THREE.TorusGeometry(1.5, 0.035, 8, 96), anneau([0xd6c29a, 0x9b7bff, 0xffd34d][i])); a.rotation.x = Math.PI / 2; a.position.set(x, 0.0, 0); scene.add(a);
   });
+  decorDA = habillerSalleCaissesNoel2026(THREE, renderer, scene);   // habillage « noel2026 » : podiums, couronne, lumières (bascule en direct)
   ray = new THREE.Raycaster(); mouse = new THREE.Vector2();
   c.addEventListener('pointerdown', (e) => {
     const r = c.getBoundingClientRect(); mouse.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
@@ -137,6 +138,7 @@ async function ouvrirDemo(force = null) {
   st.ouvre = true; drawInfo();
   const k = caisses.find((x) => x.tier === st.tier);
   k.c.ouvrir();
+  if (force) k.c.eclatLegendaire(0.5);   // habillage « noel2026 » : salve d'éclats d'or sur l'éclat de l'ouverture (sans effet ailleurs)
   LBX.SONS.aspiration();
   await new Promise((r) => setTimeout(r, 1700));   // laisser jouer l'ouverture Prestige (tension, éclat, gloire)
   let r = LBX.tirer(C(), st.seed, 0, st.nonce++, 0, st.fam, st.tier);
@@ -148,6 +150,7 @@ async function ouvrirDemo(force = null) {
   await LBX.ouvrirCaisse({ bande: r.bande, gagnant: r.gagnant, objet, iconSvg: (n, s) => icon(n, s), titre: `${C().familles[st.fam].nom} · ${g.nom}`,
     sousTitre: force ? 'DÉMONSTRATION des effets légendaires' : `Démo · tirage ${r.msg}`, detail: force ? 'Résultat forcé pour la démonstration : hors partie.' : `HMAC-SHA256(graine de démo, « ${r.msg} »)` });
   k.c.fermer();
+  if (r.rarete === 'legendaire') k.c.eclatLegendaire();   // habillage « noel2026 » : la caisse salue le légendaire quand l'incrustation se referme
   st.ouvre = false; drawInfo();
 }
 function demoLegendaire() { st.tier = 'marche_noir'; drawInfo(); ouvrirDemo(true); }
@@ -166,5 +169,6 @@ function boucle(now) {
   const a = t / 10;
   const k = Math.max(1, 1.55 / Math.max(0.6, camera.aspect));        // recule sur écran étroit : les 3 caisses restent visibles
   camera.position.set(Math.sin(a) * 1.4, 4.6 * k, (11.8 + Math.cos(a) * 0.6) * k); camera.lookAt(0, 0.8, 0);
+  decorDA.maj(t, dt, caisses);
   bloom.rendre(scene, camera);
 }

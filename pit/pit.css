@@ -209,3 +209,281 @@ b.qod{padding:2px 7px;border-radius:6px;font-size:11px;display:inline-flex;gap:3
 .firecard .fire em{font:900 15px var(--font-display);font-style:normal;letter-spacing:.1em;color:#fff;background:#ff3f2e;padding:10px 12px;border-radius:12px;box-shadow:0 4px 0 #8d1606}
 .firecard .fire:active em{transform:translateY(3px);box-shadow:0 1px 0 #8d1606}
 .firecard .fire.done{animation:none;opacity:.55;border-color:var(--hair);box-shadow:none}.firecard .fire.done em{background:#2d6b4f;box-shadow:none}
+
+/* ===== Habillage « noel2026 » ===== */
+/* Pocket Pit « Billet d'Or & Jeton de Casino du Salon » : velours nuit, feuille d'or, jetons à liseré, tickets de pari.
+   Tout est scopé sous :root[data-skin="noel2026"] (« N » ci-dessous dans les commentaires) ; aucune règle d'origine n'est modifiée.
+   Aucun flou d'arrière-plan ajouté (téléphones) ; seules transform / opacity / background-position sont animées. */
+
+/* ---- neutralisation des règles du socle écrites pour la TV et les vitrines, qui débordent sur le Pit (.row, .lane, #go, .h2) */
+:root[data-skin="noel2026"] #app .row,:root[data-skin="noel2026"] #sheet .row{background:none;border:0;border-radius:0}
+:root[data-skin="noel2026"] #app .h2,:root[data-skin="noel2026"] #sheet .h2{letter-spacing:.2em;font-weight:700;color:var(--gold-2)}
+:root[data-skin="noel2026"] #main #go{border-radius:14px;border:1px solid rgba(255,253,242,.55);border-bottom-color:rgba(84,40,0,.6);
+  background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.62) 50%,transparent 58%) 140% 0/250% 100% no-repeat,linear-gradient(180deg,var(--btn-1,#fff6d2),var(--btn-2,#efb034) 58%,var(--btn-3,#9e5808));
+  box-shadow:0 5px 0 var(--btn-sh,#6b3d05),0 16px 30px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.55);
+  transition:transform .45s var(--ressort),box-shadow .45s var(--ressort),background-position .75s var(--ressort),filter .25s}
+:root[data-skin="noel2026"] #main #go:active:not(:disabled){transform:translateY(5px) scale(.985);transition-duration:.06s;
+  box-shadow:0 0 0 var(--btn-sh,#6b3d05),0 5px 12px rgba(0,0,0,.5),inset 0 2px 6px rgba(84,40,0,.45)}
+
+/* ---- gabarit général : chiffres tabulaires, boutons confortables au pouce */
+:root[data-skin="noel2026"] #app,:root[data-skin="noel2026"] #sheet{font-variant-numeric:tabular-nums lining-nums}
+:root[data-skin="noel2026"] #app .btn,:root[data-skin="noel2026"] #sheet .btn{letter-spacing:.08em;min-height:44px}
+:root[data-skin="noel2026"] #app .btn.lg,:root[data-skin="noel2026"] #sheet .btn.lg{font-size:17px;min-height:56px}
+:root[data-skin="noel2026"] #app .btn:disabled,:root[data-skin="noel2026"] #sheet .btn:disabled{filter:grayscale(.85) brightness(.62);box-shadow:0 3px 0 rgba(3,5,14,.7),inset 0 1px 0 rgba(255,255,255,.2)}
+:root[data-skin="noel2026"] #main{scrollbar-width:none}
+:root[data-skin="noel2026"] #main::-webkit-scrollbar{display:none}
+/* la pilule d'habillage flotte en bas à gauche, au-dessus des onglets : on dégage la fin de liste pour qu'aucun bouton ne reste dessous */
+:root[data-skin="noel2026"] body:has(#gp-da-switcher) #main{padding-bottom:66px}
+:root[data-skin="noel2026"] #main .card.deco{padding:22px 20px 24px}
+:root[data-skin="noel2026"] .big{letter-spacing:.02em}
+:root[data-skin="noel2026"] #main .big.foil,:root[data-skin="noel2026"] #sheet .big.foil{line-height:1.08;overflow-wrap:anywhere;padding-bottom:.08em}
+:root[data-skin="noel2026"] .quote{color:var(--gold-1);font-size:18px}
+:root[data-skin="noel2026"] #main hr{border-top-color:rgba(255,228,158,.24)!important}
+
+/* ---- barre haute : velours et or */
+:root[data-skin="noel2026"] #top{gap:10px}
+:root[data-skin="noel2026"] #top .who b{font-weight:800;letter-spacing:.03em;color:var(--gold-1);text-shadow:0 1px 0 rgba(84,40,0,.7)}
+:root[data-skin="noel2026"] #top .who small{color:var(--ink-dim);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+:root[data-skin="noel2026"] .modechip{min-width:44px;min-height:44px;justify-content:center;box-shadow:inset 0 1px 0 rgba(255,244,214,.18),0 3px 0 rgba(3,5,14,.7);transition:transform .45s var(--ressort)}
+:root[data-skin="noel2026"] .modechip:active{transform:translateY(3px) scale(.95);transition-duration:.06s}
+:root[data-skin="noel2026"] .purse{padding:7px 14px 7px 10px;font-weight:800;flex:none}
+:root[data-skin="noel2026"] .purse.lost .ico,:root[data-skin="noel2026"] .purse.lost .coin{color:#ffe596}
+:root[data-skin="noel2026"] #net{letter-spacing:.14em;border-bottom:1px solid var(--gold-3);text-shadow:0 1px 0 rgba(60,0,10,.8);padding:8px 6px}
+
+/* ---- onglets : libellés resserrés (Nunito est plus large), cible de 56 px */
+:root[data-skin="noel2026"] #tabs button{min-height:56px;letter-spacing:.05em;font-size:10.5px;font-weight:800;padding:9px 2px 8px;min-width:0}
+:root[data-skin="noel2026"] #tabs button.on .ico{filter:drop-shadow(0 0 8px rgba(239,176,52,.75))}
+
+/* ---- cartes hors .deco (inventaire vide, refus, brouillard, élimination) */
+:root[data-skin="noel2026"] .card:not(.deco){background:linear-gradient(155deg,rgba(20,30,60,.92),rgba(10,14,32,.96));border:1px solid;border-color:var(--givre) var(--ombre-arete) var(--ombre-arete) var(--givre);border-radius:16px;
+  box-shadow:inset 0 1px 0 rgba(255,244,214,.14),0 10px 24px rgba(0,0,0,.35)}
+:root[data-skin="noel2026"] .card.elim{background:linear-gradient(135deg,rgba(200,16,46,.34),rgba(60,6,18,.9) 60%,rgba(23,11,28,.96));border-color:#ff8b9a var(--red-deep) var(--red-deep) #ff8b9a;color:#ffe3e6;
+  box-shadow:inset 0 1px 0 rgba(255,214,214,.25),0 0 0 1px rgba(3,5,14,.7),0 12px 28px rgba(0,0,0,.45)}
+:root[data-skin="noel2026"] .card.elim .ico{color:var(--gold-2);flex:none}
+:root[data-skin="noel2026"] .card.elim .dim{color:#f3c9cf}
+:root[data-skin="noel2026"] .card.fogcard{border-color:rgba(191,233,255,.6) rgba(3,5,14,.7) rgba(3,5,14,.7) rgba(191,233,255,.6);background:linear-gradient(120deg,rgba(191,233,255,.2),rgba(16,29,56,.94) 62%);backdrop-filter:none;-webkit-backdrop-filter:none}
+:root[data-skin="noel2026"] .card.fogcard .ico{color:var(--ice)}
+:root[data-skin="noel2026"] .card.why2{color:#ffd9de;border-color:var(--red)}
+:root[data-skin="noel2026"] .card.deco.eco{box-shadow:0 0 0 1px rgba(3,5,14,.6),0 0 34px color-mix(in srgb,var(--tc) 30%,transparent),0 18px 40px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,244,214,.2)}
+:root[data-skin="noel2026"] .eco-q{color:var(--gold-1)}
+:root[data-skin="noel2026"] .eco-sp{color:color-mix(in srgb,var(--tc) 45%,#fffdf2);font-weight:700;line-height:1.35}
+:root[data-skin="noel2026"] .eco-h>div{min-width:0}
+:root[data-skin="noel2026"] .eco-tiles small{color:var(--gold-2);letter-spacing:.16em;font-weight:700}
+:root[data-skin="noel2026"] .eco-tiles b{font-weight:800}
+:root[data-skin="noel2026"] .eco-tiles i{display:block;line-height:1.2}
+:root[data-skin="noel2026"] .rl li{background:linear-gradient(155deg,rgba(255,236,190,.09),rgba(255,236,190,.02));border:1px solid;border-color:rgba(255,228,158,.34) rgba(3,5,14,.6) rgba(3,5,14,.6) rgba(255,228,158,.34)}
+:root[data-skin="noel2026"] .wx .ico{color:var(--gold-2);flex:none}
+
+/* ---- choix d'écurie : chaque écurie est une plaque de verre, médaille cerclée d'or */
+:root[data-skin="noel2026"] #main .hero h1{letter-spacing:.04em;font-size:clamp(34px,10.4vw,44px);line-height:1.02;padding-bottom:.08em}
+:root[data-skin="noel2026"] .teamlist{gap:10px}
+:root[data-skin="noel2026"] .tcard{padding:14px 4px 10px;gap:12px;border-radius:16px;color:var(--ink);min-width:0;
+  background:linear-gradient(105deg,transparent 42%,rgba(255,228,158,.2) 50%,transparent 58%) 140% 0/250% 100% no-repeat,linear-gradient(160deg,rgba(255,236,190,.1),rgba(10,14,32,.55) 70%);
+  border:1px solid;border-color:rgba(255,228,158,.36) rgba(3,5,14,.7) rgba(3,5,14,.7) rgba(255,228,158,.36);
+  box-shadow:0 4px 0 rgba(3,5,14,.7),inset 0 1px 0 rgba(255,244,214,.16);transition:transform .45s var(--ressort),box-shadow .2s,background-position .75s var(--ressort)}
+:root[data-skin="noel2026"] .tcard:active{transform:translateY(4px) scale(.97);background-position:-40% 0,0 0;box-shadow:0 0 0 rgba(3,5,14,.7),inset 0 2px 8px rgba(0,0,0,.5);transition-duration:.06s}
+:root[data-skin="noel2026"] .tcard .medal{max-width:74%;height:auto!important;aspect-ratio:1}
+:root[data-skin="noel2026"] .tcard .nm{font-size:12px;font-weight:800;letter-spacing:.02em;color:var(--gold-1);max-width:100%;overflow-wrap:anywhere;min-height:2.2em;display:flex;align-items:center}
+:root[data-skin="noel2026"] .tcard.taken{opacity:.5}
+:root[data-skin="noel2026"] .tcard.taken::after{top:40px;background:linear-gradient(180deg,#e2364d,#8e0b20);color:var(--gold-1);border:1px solid var(--gold-3);padding:3px 9px}
+
+/* ---- grille : chaque voie est un ticket de pari, numéro en jeton aux couleurs de la voie */
+:root[data-skin="noel2026"] #app .lane,:root[data-skin="noel2026"] #sheet .lane{border-radius:16px;color:var(--ink);
+  background:linear-gradient(100deg,color-mix(in srgb,var(--lc) 16%,transparent),transparent 46%),linear-gradient(155deg,rgba(24,36,70,.9),rgba(10,14,32,.94));
+  border:1px solid;border-color:rgba(255,228,158,.34) rgba(3,5,14,.75) rgba(3,5,14,.75) rgba(255,228,158,.34);border-left:5px solid var(--lc);
+  box-shadow:0 4px 0 rgba(3,5,14,.72),inset 0 1px 0 rgba(255,244,214,.14);
+  transition:transform .45s var(--ressort),box-shadow .25s,border-color .25s}
+:root[data-skin="noel2026"] #app .lane:active:not(:disabled),:root[data-skin="noel2026"] #sheet .lane:active:not(:disabled){transform:translateY(3px) scale(.985);box-shadow:0 1px 0 rgba(3,5,14,.72),inset 0 2px 8px rgba(0,0,0,.45);transition-duration:.06s}
+:root[data-skin="noel2026"] #app .lane.mine{box-shadow:0 4px 0 rgba(3,5,14,.72),inset 0 0 0 1px var(--lc),inset 0 1px 0 rgba(255,244,214,.14)}
+:root[data-skin="noel2026"] #app .lane.sel,:root[data-skin="noel2026"] #sheet .lane.sel{border-color:var(--gold-2);border-left-color:var(--lc);
+  background:linear-gradient(100deg,color-mix(in srgb,var(--lc) 20%,transparent),transparent 46%),linear-gradient(155deg,rgba(239,176,52,.3),rgba(239,176,52,.07) 70%),linear-gradient(155deg,rgba(24,36,70,.96),rgba(10,14,32,.98));
+  box-shadow:0 4px 0 #6b3d05,0 0 0 1px var(--gold-3),0 0 24px rgba(239,176,52,.3),inset 0 1px 0 rgba(255,244,214,.3)}
+:root[data-skin="noel2026"] #app .lane.relic,:root[data-skin="noel2026"] #sheet .lane.relic{background:linear-gradient(110deg,rgba(255,170,60,.2),transparent 55%),linear-gradient(155deg,rgba(24,36,70,.9),rgba(10,14,32,.94))}
+:root[data-skin="noel2026"] #app .lane .ln,:root[data-skin="noel2026"] #sheet .lane .ln{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:19px;letter-spacing:0;color:#fffdf2;text-shadow:0 1px 2px rgba(0,0,0,.8);
+  background:radial-gradient(circle,#0b1528 0 54%,rgba(255,253,242,.9) 55% 59%,transparent 60%),repeating-conic-gradient(from 15deg,var(--lc) 0 30deg,#fffdf2 30deg 60deg);
+  box-shadow:0 3px 0 rgba(3,5,14,.8),0 0 14px -4px var(--lc)}
+:root[data-skin="noel2026"] #app .lane .al{font-weight:800;letter-spacing:.02em;font-size:15.5px;overflow-wrap:anywhere}
+:root[data-skin="noel2026"] #app .lane .od{color:var(--gold-2);font-size:25px;white-space:nowrap;text-shadow:0 0 12px rgba(239,176,52,.35)}
+:root[data-skin="noel2026"] #app .lane .od small{color:var(--ink-faint);letter-spacing:.12em;font-weight:700}
+:root[data-skin="noel2026"] #app .lane .od .pc{color:var(--ink-dim);text-shadow:none}
+:root[data-skin="noel2026"] #app .lane .tags .cf{background:rgba(3,5,14,.5);border:1px solid rgba(255,228,158,.16)}
+:root[data-skin="noel2026"] #app .lane .lprice{color:var(--gold-2)}
+:root[data-skin="noel2026"] .lane.pickl.shielded::after{color:#9dffd4}
+
+/* ---- type de pari, jetons de mise, curseur à jeton, minuteur */
+:root[data-skin="noel2026"] .seg button{min-height:52px;padding:8px 2px;border-radius:12px;color:var(--ink);font-size:clamp(10px,2.9vw,11.5px);font-weight:800;letter-spacing:.01em;line-height:1.3;white-space:nowrap;
+  border:1px solid;border-color:var(--givre) rgba(3,5,14,.7) rgba(3,5,14,.7) var(--givre);
+  background:linear-gradient(155deg,rgba(255,236,190,.12),rgba(255,236,190,.03));box-shadow:0 3px 0 rgba(3,5,14,.75),inset 0 1px 0 rgba(255,244,214,.18);
+  transition:transform .45s var(--ressort),box-shadow .2s}
+:root[data-skin="noel2026"] .seg button small{font-size:12.5px;color:var(--gold-2);opacity:1!important}
+:root[data-skin="noel2026"] .seg button:active{transform:translateY(3px);box-shadow:0 0 0 rgba(3,5,14,.75),inset 0 2px 6px rgba(0,0,0,.5);transition-duration:.06s}
+:root[data-skin="noel2026"] .seg button.on{color:#2a1500;background:var(--foil-plat);border-color:#fffdf2 #9e5808 #9e5808 #fffdf2;box-shadow:0 3px 0 #6b3d05,0 0 18px rgba(239,176,52,.4),inset 0 1px 0 rgba(255,255,255,.6)}
+:root[data-skin="noel2026"] .seg button.on small{color:#6b3d05}
+:root[data-skin="noel2026"] .chips button{min-height:48px;font-size:17px;font-weight:800}
+:root[data-skin="noel2026"] .kline{color:var(--ice);opacity:1;align-items:flex-start;line-height:1.3}
+:root[data-skin="noel2026"] .kline .ico{flex:none;margin-top:2px}
+:root[data-skin="noel2026"] .allin{color:#ffb14a}
+:root[data-skin="noel2026"] #main input[type=range]{-webkit-appearance:none;appearance:none;background:transparent;height:46px;margin:0;accent-color:#efb034}
+:root[data-skin="noel2026"] #main input[type=range]::-webkit-slider-runnable-track{height:12px;border-radius:99px;background:linear-gradient(180deg,rgba(3,5,14,.85),rgba(3,5,14,.5));border:1px solid rgba(255,228,158,.34);box-shadow:inset 0 2px 4px rgba(0,0,0,.65),0 1px 0 rgba(255,244,214,.1)}
+:root[data-skin="noel2026"] #main input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:36px;height:36px;margin-top:-13px;border-radius:50%;border:6px solid transparent;
+  background:radial-gradient(circle at 35% 30%,#fffdf2,#ffe596 42%,#efb034 78%) padding-box,repeating-conic-gradient(from 15deg,#c8102e 0 30deg,#fffdf2 30deg 60deg) border-box;
+  box-shadow:0 3px 0 #6b3d05,0 7px 14px rgba(0,0,0,.55)}
+:root[data-skin="noel2026"] #main input[type=range]::-moz-range-track{height:12px;border-radius:99px;background:rgba(3,5,14,.7);border:1px solid rgba(255,228,158,.34)}
+:root[data-skin="noel2026"] #main input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;border:6px solid transparent;
+  background:radial-gradient(circle at 35% 30%,#fffdf2,#ffe596 42%,#efb034 78%) padding-box,repeating-conic-gradient(from 15deg,#c8102e 0 30deg,#fffdf2 30deg 60deg) border-box;box-shadow:0 3px 0 #6b3d05}
+:root[data-skin="noel2026"] #main input[type=range]:disabled{opacity:.45}
+:root[data-skin="noel2026"] .timer{height:12px;background:rgba(3,5,14,.6);border:1px solid rgba(255,228,158,.28);box-shadow:inset 0 2px 4px rgba(0,0,0,.6)}
+:root[data-skin="noel2026"] .timer i{background:linear-gradient(180deg,rgba(255,255,255,.38) 0 40%,transparent 41%),linear-gradient(90deg,#27b983,#ffe596,#e8364f);border-radius:99px}
+:root[data-skin="noel2026"] .tnum{color:var(--gold-1);font-weight:800;white-space:nowrap}
+:root[data-skin="noel2026"] .tnum.hot{color:var(--red)}
+:root[data-skin="noel2026"] .mybet{border-bottom:1px dashed rgba(255,228,158,.26);padding:9px 0;gap:10px;align-items:center}
+:root[data-skin="noel2026"] .mybet>span{min-width:0}
+:root[data-skin="noel2026"] .mybet>b{flex:none;white-space:nowrap}
+:root[data-skin="noel2026"] #gain{font-size:17px}
+
+/* ---- L'Arsenal : comptoir, catégories, objets (raretés --rc intactes), caisses, inventaire */
+:root[data-skin="noel2026"] .atabs button{min-height:46px;color:var(--ink);border:1px solid;border-color:var(--givre) rgba(3,5,14,.7) rgba(3,5,14,.7) var(--givre);letter-spacing:.04em;font-size:12px;
+  background:linear-gradient(155deg,rgba(255,236,190,.12),rgba(255,236,190,.03));box-shadow:0 3px 0 rgba(3,5,14,.75),inset 0 1px 0 rgba(255,244,214,.18);transition:transform .45s var(--ressort),box-shadow .2s}
+:root[data-skin="noel2026"] .atabs button:active{transform:translateY(3px);box-shadow:0 0 0 rgba(3,5,14,.75),inset 0 2px 6px rgba(0,0,0,.5);transition-duration:.06s}
+:root[data-skin="noel2026"] .atabs button.on{color:#2a1500;background:var(--foil-plat);border-color:#fffdf2 #9e5808 #9e5808 #fffdf2;box-shadow:0 3px 0 #6b3d05,0 0 18px rgba(239,176,52,.35),inset 0 1px 0 rgba(255,255,255,.6)}
+:root[data-skin="noel2026"] .atabs button .nb{background:linear-gradient(180deg,#ef4a5f,#c8102e);border:1px solid var(--gold-2);color:#fffdf2}
+:root[data-skin="noel2026"] .arsenal .cats{gap:8px;padding-bottom:6px}
+:root[data-skin="noel2026"] .arsenal .cats button{min-height:44px;padding:0 14px;color:var(--ink-dim);border:1px solid;border-color:rgba(255,228,158,.34) rgba(3,5,14,.7) rgba(3,5,14,.7) rgba(255,228,158,.34);
+  background:linear-gradient(155deg,rgba(255,236,190,.1),rgba(255,236,190,.02));transition:transform .45s var(--ressort)}
+:root[data-skin="noel2026"] .arsenal .cats button:active{transform:scale(.94);transition-duration:.06s}
+:root[data-skin="noel2026"] .arsenal .cats button.on{color:#2a1500;background:var(--foil-plat);border-color:#fffdf2 #9e5808 #9e5808 #fffdf2;box-shadow:0 2px 0 #6b3d05,inset 0 1px 0 rgba(255,255,255,.6)}
+:root[data-skin="noel2026"] #main .shop{grid-template-columns:repeat(2,minmax(0,1fr))}
+:root[data-skin="noel2026"] #main .item{min-width:0;border-radius:16px;color:var(--ink);
+  background:radial-gradient(120% 78% at 50% 0%,color-mix(in srgb,var(--rc) 30%,transparent),transparent 70%),linear-gradient(155deg,rgba(22,33,64,.95),rgba(10,14,32,.97));
+  border-color:color-mix(in srgb,var(--rc) 74%,transparent);box-shadow:0 4px 0 rgba(3,5,14,.72),inset 0 1px 0 rgba(255,244,214,.16)}
+:root[data-skin="noel2026"] #main .item:active{transform:translateY(3px) scale(.975);box-shadow:0 1px 0 rgba(3,5,14,.72),inset 0 2px 8px rgba(0,0,0,.45);transition-duration:.06s}
+/* épique et légendaire : halo fixe (plus d'animation infinie de box-shadow / filter), le balayage en transform est conservé */
+:root[data-skin="noel2026"] #main .item.r-epique,:root[data-skin="noel2026"] #main .item.r-legendaire{animation:none;box-shadow:0 4px 0 rgba(3,5,14,.72),0 0 0 1px var(--rc),0 0 20px -2px var(--rc),inset 0 1px 0 rgba(255,244,214,.2)}
+:root[data-skin="noel2026"] #main .item.r-legendaire::before{animation:none}
+:root[data-skin="noel2026"] #main .item .aic{border-radius:50%;box-shadow:0 0 0 2px rgba(255,253,242,.9),0 0 0 4.5px var(--rc2),0 0 0 6px rgba(3,5,14,.6),0 8px 18px -4px var(--rc),inset 0 2px 0 rgba(255,255,255,.45);margin:4px 0 6px}
+:root[data-skin="noel2026"] #main .item b{font-weight:800;font-size:12.5px;letter-spacing:.02em;overflow-wrap:anywhere;justify-content:center}
+:root[data-skin="noel2026"] #main .item .pr{color:var(--gold-2)}
+:root[data-skin="noel2026"] #main .item .pr s{color:var(--ink-faint)}
+:root[data-skin="noel2026"] #main .item .stk{background:rgba(3,5,14,.7);border-color:rgba(255,228,158,.4);color:var(--gold-1)}
+:root[data-skin="noel2026"] #main .item .ribbon{background:linear-gradient(90deg,#c8102e,#efb034);color:#fffdf2;text-shadow:0 1px 0 rgba(60,0,10,.7)}
+:root[data-skin="noel2026"] #main .item.sig{border-color:var(--gold-2)}
+:root[data-skin="noel2026"] #main .item.lockd .lock{background:rgba(4,8,20,.78);backdrop-filter:none;-webkit-backdrop-filter:none;color:var(--gold-1)}
+:root[data-skin="noel2026"] #main .item .why{background:rgba(60,6,18,.88);color:#ffd9de}
+:root[data-skin="noel2026"] .arsenal .mod.panic{animation:none;box-shadow:0 0 0 1px #ff3f5e,0 0 14px -2px #ff3f5e}
+:root[data-skin="noel2026"] .cfam{background:linear-gradient(155deg,rgba(255,236,190,.07),rgba(255,236,190,.015));border:1px solid;border-color:rgba(255,228,158,.3) rgba(3,5,14,.6) rgba(3,5,14,.6) rgba(255,228,158,.3);border-radius:16px}
+:root[data-skin="noel2026"] .cfam .fh .ico{color:var(--gold-2);flex:none}
+:root[data-skin="noel2026"] .ctile.t-elite{--tc:#bfe9ff}
+:root[data-skin="noel2026"] .ctile{color:var(--ink);min-width:0;border:1px solid;border-color:rgba(255,228,158,.34) rgba(3,5,14,.7) rgba(3,5,14,.7) rgba(255,228,158,.34);
+  background:radial-gradient(110% 60% at 50% 0%,color-mix(in srgb,var(--tc) 20%,transparent),transparent 72%),linear-gradient(155deg,rgba(22,33,64,.95),rgba(10,14,32,.97));
+  box-shadow:inset 0 -3px 0 var(--tc),0 4px 0 rgba(3,5,14,.72),inset 0 1px 0 rgba(255,244,214,.16);transition:transform .45s var(--ressort),box-shadow .2s}
+:root[data-skin="noel2026"] .ctile:active:not(:disabled){transform:translateY(3px) scale(.975);box-shadow:inset 0 -3px 0 var(--tc),0 1px 0 rgba(3,5,14,.72);transition-duration:.06s}
+:root[data-skin="noel2026"] .ctile b{letter-spacing:.03em;font-size:12px;overflow-wrap:anywhere}
+:root[data-skin="noel2026"] .ctile .cp{color:var(--gold-2);white-space:nowrap}
+:root[data-skin="noel2026"] .cmeta{flex-wrap:wrap}
+:root[data-skin="noel2026"] .ivi{min-height:60px;color:var(--ink);background:linear-gradient(110deg,color-mix(in srgb,var(--rc) 18%,transparent),transparent 60%),linear-gradient(155deg,rgba(22,33,64,.95),rgba(10,14,32,.97));
+  box-shadow:0 3px 0 rgba(3,5,14,.72),inset 0 1px 0 rgba(255,244,214,.14);transition:transform .45s var(--ressort)}
+:root[data-skin="noel2026"] .ivi:active{transform:translateY(3px) scale(.975);transition-duration:.06s}
+:root[data-skin="noel2026"] .ivi .aic{border-radius:50%;box-shadow:0 0 0 2px rgba(255,253,242,.85),0 0 0 3.5px var(--rc2)}
+:root[data-skin="noel2026"] .ivi>span:last-child{min-width:0}
+:root[data-skin="noel2026"] .ivi b{overflow-wrap:anywhere}
+:root[data-skin="noel2026"] .ivi.sel{outline-color:var(--gold-2)}
+:root[data-skin="noel2026"] .contract{border-color:rgba(255,228,158,.4);background:rgba(3,5,14,.3)}
+:root[data-skin="noel2026"] .contract .ico{color:var(--gold-2)}
+:root[data-skin="noel2026"] #main .fair .btn,:root[data-skin="noel2026"] #main .contract .btn{min-height:44px;margin-top:6px}
+
+/* ---- fiche d'objet (tiroir) */
+:root[data-skin="noel2026"] .isheet .thumb{box-shadow:0 0 0 2px rgba(255,253,242,.9),0 0 0 5px var(--rc),0 0 0 6.5px rgba(3,5,14,.6),0 0 30px -4px var(--rc)}
+:root[data-skin="noel2026"] .isheet h3{font-weight:800;line-height:1.05;overflow-wrap:anywhere}
+:root[data-skin="noel2026"] .isheet .ihead>div{min-width:0}
+:root[data-skin="noel2026"] .isheet .ipr{color:var(--gold-2)}
+:root[data-skin="noel2026"] .isheet details{background:linear-gradient(155deg,rgba(255,236,190,.08),rgba(255,236,190,.02));border:1px solid;border-color:rgba(255,228,158,.34) rgba(3,5,14,.6) rgba(3,5,14,.6) rgba(255,228,158,.34)}
+:root[data-skin="noel2026"] .isheet summary{min-height:44px;color:var(--gold-2)}
+:root[data-skin="noel2026"] .meter i{background:rgba(3,5,14,.6);box-shadow:inset 0 1px 2px rgba(0,0,0,.6)}
+:root[data-skin="noel2026"] .meter i b{background:linear-gradient(90deg,#c8102e,#efb034)}
+:root[data-skin="noel2026"] .meter em{color:#ff8b9a}
+:root[data-skin="noel2026"] .tgt{min-height:64px;color:var(--ink);border:1px solid;border-color:var(--givre) rgba(3,5,14,.7) rgba(3,5,14,.7) var(--givre);
+  background:linear-gradient(155deg,rgba(255,236,190,.1),rgba(255,236,190,.02));box-shadow:0 3px 0 rgba(3,5,14,.75),inset 0 1px 0 rgba(255,244,214,.16);transition:transform .45s var(--ressort)}
+:root[data-skin="noel2026"] .tgt:active{transform:translateY(3px) scale(.96);box-shadow:0 0 0 rgba(3,5,14,.75),inset 0 2px 6px rgba(0,0,0,.5);transition-duration:.06s}
+
+/* ---- tiroir : poignée d'or, rebord doré (socle) */
+:root[data-skin="noel2026"] #sheet{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(4,8,20,.88)}
+:root[data-skin="noel2026"] #sheet .in{animation:up .5s var(--ressort);padding-top:14px}
+:root[data-skin="noel2026"] #sheet .in::before{content:"";display:block;width:46px;height:5px;margin:0 auto 14px;border-radius:99px;background:var(--foil-plat);box-shadow:0 1px 0 rgba(84,40,0,.8),0 0 10px rgba(239,176,52,.45)}
+:root[data-skin="noel2026"] #sheet .display.foil{font-size:clamp(24px,7.4vw,32px);line-height:1.08;overflow-wrap:anywhere}
+
+/* ---- course : sélecteur de voie, gros jeton à frapper, déclencheurs */
+:root[data-skin="noel2026"] .laneswitch button{min-height:48px;padding:0;border-radius:14px;background:rgba(3,5,14,.55);box-shadow:0 3px 0 rgba(3,5,14,.8),inset 0 1px 0 rgba(255,244,214,.12);transition:transform .45s var(--ressort)}
+:root[data-skin="noel2026"] .laneswitch button:active{transform:translateY(3px);transition-duration:.06s}
+:root[data-skin="noel2026"] .laneswitch button.on{background:var(--lc);color:#0b1020;box-shadow:0 3px 0 rgba(3,5,14,.8),0 0 18px -2px var(--lc),inset 0 1px 0 rgba(255,255,255,.55)}
+:root[data-skin="noel2026"] .tapbtn{border:14px solid transparent;color:#2a1500;font-weight:900;
+  background:radial-gradient(circle at 35% 28%,#fffdf2,#ffe596 30%,#efb034 62%,#9e5808) padding-box,repeating-conic-gradient(from 10deg,#c8102e 0 20deg,#fffdf2 20deg 40deg) border-box;
+  box-shadow:0 14px 0 #6b3d05,0 30px 60px rgba(0,0,0,.6),0 0 0 2px #fffdf2,0 0 0 5px #9e5808,inset 0 0 0 3px rgba(255,253,242,.75),inset 0 0 0 5px rgba(158,88,8,.6)}
+:root[data-skin="noel2026"] .tapbtn:active,:root[data-skin="noel2026"] .tapbtn.press{box-shadow:0 4px 0 #6b3d05,0 12px 30px rgba(0,0,0,.6),0 0 0 2px #fffdf2,0 0 0 5px #9e5808,inset 0 0 0 3px rgba(255,253,242,.75),inset 0 6px 16px rgba(84,40,0,.5)}
+:root[data-skin="noel2026"] .firecard .fire{animation:none;color:var(--ink);background:linear-gradient(110deg,color-mix(in srgb,var(--rc) 34%,#1a0d08),rgba(10,14,32,.95));box-shadow:0 4px 0 rgba(3,5,14,.75),0 0 22px -6px #ff7a2e}
+:root[data-skin="noel2026"] .firecard .fire.done{box-shadow:none}
+
+/* ---- bruitages : jetons de casino ultra-tactiles (4 par rangée, libellé sous le jeton) */
+:root[data-skin="noel2026"] .tauntgrid{grid-template-columns:repeat(4,1fr);gap:26px 10px;padding:4px 2px 20px}
+:root[data-skin="noel2026"] .tauntgrid button{width:min(100%,72px);justify-self:center;overflow:visible;-webkit-tap-highlight-color:transparent}
+:root[data-skin="noel2026"] .tauntgrid button::before{content:"";position:absolute;inset:-1px;border-radius:50%;pointer-events:none;
+  background:repeating-conic-gradient(from 11.25deg,var(--gold-3) 0 22.5deg,transparent 22.5deg 45deg);
+  -webkit-mask:radial-gradient(circle,transparent 0 62%,#000 63% 70%,transparent 71%);mask:radial-gradient(circle,transparent 0 62%,#000 63% 70%,transparent 71%);opacity:.9}
+:root[data-skin="noel2026"] .tauntgrid button .ico{filter:drop-shadow(0 2px 0 rgba(3,5,14,.8))}
+:root[data-skin="noel2026"] .tauntgrid button span{bottom:-19px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:9px;font-weight:800;letter-spacing:.02em;color:var(--ink-dim)}
+:root[data-skin="noel2026"] .tauntgrid button:disabled{opacity:.4;filter:grayscale(.7)}
+
+/* ---- draft : bandeaux de tour, emplacements du paddock, cartes bolides */
+:root[data-skin="noel2026"] .turn{border:1px solid;border-color:var(--givre) var(--ombre-arete) var(--ombre-arete) var(--givre);border-radius:16px;background:linear-gradient(155deg,rgba(20,30,60,.94),rgba(10,14,32,.97));box-shadow:inset 0 1px 0 rgba(255,244,214,.14),0 8px 20px rgba(0,0,0,.35)}
+:root[data-skin="noel2026"] .turn>div{min-width:0}
+:root[data-skin="noel2026"] .turn b{font-weight:800;font-size:18px;line-height:1.15}
+:root[data-skin="noel2026"] .turn.mine{position:relative;animation:none;border-color:var(--gold-2);background:linear-gradient(135deg,rgba(239,176,52,.34),rgba(200,16,46,.16)),linear-gradient(155deg,rgba(20,30,60,.96),rgba(10,14,32,.98));box-shadow:0 0 0 1px var(--gold-3),0 0 26px rgba(239,176,52,.35),inset 0 1px 0 rgba(255,244,214,.3)}
+:root[data-skin="noel2026"] .turn.mine::after{content:"";position:absolute;inset:-5px;border-radius:21px;border:2px solid var(--gold-2);pointer-events:none;animation:pitPouls 1.3s ease-in-out infinite}
+:root[data-skin="noel2026"] .turn.mine b{font-size:26px;color:var(--gold-1)}
+:root[data-skin="noel2026"] .turn.ok{border-color:var(--pine)}
+:root[data-skin="noel2026"] .turn.ok b{color:#8ff0c4}
+:root[data-skin="noel2026"] .turn.free{border-color:var(--ice)}
+@keyframes pitPouls{0%,100%{opacity:0;transform:scale(.985)}50%{opacity:.9;transform:scale(1)}}
+:root[data-skin="noel2026"] #main input.fld{font-weight:800;border-radius:14px}
+:root[data-skin="noel2026"] #main input.fld::placeholder{color:var(--ink-faint);opacity:.7}
+:root[data-skin="noel2026"] .slotc{font-weight:800;border-width:1.5px;background:rgba(3,5,14,.35)}
+:root[data-skin="noel2026"] .slotc.f{color:var(--gold-1);border-style:solid;box-shadow:inset 0 1px 0 rgba(255,244,214,.2),0 3px 0 rgba(3,5,14,.7)}
+:root[data-skin="noel2026"] .carc h3{font-weight:800;line-height:1.1;overflow-wrap:anywhere;padding-bottom:.06em}
+:root[data-skin="noel2026"] .carc .qt{margin-left:2px}
+:root[data-skin="noel2026"] #main .stat{grid-template-columns:96px 1fr 28px}
+
+/* ---- classement, arrivée, votes */
+:root[data-skin="noel2026"] .rk{background:linear-gradient(90deg,rgba(255,236,190,.09),rgba(255,236,190,.02));border:1px solid;border-color:rgba(255,228,158,.28) rgba(3,5,14,.6) rgba(3,5,14,.6) rgba(255,228,158,.28)}
+:root[data-skin="noel2026"] .rk.t1{border-color:var(--gold-2);background:linear-gradient(90deg,rgba(239,176,52,.3),rgba(239,176,52,.04))}
+:root[data-skin="noel2026"] .rk.me{border-color:var(--gold-2);background:linear-gradient(90deg,rgba(239,176,52,.22),rgba(200,16,46,.1));box-shadow:0 0 0 1px var(--gold-3),0 0 18px rgba(239,176,52,.2)}
+:root[data-skin="noel2026"] .rk .n{font-weight:800}
+:root[data-skin="noel2026"] .rk .nm{font-weight:800;letter-spacing:.02em}
+:root[data-skin="noel2026"] .rk .pt{color:var(--gold-2)}
+:root[data-skin="noel2026"] .rk .sb{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+:root[data-skin="noel2026"] .res{border-bottom:1px dashed rgba(255,228,158,.2)}
+:root[data-skin="noel2026"] .res .r{color:var(--gold-2);font-weight:800;flex:none}
+:root[data-skin="noel2026"] .res>b.coin{flex:none;white-space:nowrap}
+:root[data-skin="noel2026"] .vote{gap:10px 8px}
+:root[data-skin="noel2026"] .vote .medal,:root[data-skin="noel2026"] .tgt .medal{box-shadow:0 0 0 2px #fffdf2,0 0 0 4px var(--gold-3),0 4px 10px rgba(0,0,0,.5);max-width:78%;height:auto!important;aspect-ratio:1}
+:root[data-skin="noel2026"] .vote button{padding:10px 2px 8px;gap:9px;line-height:1.15;color:var(--ink);min-width:0;border:1px solid rgba(255,228,158,.18);background:rgba(3,5,14,.3);overflow-wrap:anywhere;transition:transform .45s var(--ressort)}
+:root[data-skin="noel2026"] .vote button:active{transform:scale(.94);transition-duration:.06s}
+:root[data-skin="noel2026"] .vote button.on{border-color:var(--gold-2);background:linear-gradient(155deg,rgba(239,176,52,.3),rgba(239,176,52,.08));box-shadow:0 0 0 1px var(--gold-3)}
+
+/* ---- toasts, effets */
+:root[data-skin="noel2026"] #toasts .toast{font-weight:700;padding:12px 18px;border-top:2px solid var(--gold-3)}
+:root[data-skin="noel2026"] #toasts .toast.err{border-top-color:var(--red);background:linear-gradient(155deg,rgba(90,10,26,.97),rgba(23,11,28,.98))}
+:root[data-skin="noel2026"] #toasts .toast.win{border-top-color:var(--pine);background:linear-gradient(155deg,rgba(15,61,46,.97),rgba(10,14,32,.98))}
+:root[data-skin="noel2026"] #inkfx i{color:#05070f;filter:drop-shadow(0 0 2px #0f3d2e)}
+:root[data-skin="noel2026"] #inkfx i:nth-child(odd){color:#0b1528}
+:root[data-skin="noel2026"] #inkfx .msg{color:var(--gold-1)}
+@media (prefers-reduced-motion:reduce){:root[data-skin="noel2026"] .turn.mine::after{animation:none;opacity:.8}}
+
+/* ---- ajustements de composition propres au Pit */
+:root[data-skin="noel2026"] #top:empty,:root[data-skin="noel2026"] #tabs:empty{display:none}
+:root[data-skin="noel2026"] #app .center>.medal,:root[data-skin="noel2026"] #sheet .center>.medal{margin-left:auto;margin-right:auto}
+:root[data-skin="noel2026"] #app .eyebrow,:root[data-skin="noel2026"] #sheet .eyebrow{letter-spacing:.3em;display:inline-block;line-height:1.5}
+:root[data-skin="noel2026"] #sheet .small .medal{display:inline-block;vertical-align:-4px;box-shadow:0 0 0 1.5px var(--gold-3)}
+:root[data-skin="noel2026"] #main .stat .bar>i{background:linear-gradient(180deg,rgba(255,255,255,.4) 0 40%,transparent 41%),linear-gradient(90deg,#bfe9ff,#ffe596 55%,#efb034)}
+/* le ciel du thème de mode (shared/themes.js, indigo #14063a → #2c0b5e) transparaît sous le voile de shared/fx.js : voile nuit bleu profond par-dessus, sous les cartes */
+:root[data-skin="noel2026"] .vignette::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(4,14,30,0) 22%,rgba(4,18,36,.5) 52%,rgba(5,20,38,.62) 100%)}
+/* médaille de l'en-tête : anneaux resserrés pour ne pas être rognés par le haut de l'écran */
+:root[data-skin="noel2026"] #top .medal{box-shadow:0 0 0 1.5px #fffdf2,0 0 0 4px var(--gold-3),0 4px 10px rgba(0,0,0,.5)}
