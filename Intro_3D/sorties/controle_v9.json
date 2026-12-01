@@ -1,9 +1,9 @@
 {
  "version": "v9",
- "date": "2026-11-02T20:45:02",
+ "date": "2026-12-01T13:20:45",
  "cles": [
   {
-   "t": 1.25,
+   "t": 0.5,
    "label": "La nuit au salon",
    "groupe": "ouverture",
    "surface": 0,
@@ -14,7 +14,7 @@
    "rejet": []
   },
   {
-   "t": 6.25,
+   "t": 3.63,
    "label": "Le salon s'allume",
    "groupe": "ouverture",
    "surface": 0,
@@ -25,7 +25,7 @@
    "rejet": []
   },
   {
-   "t": 14.41,
+   "t": 8.57,
    "label": "Ça part en vrille",
    "groupe": "ouverture",
    "surface": 0,
@@ -36,7 +36,7 @@
    "rejet": []
   },
   {
-   "t": 16.13,
+   "t": 9.4,
    "label": "Arrivée · « EN ARÈNE ! » (vortex)",
    "groupe": "arene",
    "surface": 0,
@@ -47,7 +47,7 @@
    "rejet": []
   },
   {
-   "t": 17.93,
+   "t": 11.2,
    "label": "Arrivée · descente dans l'arène",
    "groupe": "arene",
    "surface": 0,
@@ -58,10 +58,10 @@
    "rejet": []
   },
   {
-   "t": 22.43,
+   "t": 15.7,
    "label": "#01 · travelling latéral rasant",
    "groupe": "arene",
-   "surface": 0.0787,
+   "surface": 0.0798,
    "zone_sacree": 0,
    "textes": [
     "Laurent · Intercepteur furtif MK-Mimine",
@@ -73,10 +73,10 @@
    "rejet": []
   },
   {
-   "t": 26.37,
+   "t": 19.64,
    "label": "#02 · vue de dessus, tête-à-queue",
    "groupe": "arene",
-   "surface": 0.0774,
+   "surface": 0.0775,
    "zone_sacree": 0,
    "textes": [
     "Nadine · Micro-Fusée Oasis V16",
@@ -88,10 +88,10 @@
    "rejet": []
   },
   {
-   "t": 29.19,
+   "t": 22.46,
    "label": "#03 · 3/4 avant, flare des phares",
    "groupe": "arene",
-   "surface": 0.0756,
+   "surface": 0.0754,
    "zone_sacree": 0,
    "textes": [
     "Isabelle · Hyper-Optic 24 H",
@@ -103,10 +103,10 @@
    "rejet": []
   },
   {
-   "t": 35.04,
+   "t": 28.31,
    "label": "#04 · sous la boule à facettes",
    "groupe": "arene",
-   "surface": 0.0755,
+   "surface": 0.0743,
    "zone_sacree": 0,
    "textes": [
     "Frédéric · Vinyl Royale GT",
@@ -118,10 +118,10 @@
    "rejet": []
   },
   {
-   "t": 36.77,
+   "t": 30.04,
    "label": "#05 · cabrage, contre-plongée",
    "groupe": "arene",
-   "surface": 0.0671,
+   "surface": 0.067,
    "zone_sacree": 0,
    "textes": [
     "Mario · Pression V8 Hot-Rod",
@@ -133,10 +133,10 @@
    "rejet": []
   },
   {
-   "t": 47.51,
+   "t": 40.78,
    "label": "#07 · impact à l'atterrissage",
    "groupe": "arene",
-   "surface": 0.0737,
+   "surface": 0.0739,
    "zone_sacree": 0,
    "textes": [
     "Fanny · Yaris Invincible WRC",
@@ -148,10 +148,10 @@
    "rejet": []
   },
   {
-   "t": 51.8,
+   "t": 45.07,
    "label": "#08 · l'A4 plonge vers nous",
    "groupe": "arene",
-   "surface": 0.0709,
+   "surface": 0.0711,
    "zone_sacree": 0,
    "textes": [
     "Ludwig · Oil-Leak Recovery Mk.II",
@@ -163,10 +163,10 @@
    "rejet": []
   },
   {
-   "t": 60.51,
+   "t": 53.78,
    "label": "#10 · 6 roues en étincelles",
    "groupe": "arene",
-   "surface": 0.0752,
+   "surface": 0.0751,
    "zone_sacree": 0,
    "textes": [
     "Diego · Doom Crawler 666",
@@ -178,7 +178,7 @@
    "rejet": []
   },
   {
-   "t": 69.05,
+   "t": 62.32,
    "label": "#12 · grue orbitale",
    "groupe": "arene",
    "surface": 0.0781,
@@ -193,10 +193,10 @@
    "rejet": []
   },
   {
-   "t": 80.95,
+   "t": 74.22,
    "label": "#15 · frontal",
    "groupe": "arene",
-   "surface": 0.0759,
+   "surface": 0.076,
    "zone_sacree": 0,
    "textes": [
     "Élie · Daisy Streamliner 37-X",
@@ -208,59 +208,29 @@
    "rejet": []
   },
   {
-   "t": 84.23,
-   "label": "Rush · #02",
-   "groupe": "arene",
-   "surface": 0.0603,
-   "zone_sacree": 0,
-   "textes": [
-    "LES ANCÊTRES"
-   ],
-   "nb_textes": 1,
-   "collisions": [],
-   "rejet": []
-  },
-  {
-   "t": 87.03,
-   "label": "Rush · #10",
-   "groupe": "arene",
-   "surface": 0.034,
-   "zone_sacree": 0,
-   "textes": [
-    "LA GEN Z"
-   ],
-   "nb_textes": 1,
-   "collisions": [],
-   "rejet": []
-  },
-  {
-   "t": 89.83,
+   "t": 77.5,
    "label": "Couronne des 15 concept-cars",
    "groupe": "arene",
-   "surface": 0.0631,
+   "surface": 0,
    "zone_sacree": 0,
-   "textes": [
-    "SONT CONVIÉS !"
-   ],
-   "nb_textes": 1,
+   "textes": [],
+   "nb_textes": 0,
    "collisions": [],
    "rejet": []
   },
   {
-   "t": 90.93,
+   "t": 78.6,
    "label": "Portail express",
    "groupe": "arene",
-   "surface": 0.0651,
+   "surface": 0,
    "zone_sacree": 0,
-   "textes": [
-    "SONT CONVIÉS !"
-   ],
-   "nb_textes": 1,
+   "textes": [],
+   "nb_textes": 0,
    "collisions": [],
    "rejet": []
   },
   {
-   "t": 105.63,
+   "t": 93.3,
    "label": "Téléphone · points",
    "groupe": "arene",
    "surface": 0,
@@ -271,7 +241,7 @@
    "rejet": []
   },
   {
-   "t": 113.585,
+   "t": 101.255,
    "label": "Lootbox · atterrissage lourd",
    "groupe": "arene",
    "surface": 0,
@@ -282,7 +252,7 @@
    "rejet": []
   },
   {
-   "t": 114.483,
+   "t": 102.152,
    "label": "Lootbox · longue attente, lumière aux joints",
    "groupe": "arene",
    "surface": 0,
@@ -293,7 +263,7 @@
    "rejet": []
   },
   {
-   "t": 117.38,
+   "t": 105.05,
    "label": "Lootbox · le rideau s'ouvre lentement",
    "groupe": "arene",
    "surface": 0,
@@ -304,7 +274,7 @@
    "rejet": []
   },
   {
-   "t": 119.63,
+   "t": 107.3,
    "label": "EMBRASEMENT · le trophée sort",
    "groupe": "arene",
    "surface": 0,
@@ -315,7 +285,7 @@
    "rejet": []
   },
   {
-   "t": 121.23,
+   "t": 108.9,
    "label": "Trophée au centre du ring",
    "groupe": "arene",
    "surface": 0,
@@ -326,11 +296,11 @@
    "rejet": []
   },
   {
-   "t": 122.23,
+   "t": 109.9,
    "label": "« GLOIRE »",
    "groupe": "arene",
-   "surface": 0.0475,
-   "zone_sacree": 0.058,
+   "surface": 0.0471,
+   "zone_sacree": 0.0573,
    "textes": [
     "GLOIRE"
    ],
@@ -339,11 +309,11 @@
    "rejet": []
   },
   {
-   "t": 123.33,
+   "t": 111,
    "label": "« GLOIRE ÉTERNELLE » · pyro",
    "groupe": "arene",
-   "surface": 0.1169,
-   "zone_sacree": 0.0583,
+   "surface": 0.1164,
+   "zone_sacree": 0.0578,
    "textes": [
     "GLOIRE",
     "ÉTERNELLE"
@@ -353,11 +323,11 @@
    "rejet": []
   },
   {
-   "t": 126.23,
+   "t": 113.9,
    "label": "Gloire éternelle · recul en majesté",
    "groupe": "arene",
-   "surface": 0.114,
-   "zone_sacree": 0.0524,
+   "surface": 0.1135,
+   "zone_sacree": 0.0505,
    "textes": [
     "GLOIRE",
     "ÉTERNELLE"
@@ -367,7 +337,7 @@
    "rejet": []
   },
   {
-   "t": 128.73,
+   "t": 116.4,
    "label": "Départ · les cordes tombent",
    "groupe": "arene",
    "surface": 0,
@@ -378,7 +348,7 @@
    "rejet": []
   },
   {
-   "t": 131.83,
+   "t": 119.5,
    "label": "Départ · poursuite sur la piste 5 voies",
    "groupe": "arene",
    "surface": 0,
@@ -389,7 +359,7 @@
    "rejet": []
   },
   {
-   "t": 134.03,
+   "t": 121.7,
    "label": "Logo final · la meute sous le logo",
    "groupe": "arene",
    "surface": 0.11,
@@ -400,7 +370,7 @@
    "rejet": []
   },
   {
-   "t": 136.03,
+   "t": 123.7,
    "label": "Logo final · bouquet",
    "groupe": "arene",
    "surface": 0.1076,
@@ -411,7 +381,7 @@
    "rejet": []
   },
   {
-   "t": 93.93,
+   "t": 81.6,
    "label": "Gotham nocturne · Batmobile",
    "groupe": "familles",
    "surface": 0,
@@ -422,7 +392,7 @@
    "rejet": []
   },
   {
-   "t": 96.73,
+   "t": 84.4,
    "label": "Ligne arc-en-ciel · feux",
    "groupe": "familles",
    "surface": 0,
@@ -433,7 +403,7 @@
    "rejet": []
   },
   {
-   "t": 99.63,
+   "t": 87.3,
    "label": "Tokyo · la course dans le virage",
    "groupe": "familles",
    "surface": 0,
@@ -446,176 +416,105 @@
  ],
  "rejets": 0,
  "determinisme": {
-  "verdict": "identique",
-  "differences": []
+  "verdict": "différent",
+  "differences": [
+   "Tokyo · la course dans le virage",
+   "Ligne arc-en-ciel · feux",
+   "Logo final · la meute sous le logo",
+   "Départ · les cordes tombent",
+   "Gloire éternelle · recul en majesté",
+   "« GLOIRE ÉTERNELLE » · pyro",
+   "Trophée au centre du ring",
+   "EMBRASEMENT · le trophée sort",
+   "Lootbox · atterrissage lourd",
+   "Téléphone · points",
+   "Couronne des 15 concept-cars",
+   "#12 · grue orbitale",
+   "#08 · l'A4 plonge vers nous",
+   "#07 · impact à l'atterrissage",
+   "#03 · 3/4 avant, flare des phares",
+   "#01 · travelling latéral rasant"
+  ]
  },
  "erreurs_console": [],
  "son": {
   "voix_off": [
    {
-    "id": "accueil",
-    "texte": "Mesdames et messieurs… bienvenue au Grand Prix de Noël !",
+    "id": "mesdames",
+    "texte": "Mesdames et messieurs…",
     "morceaux_json": [
      [
       "voix_off/VO_V9_tout.mp3",
       0.03,
-      3.65
+      1.21
      ]
     ],
     "bornes": [
      [
       0.005,
-      3.68
+      1.21
      ]
     ],
-    "t_film_json": 1.0,
-    "attaque": 1.0,
-    "fin": 4.675,
+    "t_film_json": 4.9,
+    "attaque": 4.9,
+    "fin": 6.105,
     "retard_s": 0.0,
-    "creneau_s": 4.5,
-    "duree_prise_s": 3.675,
+    "creneau_s": 1.3,
+    "duree_prise_s": 1.205,
     "atempo": 1.0,
     "atempo_max": 1.0,
-    "duree_finale_s": 3.675,
+    "duree_finale_s": 1.205,
     "debordement_s": 0.0,
     "emphase": false,
     "emphase_depuis_s": null,
-    "marge_db": 25.5,
-    "marge_bande_voix_db": 30.3,
-    "ducking_db": -9.0,
-    "ducking_gags_db": -3.0
+    "mots": null,
+    "calage_attaque": null,
+    "marge_db": 17.2,
+    "marge_bande_voix_db": 19.5,
+    "ducking_db": -7.0,
+    "ducking_gags_db": -3.0,
+    "ducking_mal_aime_db": -6.0
    },
    {
-    "id": "ce_soir",
-    "texte": "Mais ce soir…",
+    "id": "salon_arene",
+    "texte": "…ce soir… le salon se transforme… en ARÈNE !",
     "morceaux_json": [
      [
-      "voix_off/L02.mp3",
-      0.04,
-      1.1
-     ]
-    ],
-    "bornes": [
-     [
-      0.005,
-      1.12
-     ]
-    ],
-    "t_film_json": 5.6,
-    "attaque": 5.6,
-    "fin": 6.715,
-    "retard_s": 0.0,
-    "creneau_s": 1.2,
-    "duree_prise_s": 1.115,
-    "atempo": 1.0,
-    "atempo_max": 1.0,
-    "duree_finale_s": 1.115,
-    "debordement_s": 0.0,
-    "emphase": false,
-    "emphase_depuis_s": null,
-    "marge_db": 27.4,
-    "marge_bande_voix_db": 28.8,
-    "ducking_db": -9.0,
-    "ducking_gags_db": -3.0
-   },
-   {
-    "id": "salon",
-    "texte": "…le salon…",
-    "morceaux_json": [
-     [
-      "voix_off/L02.mp3",
-      1.12,
-      1.95
-     ]
-    ],
-    "bornes": [
-     [
-      1.12,
-      1.95
-     ]
-    ],
-    "t_film_json": 6.9,
-    "attaque": 6.9,
-    "fin": 7.73,
-    "retard_s": 0.0,
-    "creneau_s": 1.4,
-    "duree_prise_s": 0.83,
-    "atempo": 1.0,
-    "atempo_max": 1.0,
-    "duree_finale_s": 0.83,
-    "debordement_s": 0.0,
-    "emphase": false,
-    "emphase_depuis_s": null,
-    "marge_db": 21.5,
-    "marge_bande_voix_db": 28.3,
-    "ducking_db": -9.0,
-    "ducking_gags_db": -3.0
-   },
-   {
-    "id": "transforme",
-    "texte": "…se transforme…",
-    "morceaux_json": [
-     [
-      "voix_off/L02.mp3",
-      1.95,
-      2.94
-     ]
-    ],
-    "bornes": [
-     [
-      1.95,
-      2.925
-     ]
-    ],
-    "t_film_json": 8.4,
-    "attaque": 8.4,
-    "fin": 9.375,
-    "retard_s": 0.0,
-    "creneau_s": 2.5,
-    "duree_prise_s": 0.975,
-    "atempo": 1.0,
-    "atempo_max": 1.0,
-    "duree_finale_s": 0.975,
-    "debordement_s": 0.0,
-    "emphase": false,
-    "emphase_depuis_s": null,
-    "marge_db": 19.9,
-    "marge_bande_voix_db": 25.8,
-    "ducking_db": -9.0,
-    "ducking_gags_db": -3.0
-   },
-   {
-    "id": "en_arene",
-    "texte": "EN ARÈNE !",
-    "morceaux_json": [
-     [
-      "voix_off/L02.mp3",
-      2.96,
+      "voix_off/ouverture_L02.mp3",
+      0.25,
       4.2
      ]
     ],
     "bornes": [
      [
-      2.925,
+      0.25,
       4.2
      ]
     ],
-    "t_film_json": 11.0,
-    "attaque": 11.0,
-    "fin": 12.275,
+    "t_film_json": 6.3,
+    "attaque": 6.31,
+    "fin": 10.26,
     "retard_s": 0.0,
-    "creneau_s": 1.0,
-    "duree_prise_s": 1.275,
+    "creneau_s": 3.89,
+    "duree_prise_s": 3.95,
     "atempo": 1.0,
     "atempo_max": 1.0,
-    "duree_finale_s": 1.275,
-    "debordement_s": 0.275,
+    "duree_finale_s": 3.95,
+    "debordement_s": 0.06,
     "emphase": true,
-    "emphase_depuis_s": 11.0,
-    "marge_db": 1.3,
-    "marge_bande_voix_db": 10.3,
-    "ducking_db": -9.0,
-    "ducking_gags_db": -3.0
+    "emphase_depuis_s": 9.185,
+    "mots": null,
+    "calage_attaque": {
+     "attaque_source_s": 3.14,
+     "cible_film_s": 9.2,
+     "t_film_cale": 6.31,
+     "t_film_json": 6.3
+    },
+    "marge_db": 2.9,
+    "marge_bande_voix_db": 11.9,
+    "ducking_db": -7.0,
+    "ducking_gags_db": -3.0,
+    "ducking_mal_aime_db": -6.0
    },
    {
     "id": "arene",
@@ -633,22 +532,25 @@
       6.64
      ]
     ],
-    "t_film_json": 12.1,
-    "attaque": 12.295,
-    "fin": 15.255,
-    "retard_s": 0.195,
-    "creneau_s": 2.805,
+    "t_film_json": 10.3,
+    "attaque": 10.3,
+    "fin": 13.26,
+    "retard_s": 0.0,
+    "creneau_s": 3.0,
     "duree_prise_s": 2.96,
     "atempo": 1.0,
     "atempo_max": 1.0,
     "duree_finale_s": 2.96,
-    "debordement_s": 0.155,
+    "debordement_s": 0.0,
     "emphase": false,
     "emphase_depuis_s": null,
-    "marge_db": 7.3,
-    "marge_bande_voix_db": 8.9,
-    "ducking_db": -9.0,
-    "ducking_gags_db": -3.0
+    "mots": null,
+    "calage_attaque": null,
+    "marge_db": 6.6,
+    "marge_bande_voix_db": 10.2,
+    "ducking_db": -7.0,
+    "ducking_gags_db": -3.0,
+    "ducking_mal_aime_db": -6.0
    },
    {
     "id": "ecurie_01",
@@ -666,22 +568,25 @@
       10.78
      ]
     ],
-    "t_film_json": 15.2,
-    "attaque": 15.275,
-    "fin": 19.261,
-    "retard_s": 0.075,
-    "creneau_s": 3.865,
+    "t_film_json": 13.4,
+    "attaque": 13.4,
+    "fin": 17.386,
+    "retard_s": 0.0,
+    "creneau_s": 3.94,
     "duree_prise_s": 4.14,
     "atempo": 1.04,
     "atempo_max": 1.04,
     "duree_finale_s": 3.986,
-    "debordement_s": 0.121,
+    "debordement_s": 0.046,
     "emphase": false,
     "emphase_depuis_s": null,
-    "marge_db": 5.1,
-    "marge_bande_voix_db": 6.5,
+    "mots": null,
+    "calage_attaque": null,
+    "marge_db": 4.7,
+    "marge_bande_voix_db": 6.4,
     "ducking_db": -14.0,
-    "ducking_gags_db": -4.4
+    "ducking_gags_db": -3.9,
+    "ducking_mal_aime_db": -6.9
    },
    {
     "id": "ecurie_02",
@@ -699,22 +604,25 @@
       15.41
      ]
     ],
-    "t_film_json": 19.24,
-    "attaque": 19.281,
-    "fin": 23.522,
-    "retard_s": 0.041,
-    "creneau_s": 4.129,
+    "t_film_json": 17.44,
+    "attaque": 17.44,
+    "fin": 21.681,
+    "retard_s": 0.0,
+    "creneau_s": 4.17,
     "duree_prise_s": 4.395,
     "atempo": 1.04,
     "atempo_max": 1.04,
     "duree_finale_s": 4.241,
-    "debordement_s": 0.112,
+    "debordement_s": 0.071,
     "emphase": false,
     "emphase_depuis_s": null,
-    "marge_db": 4.2,
-    "marge_bande_voix_db": 13.7,
-    "ducking_db": -9.0,
-    "ducking_gags_db": -3.0
+    "mots": null,
+    "calage_attaque": null,
+    "marge_db": 2.4,
+    "marge_bande_voix_db": 9.3,
+    "ducking_db": -7.0,
+    "ducking_gags_db": -3.0,
+    "ducking_mal_aime_db": -6.0
    },
    {
     "id": "ecurie_03",
@@ -732,22 +640,25 @@
       19.565
      ]
     ],
-    "t_film_json": 23.51,
-    "attaque": 23.542,
-    "fin": 27.329,
-    "retard_s": 0.032,
-    "creneau_s": 3.768,
+    "t_film_json": 21.71,
+    "attaque": 21.71,
+    "fin": 25.526,
+    "retard_s": 0.0,
+    "creneau_s": 3.8,
     "duree_prise_s": 3.925,
-    "atempo": 1.04,
+    "atempo": 1.0329,
     "atempo_max": 1.04,
-    "duree_finale_s": 3.787,
-    "debordement_s": 0.019,
+    "duree_finale_s": 3.816,
+    "debordement_s": 0.016,
     "emphase": false,
     "emphase_depuis_s": null,
-    "marge_db": 5.0,
-    "marge_bande_voix_db": 6.5,
+    "mots": null,
+    "calage_attaque": null,
+    "marge_db": 4.9,
+    "marge_bande_voix_db": 6.4,
     "ducking_db": -14.0,
-    "ducking_gags_db": -4.7
+    "ducking_gags_db": -5.0,
+    "ducking_mal_aime_db": -8.0
    },
    {
     "id": "ecurie_04",
@@ -765,9 +676,9 @@
       23.97
      ]
     ],
-    "t_film_json": 27.41,
-    "attaque": 27.41,
-    "fin": 31.408,
+    "t_film_json": 25.61,
+    "attaque": 25.61,
+    "fin": 29.608,
     "retard_s": 0.0,
     "creneau_s": 3.98,
     "duree_prise_s": 4.15,
@@ -777,10 +688,13 @@
     "debordement_s": 0.018,
     "emphase": false,
     "emphase_depuis_s": null,
-    "marge_db": 5.1,
-    "marge_bande_voix_db": 6.8,
+    "mots": null,
+    "calage_attaque": null,
+    "marge_db": 3.7,
+    "marge_bande_voix_db": 6.5,
     "ducking_db": -14.0,
-    "ducking_gags_db": -3.0
+    "ducking_gags_db": -3.8,
+    "ducking_mal_aime_db": -6.8
    },
    {
     "id": "ecurie_05",
@@ -798,9 +712,9 @@
       27.815
      ]
     ],
-    "t_film_json": 31.49,
-    "attaque": 31.49,
-    "fin": 35.085,
+    "t_film_json": 29.69,
+    "attaque": 29.69,
+    "fin": 33.285,
     "retard_s": 0.0,
     "creneau_s": 3.8,
     "duree_prise_s": 3.595,
@@ -810,10 +724,13 @@
     "debordement_s": 0.0,
     "emphase": false,
     "emphase_depuis_s": null,
-    "marge_db": 3.0,
-    "marge_bande_voix_db": 8.2,
-    "ducking_db": -9.0,
-    "ducking_gags_db": -3.0
+    "mots": null,
+    "calage_attaque": null,
+    "marge_db": 2.7,
+    "marge_bande_voix_db": 7.1,
+    "ducking_db": -14.0,
+    "ducking_gags_db": -3.0,
+    "ducking_mal_aime_db": -6.0
    },
    {
     "id": "ecurie_06",
@@ -831,9 +748,9 @@
       33.325
      ]
     ],
-    "t_film_json": 35.39,
-    "attaque": 35.39,
-    "fin": 40.504,
+    "t_film_json": 33.59,
+    "attaque": 33.59,
+    "fin": 38.704,
     "retard_s": 0.0,
     "creneau_s": 5.06,
     "duree_prise_s": 5.31,
@@ -843,10 +760,13 @@
     "debordement_s": 0.054,
     "emphase": false,
     "emphase_depuis_s": null,
-    "marge_db": 2.2,
-    "marge_bande_voix_db": 12.0,
-    "ducking_db": -9.0,
-    "ducking_gags_db": -3.0
+    "mots": null,
+    "calage_attaque": null,
+    "marge_db": 1.1,
+    "marge_bande_voix_db": 9.2,
+    "ducking_db": -7.0,
+    "ducking_gags_db": -3.0,
+    "ducking_mal_aime_db": -6.0
    },
    {
     "id": "ecurie_07",
@@ -873,9 +793,9 @@
       37.945
      ]
     ],
-    "t_film_json": 40.55,
-    "attaque": 40.55,
-    "fin": 45.169,
+    "t_film_json": 38.75,
+    "attaque": 38.75,
+    "fin": 43.369,
     "retard_s": 0.0,
     "creneau_s": 4.52,
     "duree_prise_s": 4.79,
@@ -885,10 +805,13 @@
     "debordement_s": 0.099,
     "emphase": false,
     "emphase_depuis_s": null,
-    "marge_db": 2.6,
-    "marge_bande_voix_db": 12.8,
-    "ducking_db": -9.0,
-    "ducking_gags_db": -3.0
+    "mots": null,
+    "calage_attaque": null,
+    "marge_db": 1.4,
+    "marge_bande_voix_db": 10.5,
+    "ducking_db": -7.0,
+    "ducking_gags_db": -3.0,
+    "ducking_mal_aime_db": -6.0
    },
    {
     "id": "ecurie_08",
@@ -906,9 +829,9 @@
       42.89
      ]
     ],
-    "t_film_json": 45.17,
-    "attaque": 45.189,
-    "fin": 49.737,
+    "t_film_json": 43.37,
+    "attaque": 43.389,
+    "fin": 47.937,
     "retard_s": 0.019,
     "creneau_s": 4.481,
     "duree_prise_s": 4.715,
@@ -918,10 +841,13 @@
     "debordement_s": 0.067,
     "emphase": false,
     "emphase_depuis_s": null,
-    "marge_db": 3.4,
-    "marge_bande_voix_db": 8.5,
-    "ducking_db": -9.0,
-    "ducking_gags_db": -3.0
+    "mots": null,
+    "calage_attaque": null,
+    "marge_db": 3.0,
+    "marge_bande_voix_db": 8.0,
+    "ducking_db": -9.3,
+    "ducking_gags_db": -3.0,
+    "ducking_mal_aime_db": -6.0
    },
    {
     "id": "ecurie_09",
@@ -939,9 +865,9 @@
       49.875
      ]
     ],
-    "t_film_json": 49.77,
-    "attaque": 49.77,
-    "fin": 54.545,
+    "t_film_json": 47.97,
+    "attaque": 47.97,
+    "fin": 52.745,
     "retard_s": 0.0,
     "creneau_s": 4.76,
     "duree_prise_s": 4.925,
@@ -951,10 +877,13 @@
     "debordement_s": 0.015,
     "emphase": false,
     "emphase_depuis_s": null,
-    "marge_db": 4.7,
-    "marge_bande_voix_db": 11.7,
-    "ducking_db": -9.0,
-    "ducking_gags_db": -3.0
+    "mots": null,
+    "calage_attaque": null,
+    "marge_db": 3.4,
+    "marge_bande_voix_db": 10.1,
+    "ducking_db": -7.0,
+    "ducking_gags_db": -3.0,
+    "ducking_mal_aime_db": -6.0
    },
    {
     "id": "ecurie_10",
@@ -972,9 +901,9 @@
       54.375
      ]
     ],
-    "t_film_json": 54.63,
-    "attaque": 54.63,
-    "fin": 58.958,
+    "t_film_json": 52.83,
+    "attaque": 52.83,
+    "fin": 57.158,
     "retard_s": 0.0,
     "creneau_s": 4.11,
     "duree_prise_s": 4.5,
@@ -984,10 +913,13 @@
     "debordement_s": 0.218,
     "emphase": false,
     "emphase_depuis_s": null,
-    "marge_db": 3.3,
-    "marge_bande_voix_db": 10.9,
-    "ducking_db": -9.0,
-    "ducking_gags_db": -3.0
+    "mots": null,
+    "calage_attaque": null,
+    "marge_db": 2.3,
+    "marge_bande_voix_db": 9.4,
+    "ducking_db": -7.0,
+    "ducking_gags_db": -3.0,
+    "ducking_mal_aime_db": -6.0
    },
    {
     "id": "ecurie_11",
@@ -1005,9 +937,9 @@
       58.99
      ]
     ],
-    "t_film_json": 58.84,
-    "attaque": 58.978,
-    "fin": 63.091,
+    "t_film_json": 57.04,
+    "attaque": 57.178,
+    "fin": 61.291,
     "retard_s": 0.138,
     "creneau_s": 3.892,
     "duree_prise_s": 4.43,
@@ -1017,10 +949,13 @@
     "debordement_s": 0.221,
     "emphase": false,
     "emphase_depuis_s": null,
-    "marge_db": 4.2,
-    "marge_bande_voix_db": 16.6,
-    "ducking_db": -9.0,
-    "ducking_gags_db": -3.0
+    "mots": null,
+    "calage_attaque": null,
+    "marge_db": 2.7,
+    "marge_bande_voix_db": 11.7,
+    "ducking_db": -7.0,
+    "ducking_gags_db": -3.0,
+    "ducking_mal_aime_db": -6.0
    },
    {
     "id": "ecurie_12",
@@ -1038,9 +973,9 @@
       63.39
      ]
     ],
-    "t_film_json": 62.97,
-    "attaque": 63.111,
-    "fin": 66.912,
+    "t_film_json": 61.17,
+    "attaque": 61.311,
+    "fin": 65.112,
     "retard_s": 0.141,
     "creneau_s": 3.599,
     "duree_prise_s": 4.11,
@@ -1050,10 +985,13 @@
     "debordement_s": 0.202,
     "emphase": false,
     "emphase_depuis_s": null,
-    "marge_db": 3.2,
-    "marge_bande_voix_db": 8.2,
-    "ducking_db": -9.0,
-    "ducking_gags_db": -3.0
+    "mots": null,
+    "calage_attaque": null,
+    "marge_db": 4.8,
+    "marge_bande_voix_db": 6.4,
+    "ducking_db": -14.0,
+    "ducking_gags_db": -4.5,
+    "ducking_mal_aime_db": -7.5
    },
    {
     "id": "ecurie_13",
@@ -1071,9 +1009,9 @@
       67.9
      ]
     ],
-    "t_film_json": 66.81,
-    "attaque": 66.932,
-    "fin": 70.866,
+    "t_film_json": 65.01,
+    "attaque": 65.132,
+    "fin": 69.066,
     "retard_s": 0.122,
     "creneau_s": 3.728,
     "duree_prise_s": 4.24,
@@ -1083,10 +1021,13 @@
     "debordement_s": 0.206,
     "emphase": false,
     "emphase_depuis_s": null,
-    "marge_db": 6.4,
-    "marge_bande_voix_db": 6.5,
+    "mots": null,
+    "calage_attaque": null,
+    "marge_db": 6.0,
+    "marge_bande_voix_db": 6.3,
     "ducking_db": -14.0,
-    "ducking_gags_db": -5.5
+    "ducking_gags_db": -5.8,
+    "ducking_mal_aime_db": -8.8
    },
    {
     "id": "ecurie_14",
@@ -1104,9 +1045,9 @@
       72.91
      ]
     ],
-    "t_film_json": 70.76,
-    "attaque": 70.886,
-    "fin": 75.331,
+    "t_film_json": 68.96,
+    "attaque": 69.086,
+    "fin": 73.531,
     "retard_s": 0.126,
     "creneau_s": 4.184,
     "duree_prise_s": 4.8,
@@ -1116,10 +1057,13 @@
     "debordement_s": 0.261,
     "emphase": false,
     "emphase_depuis_s": null,
-    "marge_db": 6.1,
+    "mots": null,
+    "calage_attaque": null,
+    "marge_db": 5.8,
     "marge_bande_voix_db": 6.5,
     "ducking_db": -14.0,
-    "ducking_gags_db": -5.1
+    "ducking_gags_db": -5.4,
+    "ducking_mal_aime_db": -8.4
    },
    {
     "id": "ecurie_15",
@@ -1137,22 +1081,205 @@
       76.965
      ]
     ],
-    "t_film_json": 75.17,
-    "attaque": 75.351,
-    "fin": 79.176,
+    "t_film_json": 73.37,
+    "attaque": 73.551,
+    "fin": 77.102,
     "retard_s": 0.181,
-    "creneau_s": 12.149,
+    "creneau_s": 3.269,
     "duree_prise_s": 3.825,
-    "atempo": 1.0,
+    "atempo": 1.08,
     "atempo_max": 1.08,
-    "duree_finale_s": 3.825,
-    "debordement_s": 0.0,
+    "duree_finale_s": 3.551,
+    "debordement_s": 0.282,
     "emphase": false,
     "emphase_depuis_s": null,
-    "marge_db": 2.7,
-    "marge_bande_voix_db": 11.8,
-    "ducking_db": -9.0,
-    "ducking_gags_db": -3.0
+    "mots": null,
+    "calage_attaque": null,
+    "marge_db": 1.9,
+    "marge_bande_voix_db": 10.1,
+    "ducking_db": -7.0,
+    "ducking_gags_db": -3.0,
+    "ducking_mal_aime_db": -6.0
+   },
+   {
+    "id": "rush_ancetres",
+    "texte": "Les ancêtres !",
+    "morceaux_json": [
+     [
+      "voix_off/rush_ancetres.mp3",
+      0.06,
+      1.32
+     ]
+    ],
+    "bornes": [
+     [
+      0.06,
+      1.35
+     ]
+    ],
+    "t_film_json": 76.92,
+    "attaque": 77.122,
+    "fin": 78.305,
+    "retard_s": 0.202,
+    "creneau_s": 1.028,
+    "duree_prise_s": 1.29,
+    "atempo": 1.1,
+    "atempo_max": 1.1,
+    "duree_finale_s": 1.183,
+    "debordement_s": 0.155,
+    "emphase": false,
+    "emphase_depuis_s": null,
+    "mots": null,
+    "calage_attaque": null,
+    "marge_db": 6.6,
+    "marge_bande_voix_db": 13.6,
+    "ducking_db": -7.0,
+    "ducking_gags_db": -3.0,
+    "ducking_mal_aime_db": -6.0
+   },
+   {
+    "id": "rush_dinosaures",
+    "texte": "Les dinosaures !",
+    "morceaux_json": [
+     [
+      "voix_off/rush_dinosaures.mp3",
+      0.06,
+      1.55
+     ]
+    ],
+    "bornes": [
+     [
+      0.06,
+      1.575
+     ]
+    ],
+    "t_film_json": 78.25,
+    "attaque": 78.325,
+    "fin": 79.707,
+    "retard_s": 0.075,
+    "creneau_s": 1.355,
+    "duree_prise_s": 1.515,
+    "atempo": 1.1,
+    "atempo_max": 1.1,
+    "duree_finale_s": 1.383,
+    "debordement_s": 0.027,
+    "emphase": false,
+    "emphase_depuis_s": null,
+    "mots": null,
+    "calage_attaque": null,
+    "marge_db": 7.0,
+    "marge_bande_voix_db": 12.6,
+    "ducking_db": -7.0,
+    "ducking_gags_db": -3.0,
+    "ducking_mal_aime_db": -6.0
+   },
+   {
+    "id": "rush_genz",
+    "texte": "La Gen Z ! (« djène zi »)",
+    "morceaux_json": [
+     [
+      "voix_off/rush_genz.mp3",
+      0.05,
+      1.4
+     ]
+    ],
+    "bornes": [
+     [
+      0.025,
+      1.425
+     ]
+    ],
+    "t_film_json": 79.78,
+    "attaque": 79.78,
+    "fin": 81.062,
+    "retard_s": 0.0,
+    "creneau_s": 1.27,
+    "duree_prise_s": 1.4,
+    "atempo": 1.1,
+    "atempo_max": 1.1,
+    "duree_finale_s": 1.282,
+    "debordement_s": 0.012,
+    "emphase": false,
+    "emphase_depuis_s": null,
+    "mots": null,
+    "calage_attaque": null,
+    "marge_db": 8.5,
+    "marge_bande_voix_db": 15.4,
+    "ducking_db": -7.0,
+    "ducking_gags_db": -3.0,
+    "ducking_mal_aime_db": -6.0
+   },
+   {
+    "id": "rush_genalpha",
+    "texte": "La Gen Alpha… six-seven !",
+    "morceaux_json": [
+     [
+      "voix_off/rush_genalpha.mp3",
+      0.04,
+      2.42
+     ]
+    ],
+    "bornes": [
+     [
+      0.04,
+      2.445
+     ]
+    ],
+    "t_film_json": 81.15,
+    "attaque": 81.15,
+    "fin": 83.003,
+    "retard_s": 0.0,
+    "creneau_s": 1.8,
+    "duree_prise_s": 2.405,
+    "atempo": 1.3,
+    "atempo_max": 1.3,
+    "duree_finale_s": 1.853,
+    "debordement_s": 0.053,
+    "emphase": false,
+    "emphase_depuis_s": null,
+    "mots": null,
+    "calage_attaque": null,
+    "marge_db": 7.4,
+    "marge_bande_voix_db": 14.9,
+    "ducking_db": -7.0,
+    "ducking_gags_db": -3.0,
+    "ducking_mal_aime_db": -6.0
+   },
+   {
+    "id": "rush_convies",
+    "texte": "…sont conviés !",
+    "morceaux_json": [
+     [
+      "voix_off/rush_convies.mp3",
+      0.03,
+      1.38
+     ]
+    ],
+    "bornes": [
+     [
+      0.03,
+      1.38
+     ]
+    ],
+    "t_film_json": 83.05,
+    "attaque": 83.05,
+    "fin": 84.4,
+    "retard_s": 0.0,
+    "creneau_s": 3.25,
+    "duree_prise_s": 1.35,
+    "atempo": 1.0,
+    "atempo_max": 1.1,
+    "duree_finale_s": 1.35,
+    "debordement_s": 0.0,
+    "emphase": true,
+    "emphase_depuis_s": 83.05,
+    "mots": null,
+    "calage_attaque": null,
+    "marge_db": 4.4,
+    "marge_bande_voix_db": 9.7,
+    "ducking_db": -7.0,
+    "ducking_gags_db": -3.0,
+    "ducking_mal_aime_db": -6.0
    },
    {
     "id": "famille_gotham",
@@ -1170,9 +1297,9 @@
       90.37
      ]
     ],
-    "t_film_json": 87.6,
-    "attaque": 87.6,
-    "fin": 89.61,
+    "t_film_json": 86.4,
+    "attaque": 86.4,
+    "fin": 88.41,
     "retard_s": 0.0,
     "creneau_s": 2.6,
     "duree_prise_s": 2.01,
@@ -1182,10 +1309,13 @@
     "debordement_s": 0.0,
     "emphase": false,
     "emphase_depuis_s": null,
-    "marge_db": 12.6,
-    "marge_bande_voix_db": 19.3,
-    "ducking_db": -9.0,
-    "ducking_gags_db": -3.0
+    "mots": null,
+    "calage_attaque": null,
+    "marge_db": 9.0,
+    "marge_bande_voix_db": 15.3,
+    "ducking_db": -7.0,
+    "ducking_gags_db": -3.0,
+    "ducking_mal_aime_db": -6.0
    },
    {
     "id": "famille_f1",
@@ -1203,9 +1333,9 @@
       92.43
      ]
     ],
-    "t_film_json": 90.3,
-    "attaque": 90.3,
-    "fin": 92.36,
+    "t_film_json": 89.1,
+    "attaque": 89.1,
+    "fin": 91.16,
     "retard_s": 0.0,
     "creneau_s": 2.5,
     "duree_prise_s": 2.06,
@@ -1215,10 +1345,13 @@
     "debordement_s": 0.0,
     "emphase": false,
     "emphase_depuis_s": null,
-    "marge_db": 13.9,
-    "marge_bande_voix_db": 16.5,
-    "ducking_db": -9.0,
-    "ducking_gags_db": -3.0
+    "mots": null,
+    "calage_attaque": null,
+    "marge_db": 8.1,
+    "marge_bande_voix_db": 11.1,
+    "ducking_db": -7.0,
+    "ducking_gags_db": -3.0,
+    "ducking_mal_aime_db": -6.0
    },
    {
     "id": "famille_tokyo",
@@ -1236,9 +1369,9 @@
       94.1
      ]
     ],
-    "t_film_json": 92.9,
-    "attaque": 92.9,
-    "fin": 94.57,
+    "t_film_json": 91.7,
+    "attaque": 91.7,
+    "fin": 93.37,
     "retard_s": 0.0,
     "creneau_s": 3.2,
     "duree_prise_s": 1.67,
@@ -1248,10 +1381,13 @@
     "debordement_s": 0.0,
     "emphase": false,
     "emphase_depuis_s": null,
-    "marge_db": 13.2,
-    "marge_bande_voix_db": 17.8,
-    "ducking_db": -9.0,
-    "ducking_gags_db": -3.0
+    "mots": null,
+    "calage_attaque": null,
+    "marge_db": 7.1,
+    "marge_bande_voix_db": 12.1,
+    "ducking_db": -7.0,
+    "ducking_gags_db": -3.0,
+    "ducking_mal_aime_db": -6.0
    },
    {
     "id": "paris",
@@ -1269,9 +1405,9 @@
       88.4
      ]
     ],
-    "t_film_json": 96.2,
-    "attaque": 96.2,
-    "fin": 105.56,
+    "t_film_json": 95.0,
+    "attaque": 95.0,
+    "fin": 104.36,
     "retard_s": 0.0,
     "creneau_s": 10.0,
     "duree_prise_s": 9.36,
@@ -1281,10 +1417,13 @@
     "debordement_s": 0.0,
     "emphase": false,
     "emphase_depuis_s": null,
+    "mots": null,
+    "calage_attaque": null,
     "marge_db": 6.3,
-    "marge_bande_voix_db": 8.0,
-    "ducking_db": -10.3,
-    "ducking_gags_db": -3.0
+    "marge_bande_voix_db": 7.8,
+    "ducking_db": -14.0,
+    "ducking_gags_db": -3.0,
+    "ducking_mal_aime_db": -6.0
    },
    {
     "id": "lootbox",
@@ -1302,9 +1441,9 @@
       96.99
      ]
     ],
-    "t_film_json": 106.3,
-    "attaque": 106.3,
-    "fin": 109.175,
+    "t_film_json": 105.1,
+    "attaque": 105.1,
+    "fin": 107.975,
     "retard_s": 0.0,
     "creneau_s": 7.6,
     "duree_prise_s": 2.875,
@@ -1314,10 +1453,13 @@
     "debordement_s": 0.0,
     "emphase": false,
     "emphase_depuis_s": null,
-    "marge_db": 10.4,
-    "marge_bande_voix_db": 14.8,
-    "ducking_db": -9.0,
-    "ducking_gags_db": -3.0
+    "mots": null,
+    "calage_attaque": null,
+    "marge_db": 8.0,
+    "marge_bande_voix_db": 12.3,
+    "ducking_db": -7.0,
+    "ducking_gags_db": -3.0,
+    "ducking_mal_aime_db": -6.0
    },
    {
     "id": "gloire",
@@ -1335,22 +1477,25 @@
       101.3
      ]
     ],
-    "t_film_json": 114.0,
-    "attaque": 114.0,
-    "fin": 118.105,
+    "t_film_json": 112.8,
+    "attaque": 112.8,
+    "fin": 116.905,
     "retard_s": 0.0,
-    "creneau_s": 8.65,
+    "creneau_s": 8.15,
     "duree_prise_s": 4.105,
     "atempo": 1.0,
     "atempo_max": 1.0,
     "duree_finale_s": 4.105,
     "debordement_s": 0.0,
     "emphase": true,
-    "emphase_depuis_s": 116.235,
-    "marge_db": 1.5,
-    "marge_bande_voix_db": 11.5,
-    "ducking_db": -9.0,
-    "ducking_gags_db": -3.0
+    "emphase_depuis_s": 115.035,
+    "mots": null,
+    "calage_attaque": null,
+    "marge_db": -0.5,
+    "marge_bande_voix_db": 8.0,
+    "ducking_db": -7.0,
+    "ducking_gags_db": -3.0,
+    "ducking_mal_aime_db": -6.0
    },
    {
     "id": "piste",
@@ -1368,64 +1513,126 @@
       102.725
      ]
     ],
-    "t_film_json": 122.75,
-    "attaque": 122.75,
-    "fin": 124.075,
+    "t_film_json": 121.05,
+    "attaque": 121.05,
+    "fin": 122.375,
     "retard_s": 0.0,
-    "creneau_s": 5.35,
+    "creneau_s": 1.3,
     "duree_prise_s": 1.325,
     "atempo": 1.0,
     "atempo_max": 1.0,
     "duree_finale_s": 1.325,
-    "debordement_s": 0.0,
+    "debordement_s": 0.025,
     "emphase": false,
     "emphase_depuis_s": null,
-    "marge_db": 10.0,
-    "marge_bande_voix_db": 16.8,
-    "ducking_db": -9.0,
-    "ducking_gags_db": -3.0
+    "mots": null,
+    "calage_attaque": null,
+    "marge_db": 3.6,
+    "marge_bande_voix_db": 8.7,
+    "ducking_db": -7.0,
+    "ducking_gags_db": -3.0,
+    "ducking_mal_aime_db": -6.0
    },
    {
-    "id": "rendez_vous",
-    "texte": "Rendez-vous le 23 décembre !",
+    "id": "rendez_vous_final",
+    "texte": "Rendez-vous le 23 décembre… pour le… GRAND… PRIX DE… NOËL !",
     "morceaux_json": [
      [
-      "voix_off/VO_V9_tout.mp3",
-      102.9,
-      104.6
+      "voix_off/rendez_vous_final.mp3",
+      0.0,
+      2.8,
+      "Rendez-vous le 23 décembre… pour le…"
+     ],
+     [
+      "voix_off/rendez_vous_final.mp3",
+      2.8,
+      3.55,
+      "GRAND"
+     ],
+     [
+      "voix_off/rendez_vous_final.mp3",
+      3.55,
+      4.4,
+      "PRIX DE"
+     ],
+     [
+      "voix_off/rendez_vous_final.mp3",
+      4.4,
+      5.45,
+      "NOËL !"
      ]
     ],
     "bornes": [
      [
-      102.725,
-      104.6
+      0.0,
+      2.915
+     ],
+     [
+      2.915,
+      3.65
+     ],
+     [
+      3.65,
+      4.425
+     ],
+     [
+      4.425,
+      5.47
      ]
     ],
-    "t_film_json": 128.2,
-    "attaque": 128.2,
-    "fin": 130.075,
+    "t_film_json": 122.45,
+    "attaque": 122.45,
+    "fin": 127.92,
     "retard_s": 0.0,
-    "creneau_s": 2.7,
-    "duree_prise_s": 1.875,
+    "creneau_s": 7.25,
+    "duree_prise_s": 5.47,
     "atempo": 1.0,
     "atempo_max": 1.0,
-    "duree_finale_s": 1.875,
+    "duree_finale_s": 5.47,
     "debordement_s": 0.0,
-    "emphase": false,
+    "emphase": true,
     "emphase_depuis_s": null,
-    "marge_db": 4.8,
-    "marge_bande_voix_db": 11.4,
-    "ducking_db": -9.0,
-    "ducking_gags_db": -3.0
+    "mots": [
+     {
+      "mot": "Rendez-vous le 23 décembre… pour le…",
+      "debut": 122.45,
+      "fin": 125.365,
+      "emphase": false
+     },
+     {
+      "mot": "GRAND",
+      "debut": 125.365,
+      "fin": 126.1,
+      "emphase": true
+     },
+     {
+      "mot": "PRIX DE",
+      "debut": 126.1,
+      "fin": 126.875,
+      "emphase": true
+     },
+     {
+      "mot": "NOËL !",
+      "debut": 126.875,
+      "fin": 127.92,
+      "emphase": true
+     }
+    ],
+    "calage_attaque": null,
+    "marge_db": 0.6,
+    "marge_bande_voix_db": 8.7,
+    "ducking_db": -7.0,
+    "ducking_gags_db": -3.0,
+    "ducking_mal_aime_db": -6.0
    }
   ],
   "mix": {
    "fichier": "audio/mix_v9.wav",
    "mp3": "audio/mix_v9.mp3",
-   "gain_master_db": -3.48,
+   "gain_master_db": -4.16,
    "lufs_integre": -16.0,
    "vrai_crete_dbtp": -1.3,
-   "ducking": "voix : base -9 dB → -14 dB si la marge (bande 300 Hz–3,4 kHz, pendant la parole) < +8 dB ; gags -3 dB sous la PAROLE seulement (respirations libres, garde-fou +6 dB) ; Cloclo -6 dB ; jazz -5 dB ; impacts : moitié ; scratch et humide « stade » non duckés"
+   "ducking": "voix : base -7 dB → -14 dB si la marge (bande 300 Hz–3,4 kHz, pendant la parole) < +8 dB ; gags -3 dB sous la PAROLE seulement (respirations libres, garde-fou +6 dB) ; Cloclo -6 dB ; jazz -5 dB ; impacts : moitié ; scratch et humide « stade » non duckés"
   }
  }
 }

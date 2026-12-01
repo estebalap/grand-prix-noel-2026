@@ -38,3 +38,7 @@ Sur le PC : `Intro_3D\LANCER_TRAILER_V9_NOEL2026.bat` fait les deux (contrôle p
 
 Contrôle strict : 18 clés, UI ≤ 20 %, zone centrale vide (sauf carte de fin ≥ 118 s), ≤ 3 textes, 0 collision voiture/décor,
 déterminisme vérifié (mêmes pixels en ordre inverse).
+
+### V9.9 — rush des générations retiré (124,2 s)
+
+À la demande d'Esteban, le passage « Les ancêtres ! Les dinosaures ! La Gen Z ! La Gen Alpha… six-seven ! …sont conviés ! » (76,9 → 82,5 s, voix et titres) est retiré. Après l'écurie #15, le film enchaîne sur la couronne des 15 concept-cars (sans titre), le portail, puis les familles ; tout ce qui suit est avancé de 5,6 s. Aucun module n'est modifié : seuls `data/plan_v9.json` et `data/voix_v9.json` changent (script `outils_v9/retirer_rush_v99.py`). Pour revenir à la V9.8 : recopier `data/plan_v9_8_avec_rush.json` et `data/voix_v9_8_avec_rush.json` sur les deux fichiers, puis relancer `sound_v9.py` et `render_v9.py`.

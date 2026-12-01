@@ -1,0 +1,503 @@
+{
+ "voix": "Commentateur def (ElevenLabs, voice_id QLs7iK8pmd23CyW29R9f)",
+ "version": "v9.7",
+ "note": "UNE prise continue par pièce (bornes à vérifier à −48 dB, fondus 25 ms). Écurie 7 : deux morceaux (prise anglaise Yaris_A + fin). t_film = début de la pièce en temps FILM. atempo_max : accélération douce autorisée si la pièce dépasse son créneau (jamais de coupe). emphase : traitement stade. Bornes « familles/paris » corrigées par le Chef de régie d'après la transcription Scribe (le brief inversait les deux et débordait sur le silence entre prises). V9.3 : ouverture « Mais ce soir… le salon… se transforme… EN ARÈNE ! » (L02, bornes à revérifier aux creux), familles en 3 phrases entières (coupées aux respirations, jamais dans un mot). V9.4 : ouverture sur le refrain du Mal Aimé (« Mais ce soir… le salon… se transforme… EEENNN… ARÈNE ! », voyelle tenue sans blanc) ; rush des générations (5 répliques à générer voix_off/rush_*.mp3, bornes None = fichier entier rogné aux silences).",
+ "pieces": [
+  {
+   "id": "mesdames",
+   "texte": "Mesdames et messieurs…",
+   "morceaux": [
+    [
+     "voix_off/VO_V9_tout.mp3",
+     0.03,
+     1.21
+    ]
+   ],
+   "t_film": 4.9,
+   "emphase": false,
+   "atempo_max": 1.0,
+   "fondu": 0.025
+  },
+  {
+   "id": "salon_arene",
+   "texte": "…ce soir… le salon se transforme… en ARÈNE !",
+   "morceaux": [
+    [
+     "voix_off/ouverture_L02.mp3",
+     0.25,
+     4.2
+    ]
+   ],
+   "t_film": 6.3,
+   "emphase": true,
+   "atempo_max": 1.0,
+   "fondu": 0.025,
+   "note": "UNE prise d'une traite (L02 0,25 → 4,20, « Mais » retiré : coupe juste avant le /s/ de « ce ») ; attaque de « ARÈNE » à 9,2 ; emphase stade sur ARÈNE seulement"
+  },
+  {
+   "id": "arene",
+   "texte": "Ce soir, quinze écuries entrent dans l'arène !",
+   "morceaux": [
+    [
+     "voix_off/VO_V9_tout.mp3",
+     3.72,
+     6.64
+    ]
+   ],
+   "t_film": 10.3,
+   "emphase": false,
+   "atempo_max": 1.0,
+   "fondu": 0.025
+  },
+  {
+   "id": "ecurie_01",
+   "texte": "Petite Mimine Racing",
+   "morceaux": [
+    [
+     "voix_off/VO_V9_tout.mp3",
+     6.66,
+     10.74
+    ]
+   ],
+   "t_film": 13.4,
+   "emphase": false,
+   "atempo_max": 1.04,
+   "fondu": 0.025
+  },
+  {
+   "id": "ecurie_02",
+   "texte": "Twingo Oasis V16 Racing",
+   "morceaux": [
+    [
+     "voix_off/VO_V9_tout.mp3",
+     11.04,
+     15.36
+    ]
+   ],
+   "t_film": 17.44,
+   "emphase": false,
+   "atempo_max": 1.04,
+   "fondu": 0.025
+  },
+  {
+   "id": "ecurie_03",
+   "texte": "Optic-Breuillet Racing",
+   "morceaux": [
+    [
+     "voix_off/VO_V9_tout.mp3",
+     15.64,
+     19.52
+    ]
+   ],
+   "t_film": 21.71,
+   "emphase": false,
+   "atempo_max": 1.04,
+   "fondu": 0.025
+  },
+  {
+   "id": "ecurie_04",
+   "texte": "Tata Freddy Motorsport",
+   "morceaux": [
+    [
+     "voix_off/VO_V9_tout.mp3",
+     19.82,
+     23.94
+    ]
+   ],
+   "t_film": 25.61,
+   "emphase": false,
+   "atempo_max": 1.04,
+   "fondu": 0.025
+  },
+  {
+   "id": "ecurie_05",
+   "texte": "Super Mario Pression",
+   "morceaux": [
+    [
+     "voix_off/VO_V9_tout.mp3",
+     24.22,
+     27.78
+    ]
+   ],
+   "t_film": 29.69,
+   "emphase": false,
+   "atempo_max": 1.04,
+   "fondu": 0.025
+  },
+  {
+   "id": "ecurie_06",
+   "texte": "Scuderia Symphonie E-Tech",
+   "morceaux": [
+    [
+     "voix_off/VO_V9_tout.mp3",
+     28.04,
+     33.28
+    ]
+   ],
+   "t_film": 33.59,
+   "emphase": false,
+   "atempo_max": 1.04,
+   "fondu": 0.025
+  },
+  {
+   "id": "ecurie_07",
+   "texte": "Yaris 2 Invincible",
+   "morceaux": [
+    [
+     "voix_off/Yaris_A.mp3",
+     0.02,
+     3.22
+    ],
+    [
+     "voix_off/VO_V9_tout.mp3",
+     36.42,
+     37.9
+    ]
+   ],
+   "t_film": 38.75,
+   "emphase": false,
+   "atempo_max": 1.04,
+   "fondu": 0.025
+  },
+  {
+   "id": "ecurie_08",
+   "texte": "A4 Oil Leaking",
+   "morceaux": [
+    [
+     "voix_off/VO_V9_tout.mp3",
+     38.2,
+     42.86
+    ]
+   ],
+   "t_film": 43.37,
+   "emphase": false,
+   "atempo_max": 1.04,
+   "fondu": 0.025
+  },
+  {
+   "id": "ecurie_09",
+   "texte": "Titou Wyvern SRT",
+   "morceaux": [
+    [
+     "voix_off/VO_V9_tout.mp3",
+     44.95,
+     49.88
+    ]
+   ],
+   "t_film": 47.97,
+   "emphase": false,
+   "atempo_max": 1.04,
+   "fondu": 0.025
+  },
+  {
+   "id": "ecurie_10",
+   "texte": "Doom Slayer Issue GP",
+   "morceaux": [
+    [
+     "voix_off/VO_V9_tout.mp3",
+     50.1,
+     54.35
+    ]
+   ],
+   "t_film": 52.83,
+   "emphase": false,
+   "atempo_max": 1.04,
+   "fondu": 0.025
+  },
+  {
+   "id": "ecurie_11",
+   "texte": "Milo's princess Vroom Vroom",
+   "morceaux": [
+    [
+     "voix_off/VO_V9_tout.mp3",
+     54.56,
+     58.96
+    ]
+   ],
+   "t_film": 57.04,
+   "emphase": false,
+   "atempo_max": 1.08,
+   "fondu": 0.025
+  },
+  {
+   "id": "ecurie_12",
+   "texte": "Bob's Bizarre Racing",
+   "morceaux": [
+    [
+     "voix_off/VO_V9_tout.mp3",
+     59.28,
+     63.36
+    ]
+   ],
+   "t_film": 61.17,
+   "emphase": false,
+   "atempo_max": 1.08,
+   "fondu": 0.025
+  },
+  {
+   "id": "ecurie_13",
+   "texte": "Jojo la Sirène Veloce",
+   "morceaux": [
+    [
+     "voix_off/VO_V9_tout.mp3",
+     63.66,
+     67.86
+    ]
+   ],
+   "t_film": 65.01,
+   "emphase": false,
+   "atempo_max": 1.08,
+   "fondu": 0.025
+  },
+  {
+   "id": "ecurie_14",
+   "texte": "Ninja-Nissan Street Racing",
+   "morceaux": [
+    [
+     "voix_off/VO_V9_tout.mp3",
+     68.18,
+     72.88
+    ]
+   ],
+   "t_film": 68.96,
+   "emphase": false,
+   "atempo_max": 1.08,
+   "fondu": 0.025
+  },
+  {
+   "id": "ecurie_15",
+   "texte": "Princess Blooming Speed",
+   "morceaux": [
+    [
+     "voix_off/VO_V9_tout.mp3",
+     73.14,
+     76.94
+    ]
+   ],
+   "t_film": 73.37,
+   "emphase": false,
+   "atempo_max": 1.08,
+   "fondu": 0.025
+  },
+  {
+   "id": "rush_ancetres",
+   "texte": "Les ancêtres !",
+   "morceaux": [
+    [
+     "voix_off/rush_ancetres.mp3",
+     0.06,
+     1.32
+    ]
+   ],
+   "t_film": 76.92,
+   "emphase": false,
+   "atempo_max": 1.1,
+   "fondu": 0.025,
+   "source": "ElevenLabs eleven_v4, voix « Commentateur def », [shouting] (V9.8)"
+  },
+  {
+   "id": "rush_dinosaures",
+   "texte": "Les dinosaures !",
+   "morceaux": [
+    [
+     "voix_off/rush_dinosaures.mp3",
+     0.06,
+     1.55
+    ]
+   ],
+   "t_film": 78.25,
+   "emphase": false,
+   "atempo_max": 1.1,
+   "fondu": 0.025,
+   "source": "ElevenLabs eleven_v4, voix « Commentateur def », [shouting] (V9.8)"
+  },
+  {
+   "id": "rush_genz",
+   "texte": "La Gen Z ! (« djène zi »)",
+   "morceaux": [
+    [
+     "voix_off/rush_genz.mp3",
+     0.05,
+     1.4
+    ]
+   ],
+   "t_film": 79.78,
+   "emphase": false,
+   "atempo_max": 1.1,
+   "fondu": 0.025,
+   "source": "ElevenLabs eleven_v4, voix « Commentateur def », [shouting] (V9.8)"
+  },
+  {
+   "id": "rush_genalpha",
+   "texte": "La Gen Alpha… six-seven !",
+   "morceaux": [
+    [
+     "voix_off/rush_genalpha.mp3",
+     0.04,
+     2.42
+    ]
+   ],
+   "t_film": 81.15,
+   "emphase": false,
+   "atempo_max": 1.3,
+   "fondu": 0.025,
+   "source": "ElevenLabs eleven_v4, voix « Commentateur def », [shouting] (V9.8)"
+  },
+  {
+   "id": "rush_convies",
+   "texte": "…sont conviés !",
+   "morceaux": [
+    [
+     "voix_off/rush_convies.mp3",
+     0.03,
+     1.38
+    ]
+   ],
+   "t_film": 83.05,
+   "emphase": true,
+   "atempo_max": 1.1,
+   "fondu": 0.025,
+   "source": "ElevenLabs eleven_v4, voix « Commentateur def », [shouting] (V9.8)"
+  },
+  {
+   "id": "famille_gotham",
+   "texte": "Des Batmobiles au sommet de Gotham…",
+   "morceaux": [
+    [
+     "voix_off/VO_V9_tout.mp3",
+     88.36,
+     90.43
+    ]
+   ],
+   "t_film": 86.4,
+   "emphase": false,
+   "atempo_max": 1.0,
+   "fondu": 0.025
+  },
+  {
+   "id": "famille_f1",
+   "texte": "…des Formule 1 sur la ligne arc-en-ciel…",
+   "morceaux": [
+    [
+     "voix_off/VO_V9_tout.mp3",
+     90.43,
+     92.53
+    ]
+   ],
+   "t_film": 89.1,
+   "emphase": false,
+   "atempo_max": 1.0,
+   "fondu": 0.025
+  },
+  {
+   "id": "famille_tokyo",
+   "texte": "…et les légendes de Tokyo.",
+   "morceaux": [
+    [
+     "voix_off/VO_V9_tout.mp3",
+     92.53,
+     94.1
+    ]
+   ],
+   "t_film": 91.7,
+   "emphase": false,
+   "atempo_max": 1.0,
+   "fondu": 0.025
+  },
+  {
+   "id": "paris",
+   "texte": "Sur votre téléphone : suivez la soirée, pariez avec les cotes, cumulez des points… et ouvrez des lootbox. Des bonus… ou de quoi détruire vos adversaires !",
+   "morceaux": [
+    [
+     "voix_off/VO_V9_tout.mp3",
+     79.08,
+     88.4
+    ]
+   ],
+   "t_film": 95.0,
+   "emphase": false,
+   "atempo_max": 1.0,
+   "fondu": 0.025
+  },
+  {
+   "id": "lootbox",
+   "texte": "Et tous ces bolides… se gagnent dans les lootbox !",
+   "morceaux": [
+    [
+     "voix_off/VO_V9_tout.mp3",
+     94.14,
+     96.95
+    ]
+   ],
+   "t_film": 105.1,
+   "emphase": false,
+   "atempo_max": 1.0,
+   "fondu": 0.025
+  },
+  {
+   "id": "gloire",
+   "texte": "Un seul vainqueur. Et pour lui… la gloire éternelle.",
+   "morceaux": [
+    [
+     "voix_off/VO_V9_tout.mp3",
+     97.26,
+     101.3
+    ]
+   ],
+   "t_film": 112.8,
+   "emphase": true,
+   "atempo_max": 1.0,
+   "fondu": 0.025
+  },
+  {
+   "id": "piste",
+   "texte": "Pilotes… en piste !",
+   "morceaux": [
+    [
+     "voix_off/VO_V9_tout.mp3",
+     101.4,
+     102.7
+    ]
+   ],
+   "t_film": 121.05,
+   "emphase": false,
+   "atempo_max": 1.0,
+   "fondu": 0.025
+  },
+  {
+   "id": "rendez_vous_final",
+   "texte": "Rendez-vous le 23 décembre… pour le… GRAND… PRIX DE… NOËL !",
+   "morceaux": [
+    [
+     "voix_off/rendez_vous_final.mp3",
+     0.0,
+     2.8,
+     "Rendez-vous le 23 décembre… pour le…"
+    ],
+    [
+     "voix_off/rendez_vous_final.mp3",
+     2.8,
+     3.55,
+     "GRAND"
+    ],
+    [
+     "voix_off/rendez_vous_final.mp3",
+     3.55,
+     4.4,
+     "PRIX DE"
+    ],
+    [
+     "voix_off/rendez_vous_final.mp3",
+     4.4,
+     5.45,
+     "NOËL !"
+    ]
+   ],
+   "t_film": 122.45,
+   "emphase": true,
+   "atempo_max": 1.0,
+   "fondu": 0.025,
+   "montage": "UNE prise ElevenLabs d'une traite (eleven_v4, « Commentateur def ») découpée aux silences en 4 mots pour l'emphase stade et les impacts ; aucune pause ajoutée ; « NOËL » ≈ 126,9 (logo 126,8)"
+  }
+ ]
+}

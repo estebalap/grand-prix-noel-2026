@@ -1,7 +1,7 @@
 {
- "version": "v9.6",
+ "version": "v9.9",
  "titre": "Grand Prix de Noël — V9 Ring",
- "duree": 129.8,
+ "duree": 124.2,
  "fps": 60,
  "regles_ui": {
   "surface_max": 0.2,
@@ -32,7 +32,7 @@
    "id": "arene",
    "module": "../v9_ring/seg_arene.js",
    "debut": 9.2,
-   "fin": 129.8,
+   "fin": 124.2,
    "sous": [
     {
      "id": "arrivee",
@@ -45,56 +45,51 @@
      "fin": 76.9
     },
     {
-     "id": "rush",
-     "debut": 76.9,
-     "fin": 82.5
-    },
-    {
      "id": "couronne",
-     "debut": 82.5,
-     "fin": 84.9
+     "debut": 76.9,
+     "fin": 79.3
     },
     {
      "id": "telephone",
-     "debut": 94.9,
-     "fin": 104.3
+     "debut": 89.3,
+     "fin": 98.7
     },
     {
      "id": "lootbox",
-     "debut": 104.3,
-     "fin": 113.3
+     "debut": 98.7,
+     "fin": 107.7
     },
     {
      "id": "gloire",
-     "debut": 113.3,
-     "fin": 121.3
+     "debut": 107.7,
+     "fin": 115.7
     },
     {
      "id": "depart",
-     "debut": 121.3,
-     "fin": 129.8
+     "debut": 115.7,
+     "fin": 124.2
     }
    ],
    "remap": [
     [
      9.2,
-     84.9,
+     79.3,
      9.2,
-     84.9
+     79.3
     ],
     [
-     94.9,
-     129.8,
-     94.9,
-     129.8
+     89.3,
+     124.2,
+     89.3,
+     124.2
     ]
    ]
   },
   {
    "id": "familles",
    "module": "../v9_ring/seg_familles.js",
-   "debut": 84.9,
-   "fin": 94.9,
+   "debut": 79.3,
+   "fin": 89.3,
    "origine": 0.0,
    "sous": [
     {
@@ -116,20 +111,20 @@
    "note": "V9.3 : extraits RECHOISIS par le segment (remap à réécrire par l'agent familles si besoin)",
    "remap": [
     [
-     84.9,
-     88.9,
+     79.3,
+     83.3,
      0.3,
      4.3
     ],
     [
-     88.9,
-     91.4,
+     83.3,
+     85.8,
      5.5,
      8.0
     ],
     [
-     91.4,
-     94.9,
+     85.8,
+     89.3,
      10.5,
      14.0
     ]
@@ -334,40 +329,40 @@
   }
  ],
  "telephone": {
-  "debut": 94.9,
-  "fin": 104.3,
-  "pari": 97.4,
-  "points": 98.6,
-  "lootbox": 99.8,
-  "bonus": 101.2,
-  "piege": 102.7
+  "debut": 89.3,
+  "fin": 98.7,
+  "pari": 91.8,
+  "points": 93.0,
+  "lootbox": 94.2,
+  "bonus": 95.6,
+  "piege": 97.1
  },
  "lootbox": {
-  "debut": 104.3,
-  "descente": 104.6,
-  "verrous": 108.1,
-  "entrouvre": 109.3,
-  "ouvert": 112.0,
-  "trophee_sort": 112.2,
-  "embrasement": 112.4,
-  "fin": 113.3
+  "debut": 98.7,
+  "descente": 99.0,
+  "verrous": 102.5,
+  "entrouvre": 103.7,
+  "ouvert": 106.4,
+  "trophee_sort": 106.6,
+  "embrasement": 106.8,
+  "fin": 107.7
  },
  "gloire": {
-  "debut": 113.3,
-  "trophee_haut": 114.1,
-  "titre_gloire": 115.2,
-  "titre_eternelle": 116.2,
-  "feux": 112.4,
-  "confettis": 116.2,
-  "fin": 121.3
+  "debut": 107.7,
+  "trophee_haut": 108.5,
+  "titre_gloire": 109.6,
+  "titre_eternelle": 110.6,
+  "feux": 106.8,
+  "confettis": 110.6,
+  "fin": 115.7
  },
  "depart": {
-  "debut": 121.3,
-  "cordes": 121.6,
-  "demarrage": 122.3,
-  "piste": 124.3,
-  "logo": 126.8,
-  "fin": 129.8
+  "debut": 115.7,
+  "cordes": 116.0,
+  "demarrage": 116.7,
+  "piste": 118.7,
+  "logo": 121.2,
+  "fin": 124.2
  },
  "ouverture": {
   "debut": 0.0,
@@ -392,7 +387,7 @@
  "reperes_son": {
   "note": "V9.1 : utiliser les clés de segment + remap ; plus de repères en temps film ici"
  },
- "note_temps": "V9.6 : ouverture 0–9,2 s, tout le reste avancé de 6,73 s.",
+ "note_temps": "V9.9 : rush des générations retiré, tout ce qui suivait 82,5 s est avancé de 5.6 s (durée 124.2 s).",
  "arrivee": {
   "debut": 9.2,
   "en_arene": 9.2,
@@ -400,48 +395,34 @@
  },
  "rush": {
   "debut": 76.9,
-  "ordre": [
-   2,
-   3,
-   10,
-   15
-  ],
-  "cuts": [
-   76.9,
-   78.3,
-   79.7,
-   81.1
-  ],
-  "titres": [
-   "LES ANCÊTRES",
-   "LES DINOSAURES",
-   "LA GEN Z",
-   "LA GEN α 67"
-  ],
-  "fin": 82.5
+  "ordre": [],
+  "cuts": [],
+  "titres": [],
+  "fin": 76.9,
+  "note": "V9.9 : rush des générations retiré (demande d'Esteban) ; archive : plan_v9_8_avec_rush.json"
  },
  "couronne": {
-  "debut": 82.5,
-  "titre": "SONT CONVIÉS !",
-  "portail": 83.9,
-  "fin": 84.9
+  "debut": 76.9,
+  "titre": "",
+  "portail": 78.3,
+  "fin": 79.3
  },
  "familles": {
   "gotham": [
-   84.9,
-   88.9
+   79.3,
+   83.3
   ],
   "f1": [
-   88.9,
-   91.4
+   83.3,
+   85.8
   ],
   "tokyo": [
-   91.4,
-   94.9
+   85.8,
+   89.3
   ],
   "pause_gotham": [
-   84.9,
-   86.4
+   79.3,
+   80.8
   ]
  }
 }
